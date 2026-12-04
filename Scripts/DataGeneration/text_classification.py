@@ -369,7 +369,7 @@ def generation_cli(settings):
     parser.add_argument("--model", default=MODEL_NAME)
     parser.add_argument("--temperature", type=float, default=1.1)
     parser.add_argument("--seed", type=int, default=75)
-    parser.add_argument("--max-retries", type=int, default=15)
+    parser.add_argument("--max-retries", type=int, default=50)
     parser.add_argument("--resume", action="store_true")
     return generate_dataset(settings, **vars(parser.parse_args()))
 
