@@ -45,3 +45,10 @@ python -m Experiments.Synthetic_data_finetuned
 - **Evaluation and saving:** report validation accuracy, macro F1, per-class precision/recall/F1, and a confusion matrix. Each run saves `model.pt`, `tokenizer.json`, `config.json`, and `metrics.json` in a new directory under `Runs/`.
 
 The trainer defaults to CUDA when available, otherwise CPU; the definition-guided experiment entry point currently requires CUDA. AG-News and SST-2 can use the same trainer with `text`/`label` frames and dataset-specific splits/settings, but are not selected by the current experiment entry points.
+
+### Experiments
+
+All possible experiments:
+
+- All datasets * all versions (real, fake or fake + fake finetune) * all tokenizers * all classifiers * hparam combinations
+- 3 * 3 * 2 * 2 * h = 36 * h 
