@@ -1,0 +1,81 @@
+{
+  "prompt_history": {
+    "date": "2026-12-06",
+    "saved_rows_before_change": 29160,
+    "first_request_seed_after_change": 3680,
+    "previous_generation_instructions": "Write English news classification examples, NOT user requests or assistant replies. Each example should resemble a short headline followed by a brief news description, usually 25–65 words. Use varied locations, entities, events, and sentence structures. Vary headline wording and reporting style. Write plausible fictional news snippets, not claims of verified current reporting. One category must clearly dominate; avoid ambiguous multi-topic stories. Do not prepend the category name, a label annotation, or an explanation.",
+    "new_generation_instructions": "Write English news classification examples, NOT user requests or assistant replies. Each example should resemble a short headline followed by a brief news description, usually 25–45 words. Use varied locations, entities, events, and sentence structures. Vary headline wording and reporting style. Write plausible fictional news snippets, not claims of verified current reporting. One category must clearly dominate; avoid ambiguous multi-topic stories. Do not prepend the category name, a label annotation, or an explanation.",
+    "previous_saved_examples_in_prompt_limit": 40,
+    "new_saved_examples_in_prompt_limit": 8,
+    "includes_examples_accepted_in_current_batch": true,
+    "reason": "Reduce JSON truncation by shortening the prompt and bring snippet lengths closer to real AG-News training rows."
+  },
+  "identity": {
+    "dataset": "AG-News",
+    "prompt_version": "classification-v1",
+    "condition": "with-definition",
+    "model": "qwen3.5:9b",
+    "temperature": 1.1,
+    "seed": 75,
+    "batch_size": 10,
+    "max_retries": 50,
+    "targets": {
+      "0": 27000,
+      "1": 27002,
+      "2": 26998,
+      "3": 26999
+    },
+    "label_names": [
+      "World",
+      "Sports",
+      "Business",
+      "Sci/Tech"
+    ],
+    "matches_real_training_counts": true,
+    "real_training_counts": {
+      "0": 27000,
+      "1": 27002,
+      "2": 26998,
+      "3": 26999
+    },
+    "source_sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+    "settings": {
+      "name": "AG-News",
+      "text_column": "text",
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "validation_fraction": 0.1,
+      "split_seed": 42,
+      "definitions": [
+        "News primarily about international affairs, politics, diplomacy, conflict, or major public events, rather than sports, business, or scientific and technological developments.",
+        "News primarily about athletic competitions, teams, players, results, or sporting events; sports is the central topic rather than an incidental reference.",
+        "News primarily about companies, markets, finance, commerce, employment, or the economy; financial or commercial consequences dominate over scientific or technical details.",
+        "News primarily about scientific discoveries, research, computing, engineering, or technology; scientific or technical developments dominate over stock prices or commercial earnings."
+      ],
+      "generation_instructions": "Write English news classification examples, NOT user requests or assistant replies. Each example should resemble a short headline followed by a brief news description, usually 25–45 words. Use varied locations, entities, events, and sentence structures. Vary headline wording and reporting style. Write plausible fictional news snippets, not claims of verified current reporting. One category must clearly dominate; avoid ambiguous multi-topic stories. Do not prepend the category name, a label annotation, or an explanation.",
+      "max_characters": 1600
+    },
+    "definitions": {
+      "0": "News primarily about international affairs, politics, diplomacy, conflict, or major public events, rather than sports, business, or scientific and technological developments.",
+      "1": "News primarily about athletic competitions, teams, players, results, or sporting events; sports is the central topic rather than an incidental reference.",
+      "2": "News primarily about companies, markets, finance, commerce, employment, or the economy; financial or commercial consequences dominate over scientific or technical details.",
+      "3": "News primarily about scientific discoveries, research, computing, engineering, or technology; scientific or technical developments dominate over stock prices or commercial earnings."
+    },
+    "definitions_path": null
+  },
+  "created_at": "2026-12-04T12:36:21.215242+00:00",
+  "next_seed": 3718,
+  "status": "in_progress",
+  "label_verification": "generator-assigned; not independently verified",
+  "request_policy": {
+    "thinking_options": {
+      "think": false
+    },
+    "diagnostics_version": 1
+  },
+  "error": "Generation failed for Sports after 51 attempts: collected 0/10 new examples. Rejections: {'empty_responses': 0, 'invalid_json': 51, 'invalid_structure': 0, 'invalid_examples': 0, 'training_overlaps': 0, 'generated_duplicates': 0}. Last issue: Invalid JSON: Unterminated string starting at: line 12 column 5 (char 3399); last response diagnostics: {'thinking_characters': 0, 'done_reason': 'length', 'eval_count': 714, 'prompt_eval_count': 3382, 'eval_duration': 17204680000, 'total_duration': 17329163700}"
+}

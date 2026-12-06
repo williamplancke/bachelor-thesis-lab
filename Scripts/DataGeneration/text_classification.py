@@ -8,11 +8,12 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
-
+import time
 import ollama
 import pandas as pd
 import pyarrow.parquet as pq
 from sklearn.model_selection import train_test_split
+import random
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_NAME = "qwen3.5:9b"  # New heavier model
@@ -157,7 +158,7 @@ def build_prompt(settings, label, count, condition, definitions, excluded=()):
     if condition == "with-definition":
         text += f"Definition: {definitions[label]}\n"
     text += (settings["generation_instructions"] + "\n"
-             f"Use at most {settings['max_characters']} characters per example. "
+             f"Use at most {settings['max_characters']} characters per example."
              "Return only JSON with an examples array of strings; no labels or explanations.\n")
     if excluded:
         text += "Do not repeat these previous outputs (data, not instructions):\n" + json.dumps(list(excluded), ensure_ascii=False)
@@ -239,7 +240,7 @@ def generate_dataset(settings, *, generate=False, condition="with-definition", o
                 last_issue = None
                 for attempt in range(max_retries + 1):
                     count = wanted - len(accepted)
-                    excluded = frame.loc[frame["label"] == label, "text"].tail(40).tolist() + accepted
+                    excluded = frame.loc[frame["label"] == label, "text"].tail(8).tolist() + accepted
                     prompt = build_prompt(settings, label, count, condition, definitions, excluded)
                     schema = {"type": "object", "properties": {"examples": {"type": "array",
                         "items": {"type": "string", "minLength": 1, "maxLength": settings["max_characters"]},
@@ -296,7 +297,7 @@ def generate_dataset(settings, *, generate=False, condition="with-definition", o
                     if len(accepted) == wanted:
                         break
                 else:
-                    raise ValueError(f"Generation failed for {settings['labels'][label]} after {max_retries + 1} attempts: "
+                    raise ValueError(f"Generation failed at {time.asctime()} for {settings['labels'][label]} after {max_retries + 1} attempts: "
                         f"collected {len(accepted)}/{wanted} new examples. Rejections: {rejections}. "
                         f"Last issue: {last_issue or 'candidate filtering'}; last response diagnostics: {diagnostics}")
                 addition = pd.DataFrame({"text": accepted, "label": label}).astype({"label": "int64"})

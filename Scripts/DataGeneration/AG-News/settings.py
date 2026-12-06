@@ -13,11 +13,11 @@ SETTINGS = {
     ],
     "generation_instructions": (
         "Write English news classification examples, NOT user requests or assistant replies. "
-        "Each example should resemble a short headline followed by a brief news description, usually 25–65 words. "
+        "Each example should resemble a short headline followed by a brief news description, usually 25–45 words. "
         "Use varied locations, entities, events, and sentence structures. Vary headline wording and reporting style. "
         "Write plausible fictional news snippets, not claims of verified current reporting. "
         "One category must clearly dominate; avoid ambiguous multi-topic stories. "
         "Do not prepend the category name, a label annotation, or an explanation."
     ),
-    "max_characters": 1600,
+    "max_characters": 1600
 }

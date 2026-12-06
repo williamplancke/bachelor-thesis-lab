@@ -19,5 +19,5 @@ SETTINGS = {
         "Avoid generic product reviews, repetitive praise/complaint templates, and deliberate label-word stuffing. "
         "Do not prepend a sentiment label, star rating, or explanation."
     ),
-    "max_characters": 600,
+    "max_characters": 600
 }
