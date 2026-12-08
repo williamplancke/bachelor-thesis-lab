@@ -14,8 +14,14 @@ class Tokenizer():
                 self.vocabulary.append("<UNK>")
         self.punctuation = [".", "!", "?", ",", ";"]
         self.sentence_end = [".", "!", "?"]
+        if 0 < vocabulary_limit < 2:
+            raise ValueError("Vocabulary limit must accommodate <PAD> and <UNK>.")
         self.vocabulary_limit = vocabulary_limit
         self.frozen_vocabulary = False
+        self.word_frequency = {}
+    def record_word_occurrence(self, word):
+        self.word_frequency[word] = self.word_frequency.get(word, 0) + 1
+        return
     def save(self, path):
         data = {
             "vocabulary": self.vocabulary,
@@ -43,13 +49,14 @@ class Tokenizer():
             self.frozen_vocabulary = False
         return
     def obtain_token(self, input):
+        if not self.frozen_vocabulary and input not in ("<PAD>", "<UNK>"):
+            # Count every occurrence, even after the provisional vocabulary is full.
+            self.record_word_occurrence(input)
         if input not in self.vocabulary:
-            if not self.frozen_vocabulary:
-                if self.vocabulary_limit > 0 and len(self.vocabulary) >= self.vocabulary_limit:
-                    self.freeze_vocabulary()
-                    input = "<UNK>"
-                else:
-                    self.vocabulary.append(input)
+            if not self.frozen_vocabulary and (
+                self.vocabulary_limit <= 0 or len(self.vocabulary) < self.vocabulary_limit
+            ):
+                self.vocabulary.append(input)
             else:
                 input = "<UNK>"
         return self.vocabulary.index(input)
@@ -77,6 +84,18 @@ class Tokenizer():
         tokens = space_padded.split()
         return tokens
     def fit(self):
+        """Select frequent training words; alphabetical ties make IDs reproducible.
+
+        IDs returned while collecting counts are provisional. Encode model inputs
+        only after fit() and freeze_vocabulary(), as the training loop does.
+        Nonpositive limits retain every observed word.
+        """
+        if self.frozen_vocabulary:
+            return
+        words = sorted(self.word_frequency, key=lambda word: (-self.word_frequency[word], word))
+        if self.vocabulary_limit > 0:
+            words = words[:self.vocabulary_limit - 2]
+        self.vocabulary = ["<PAD>", "<UNK>"] + words
         return
     def construct_output(self, tokens):
         sentence_start = True
@@ -96,6 +115,9 @@ def main():
     text = "Natural language processing is fun. Natural language models use tokens!"
     tok = Tokenizer()
     tokens = tok.prepare_input(text)
+    tok.encode(tokens)  # Collect training word counts.
+    tok.fit()
+    tok.freeze_vocabulary()
     token_ids = tok.encode(tokens)
     output_tokens = tok.decode(token_ids)
     output_text = tok.construct_output(output_tokens)
