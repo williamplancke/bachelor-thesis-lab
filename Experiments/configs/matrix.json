@@ -1,0 +1,22 @@
+{
+  "datasets": ["CLINC150", "AG-News", "SST-2"],
+  "versions": ["real", "fake", "fake-finetuned"],
+  "tokenizers": ["word", "subword-bpe"],
+  "classifiers": ["mean-pooling", "transformer-encoder"],
+  "defaults": {
+    "sequence_length": 1200,
+    "embedding_dim": 64,
+    "epochs": 20,
+    "tokenizer_params": {"vocabulary_limit": 500}
+  },
+  "hyperparameters": {
+    "seed": [42],
+    "learning_rate": [0.01]
+  },
+  "finetuning": {
+    "epochs": 3,
+    "learning_rate_factor": 0.1,
+    "supplement_fraction": 0.2
+  },
+  "data": {}
+}

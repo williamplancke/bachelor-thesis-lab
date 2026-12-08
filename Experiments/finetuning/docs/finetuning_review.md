@@ -4,7 +4,7 @@
 
 **Ready for operator review of a modest targeted candidate-generation run. Full generation has NOT been executed.**
 
-Recommended configuration: `Experiments/finetuning_generation_spec.json`, version **contrastive-v6**, local **qwen3:8b**, thinking disabled, temperature 0.6.
+Recommended configuration: `Experiments/finetuning/specs/finetuning_generation_spec.json`, version **contrastive-v6**, local **qwen3:8b**, thinking disabled, temperature 0.6.
 
 Scope is an **eleven-intent supplement**, not a replacement dataset for all 151 classes. Retain all-class coverage during fine-tuning through a separately tracked replay mixture; this work does not establish that a targeted-only fine-tune is safe. No experiment training, existing-dataset edits, test-split inspection, or full-generation run was performed. Unit tests did exercise tiny temporary training fixtures.
 
@@ -66,9 +66,9 @@ Directory: `Data/CLINC150/finetuning_trials/contrastive-v6_20261107_113057_99764
 
 ## What to review first
 
-1. `Experiments/finetuning_generation_spec.json`: definitions, exclusions, demonstrations, eight coverage tasks per intent, and batch styles.
+1. `Experiments/finetuning/specs/finetuning_generation_spec.json`: definitions, exclusions, demonstrations, eight coverage tasks per intent, and batch styles.
 2. Final stress `candidates.json` alongside `assistant_review.json`: inspect both accepted and rejected cases, especially naming, minimum payments, and song identification.
-3. `Experiments/finetuning_trial_results.json`: machine-readable summaries for all later trials and cross-seed overlap.
+3. `Experiments/finetuning/results/finetuning_trial_results.json`: machine-readable summaries for all later trials and cross-seed overlap.
 4. Earlier failures under `Data/CLINC150/finetuning_trials/`: failed trials are deliberately retained.
 
 Specification snapshots v2–v5 are preserved separately. v1 instructions are in the original trial configuration. Every trial embeds its own specification/instructions, so later edits do not rewrite its evidence.
@@ -80,7 +80,7 @@ Run from the repository root. Ollama must be running and `qwen3:8b` installed; b
 ### Safe preview: no inference and no output directory
 
 ```bash
-python -m Scripts.DataGeneration.finetuning_pipeline --examples 20 --seed 20544
+python -m Scripts.DataGeneration.CLINC150.finetuning_pipeline --examples 20 --seed 20544
 ```
 
 This previews **220 raw candidates: 20 per class across eleven classes**. It does not promise 220 accepted rows.
@@ -90,7 +90,7 @@ This previews **220 raw candidates: 20 per class across eleven classes**. It doe
 **Not executed by the assistant:**
 
 ```bash
-python -m Scripts.DataGeneration.finetuning_pipeline --mode full --examples 20 --seed 20544 --output Data/CLINC150/finetuning_candidates_v6
+python -m Scripts.DataGeneration.CLINC150.finetuning_pipeline --mode full --examples 20 --seed 20544 --output Data/CLINC150/finetuning_candidates_v6
 ```
 
 This writes `data.parquet`, `candidates.json`, `config.json`, prompts, and responses to a new directory. Existing paths are refused, including empty directories. There are no automatic semantic retries or silent relabeling. The Parquet includes only unflagged, canonically nonempty candidates, with exactly `text` and numeric `intent` columns. All members of a duplicate group are excluded, including conflicting labels. Existing-training overlaps and copied demonstrations are excluded. All raw candidates remain in JSON for later inspection.

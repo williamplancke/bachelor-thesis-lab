@@ -15,8 +15,8 @@ import re
 import ollama
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SPEC = ROOT / "Experiments/finetuning_generation_spec.json"
+ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_SPEC = ROOT / "Experiments/finetuning/specs/finetuning_generation_spec.json"
 
 
 def normalized(text):

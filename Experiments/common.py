@@ -1,4 +1,4 @@
-"""Settings shared by the real and synthetic training experiments."""
+"""Shared dataset loading/validation and backward-compatible CLINC150 defaults."""
 from pathlib import Path
 
 import pandas as pd
@@ -24,8 +24,17 @@ PARAMS = {
 }
 
 
-def load_training_data():
-    """Do not load the test split during training/model selection."""
+def load_training_data(dataset="CLINC150"):
+    """Load consistent real splits, normalized to text/intent; never open test data."""
+    if dataset in ("AG-News", "SST-2"):
+        from importlib import import_module
+        from Scripts.DataGeneration.text_classification import load_training_data as load_splits
+
+        settings = import_module(f"Scripts.DataGeneration.{dataset}.settings").SETTINGS
+        train, validation = load_splits(settings)
+        return tuple(frame.rename(columns={"label": "intent"}) for frame in (train, validation))
+    if dataset != "CLINC150":
+        raise ValueError(f"Unknown dataset: {dataset!r}")
     train = pd.read_parquet(DATA_DIR / "train-00000-of-00001.parquet")
     validation = pd.read_parquet(DATA_DIR / "validation-00000-of-00001.parquet")
     return train, validation

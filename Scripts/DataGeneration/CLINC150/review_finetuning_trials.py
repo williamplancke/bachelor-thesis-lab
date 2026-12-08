@@ -6,7 +6,7 @@ classifier. No API calls, new candidates, or training datasets are produced.
 import json
 from pathlib import Path
 
-from Scripts.DataGeneration.finetuning_pipeline import ROOT, canonical
+from Scripts.DataGeneration.CLINC150.finetuning_pipeline import ROOT, canonical
 
 # Candidate IDs are local to each preserved run. Unlisted candidates were read
 # and judged to have defensible labels; mechanical exclusions are independent.
@@ -91,7 +91,7 @@ def main():
                 for i in range(len(v5)) for j in range(i + 1, len(v5))]
     result = {"review_type": "single assistant, not independent annotation",
               "trials": summaries, "final_version_cross_run_overlap": overlaps}
-    (ROOT / "Experiments/finetuning_trial_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (ROOT / "Experiments/finetuning/results/finetuning_trial_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print("Cross-run overlap:", overlaps)
 
 

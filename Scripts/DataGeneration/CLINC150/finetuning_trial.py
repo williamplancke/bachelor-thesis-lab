@@ -6,8 +6,8 @@ from pathlib import Path
 import ollama
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-PILOT = ROOT / "Experiments" / "finetuning_pilot.md"
+ROOT = Path(__file__).resolve().parents[3]
+PILOT = ROOT / "Experiments/finetuning/docs/finetuning_pilot.md"
 MODEL = "qwen2.5:3b"
 
 
