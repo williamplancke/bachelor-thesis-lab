@@ -1,0 +1,263 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-12T12:43:29.932769+00:00",
+  "status": "passed",
+  "matrix_sha256": "a77fa254f8e924b5e3776a97ed0520022ef54fd31a997d64ff28e0b4aed96b39",
+  "datasets": {
+    "AG-News": {
+      "files": {
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\train-00000-of-00001.parquet": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Scripts\\DataGeneration\\AG-News\\settings.py": "5399b1f49d2d6d60c0fa1dc2f095dfe9caf571e1aeab7d5e0f485433d6d96e90",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746"
+      },
+      "frames": {
+        "real_train": {
+          "rows": 107999,
+          "sha256": "0c681a71b8d567c20a0471692934b0ff5d9c359cde9be79ec2179066391f325a",
+          "class_counts": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "duplicate_text_rows": 135,
+          "conflicting_label_texts": 20
+        },
+        "validation": {
+          "rows": 12001,
+          "sha256": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+          "class_counts": {
+            "0": 3000,
+            "1": 2998,
+            "2": 3002,
+            "3": 3001
+          },
+          "duplicate_text_rows": 16,
+          "conflicting_label_texts": 2
+        },
+        "synthetic": {
+          "rows": 107999,
+          "sha256": "c6d46da4c04e17035b999c5b465e9f8d348176805e0050c0a8b93785dfc943b3",
+          "class_counts": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        }
+      },
+      "overlaps": {
+        "real_train/validation": 0,
+        "synthetic/validation": 0,
+        "synthetic/real_train": 0
+      },
+      "class_names": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "index": 1,
+      "dataset": "AG-News",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "AG-News",
+        "version": "real",
+        "experiment": "AG-News_real"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 5000,
+      "splits": {
+        "real_train": {
+          "rows": 107999,
+          "max_tokens": 199,
+          "total_tokens": 4628270,
+          "unknown_tokens": 621802,
+          "unknown_token_rate": 0.13434868752255164,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 69425,
+          "unknown_token_rate": 0.13560100003906403,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "dataset": "AG-News",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "AG-News",
+        "version": "real",
+        "experiment": "AG-News_real"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 10000,
+      "splits": {
+        "real_train": {
+          "rows": 107999,
+          "max_tokens": 199,
+          "total_tokens": 4628270,
+          "unknown_tokens": 356341,
+          "unknown_token_rate": 0.0769922670889987,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 40211,
+          "unknown_token_rate": 0.07854017735067777,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "dataset": "AG-News",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "AG-News",
+        "version": "fake",
+        "experiment": "AG-News_fake"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 5000,
+      "splits": {
+        "synthetic": {
+          "rows": 107999,
+          "max_tokens": 276,
+          "total_tokens": 5652137,
+          "unknown_tokens": 509286,
+          "unknown_token_rate": 0.09010503460903371,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 163497,
+          "unknown_token_rate": 0.31934255244345483,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "dataset": "AG-News",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "AG-News",
+        "version": "fake",
+        "experiment": "AG-News_fake"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 10000,
+      "splits": {
+        "synthetic": {
+          "rows": 107999,
+          "max_tokens": 276,
+          "total_tokens": 5652137,
+          "unknown_tokens": 162444,
+          "unknown_token_rate": 0.02874028000382864,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 122646,
+          "unknown_token_rate": 0.23955232626274464,
+          "overlength_rows": 0
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "AG-News/real_train: 135 duplicate text rows (20 texts have conflicting labels).",
+    "AG-News/validation: 16 duplicate text rows (2 texts have conflicting labels).",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 5000}/validation: unknown-token rate 31.93% exceeds 20.00%.",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 10000}/validation: unknown-token rate 23.96% exceeds 20.00%."
+  ],
+  "errors": [],
+  "policies": {
+    "overlap_policy": "error",
+    "real_overlap_policy": "warn",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  }
+}

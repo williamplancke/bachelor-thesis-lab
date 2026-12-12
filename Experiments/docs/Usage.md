@@ -2,6 +2,8 @@
 
 Use `python -m Experiments.run` from the project root. The older `Real_data`,
 `Synthetic_data_*` modules remain available for reproducing earlier CLINC150 runs.
+For the vocabulary/convergence pilot, see [Pilot.md](Pilot.md): coverage audits
+at 2k/5k/10k words, then an explicit four-run training shortlist.
 
 ## File layout
 
@@ -9,6 +11,7 @@ Use `python -m Experiments.run` from the project root. The older `Real_data`,
 Experiments/
   run.py, common.py       # Matrix runner and shared dataset utilities
   preflight.py            # Read-only data/config/tokenizer audits
+  pilot.py                # Read-only vocabulary/convergence summaries
   Real_data.py, Synthetic_data_*.py  # Earlier experiment entry points
   audit_data.py           # Dataset auditing
   configs/                # Experiment matrix configuration
@@ -179,6 +182,16 @@ generator-assigned labels are not independently verified.
 AG-News uses the generation pipeline's fixed grouped training/validation split,
 not its test set. SST-2 uses its supplied validation split. CLINC150 keeps its
 existing train/validation splits. No test split is loaded.
+
+## Epoch histories
+
+New runs save `history.json` with online training loss, validation loss,
+accuracy, macro F1, actual update counts, and timing for every full or partial
+epoch. Validation uses frozen encoded inputs, eval mode, and no gradients.
+Training mode is restored before continuing. These diagnostics do not implement
+early stopping or change optimizer-step budgets. Final `model.pt` and
+`metrics.json` remain paired with the final weights; a zero-epoch run has an
+empty history and still receives final validation metrics.
 
 ## Matched continuation budget
 

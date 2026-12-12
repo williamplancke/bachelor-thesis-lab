@@ -93,7 +93,7 @@ class TrainingRunStorageTests(unittest.TestCase):
             ))
             self.assertEqual(
                 {path.name for path in run.iterdir()},
-                {"config.json", "metrics.json", "model.pt", "tokenizer.json"},
+                {"config.json", "metrics.json", "model.pt", "tokenizer.json", "history.json"},
             )
             self.assertEqual(list(run.parent.iterdir()), [run])
 

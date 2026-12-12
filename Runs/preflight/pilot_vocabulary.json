@@ -1,0 +1,1608 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-12T12:32:47.960233+00:00",
+  "status": "passed",
+  "matrix_sha256": "8ceeca2bba68f30f5a4c9a345bc45465e100f69444e714de3577f50ea13f881e",
+  "datasets": {
+    "CLINC150": {
+      "files": {
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\CLINC150\\train-00000-of-00001.parquet": "30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\CLINC150\\validation-00000-of-00001.parquet": "fbd545b46c611c4a7ba4b48cae6c7f09bb5b59f33ff56206ad1cd366c85cdfaa",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\CLINC150\\synthetic_train_with_definition.parquet": "377bc5f5a0c719367d54298d7e363200fda5f3c0489ee91e2933a9ff7d39c124"
+      },
+      "frames": {
+        "real_train": {
+          "rows": 15250,
+          "sha256": "951660cf110fa4c5e73d1af10770bafaf1f9c7e0d4199f19efb766b6f252671d",
+          "class_counts": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100,
+            "10": 100,
+            "11": 100,
+            "12": 100,
+            "13": 100,
+            "14": 100,
+            "15": 100,
+            "16": 100,
+            "17": 100,
+            "18": 100,
+            "19": 100,
+            "20": 100,
+            "21": 100,
+            "22": 100,
+            "23": 100,
+            "24": 100,
+            "25": 100,
+            "26": 100,
+            "27": 100,
+            "28": 100,
+            "29": 100,
+            "30": 100,
+            "31": 100,
+            "32": 100,
+            "33": 100,
+            "34": 100,
+            "35": 100,
+            "36": 100,
+            "37": 100,
+            "38": 100,
+            "39": 100,
+            "40": 100,
+            "41": 100,
+            "42": 250,
+            "43": 100,
+            "44": 100,
+            "45": 100,
+            "46": 100,
+            "47": 100,
+            "48": 100,
+            "49": 100,
+            "50": 100,
+            "51": 100,
+            "52": 100,
+            "53": 100,
+            "54": 100,
+            "55": 100,
+            "56": 100,
+            "57": 100,
+            "58": 100,
+            "59": 100,
+            "60": 100,
+            "61": 100,
+            "62": 100,
+            "63": 100,
+            "64": 100,
+            "65": 100,
+            "66": 100,
+            "67": 100,
+            "68": 100,
+            "69": 100,
+            "70": 100,
+            "71": 100,
+            "72": 100,
+            "73": 100,
+            "74": 100,
+            "75": 100,
+            "76": 100,
+            "77": 100,
+            "78": 100,
+            "79": 100,
+            "80": 100,
+            "81": 100,
+            "82": 100,
+            "83": 100,
+            "84": 100,
+            "85": 100,
+            "86": 100,
+            "87": 100,
+            "88": 100,
+            "89": 100,
+            "90": 100,
+            "91": 100,
+            "92": 100,
+            "93": 100,
+            "94": 100,
+            "95": 100,
+            "96": 100,
+            "97": 100,
+            "98": 100,
+            "99": 100,
+            "100": 100,
+            "101": 100,
+            "102": 100,
+            "103": 100,
+            "104": 100,
+            "105": 100,
+            "106": 100,
+            "107": 100,
+            "108": 100,
+            "109": 100,
+            "110": 100,
+            "111": 100,
+            "112": 100,
+            "113": 100,
+            "114": 100,
+            "115": 100,
+            "116": 100,
+            "117": 100,
+            "118": 100,
+            "119": 100,
+            "120": 100,
+            "121": 100,
+            "122": 100,
+            "123": 100,
+            "124": 100,
+            "125": 100,
+            "126": 100,
+            "127": 100,
+            "128": 100,
+            "129": 100,
+            "130": 100,
+            "131": 100,
+            "132": 100,
+            "133": 100,
+            "134": 100,
+            "135": 100,
+            "136": 100,
+            "137": 100,
+            "138": 100,
+            "139": 100,
+            "140": 100,
+            "141": 100,
+            "142": 100,
+            "143": 100,
+            "144": 100,
+            "145": 100,
+            "146": 100,
+            "147": 100,
+            "148": 100,
+            "149": 100,
+            "150": 100
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "sha256": "9d4cd67f9464de4cc1344a14bce8805b1d07374f8e4da1ab4fe270e6258fcc93",
+          "class_counts": {
+            "0": 20,
+            "1": 20,
+            "2": 20,
+            "3": 20,
+            "4": 20,
+            "5": 20,
+            "6": 20,
+            "7": 20,
+            "8": 20,
+            "9": 20,
+            "10": 20,
+            "11": 20,
+            "12": 20,
+            "13": 20,
+            "14": 20,
+            "15": 20,
+            "16": 20,
+            "17": 20,
+            "18": 20,
+            "19": 20,
+            "20": 20,
+            "21": 20,
+            "22": 20,
+            "23": 20,
+            "24": 20,
+            "25": 20,
+            "26": 20,
+            "27": 20,
+            "28": 20,
+            "29": 20,
+            "30": 20,
+            "31": 20,
+            "32": 20,
+            "33": 20,
+            "34": 20,
+            "35": 20,
+            "36": 20,
+            "37": 20,
+            "38": 20,
+            "39": 20,
+            "40": 20,
+            "41": 20,
+            "42": 100,
+            "43": 20,
+            "44": 20,
+            "45": 20,
+            "46": 20,
+            "47": 20,
+            "48": 20,
+            "49": 20,
+            "50": 20,
+            "51": 20,
+            "52": 20,
+            "53": 20,
+            "54": 20,
+            "55": 20,
+            "56": 20,
+            "57": 20,
+            "58": 20,
+            "59": 20,
+            "60": 20,
+            "61": 20,
+            "62": 20,
+            "63": 20,
+            "64": 20,
+            "65": 20,
+            "66": 20,
+            "67": 20,
+            "68": 20,
+            "69": 20,
+            "70": 20,
+            "71": 20,
+            "72": 20,
+            "73": 20,
+            "74": 20,
+            "75": 20,
+            "76": 20,
+            "77": 20,
+            "78": 20,
+            "79": 20,
+            "80": 20,
+            "81": 20,
+            "82": 20,
+            "83": 20,
+            "84": 20,
+            "85": 20,
+            "86": 20,
+            "87": 20,
+            "88": 20,
+            "89": 20,
+            "90": 20,
+            "91": 20,
+            "92": 20,
+            "93": 20,
+            "94": 20,
+            "95": 20,
+            "96": 20,
+            "97": 20,
+            "98": 20,
+            "99": 20,
+            "100": 20,
+            "101": 20,
+            "102": 20,
+            "103": 20,
+            "104": 20,
+            "105": 20,
+            "106": 20,
+            "107": 20,
+            "108": 20,
+            "109": 20,
+            "110": 20,
+            "111": 20,
+            "112": 20,
+            "113": 20,
+            "114": 20,
+            "115": 20,
+            "116": 20,
+            "117": 20,
+            "118": 20,
+            "119": 20,
+            "120": 20,
+            "121": 20,
+            "122": 20,
+            "123": 20,
+            "124": 20,
+            "125": 20,
+            "126": 20,
+            "127": 20,
+            "128": 20,
+            "129": 20,
+            "130": 20,
+            "131": 20,
+            "132": 20,
+            "133": 20,
+            "134": 20,
+            "135": 20,
+            "136": 20,
+            "137": 20,
+            "138": 20,
+            "139": 20,
+            "140": 20,
+            "141": 20,
+            "142": 20,
+            "143": 20,
+            "144": 20,
+            "145": 20,
+            "146": 20,
+            "147": 20,
+            "148": 20,
+            "149": 20,
+            "150": 20
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        },
+        "synthetic": {
+          "rows": 15250,
+          "sha256": "f313f9c2c17b0d25276769483688cff14fe23dcf18533eba06e3acab6d72a7ec",
+          "class_counts": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100,
+            "10": 100,
+            "11": 100,
+            "12": 100,
+            "13": 100,
+            "14": 100,
+            "15": 100,
+            "16": 100,
+            "17": 100,
+            "18": 100,
+            "19": 100,
+            "20": 100,
+            "21": 100,
+            "22": 100,
+            "23": 100,
+            "24": 100,
+            "25": 100,
+            "26": 100,
+            "27": 100,
+            "28": 100,
+            "29": 100,
+            "30": 100,
+            "31": 100,
+            "32": 100,
+            "33": 100,
+            "34": 100,
+            "35": 100,
+            "36": 100,
+            "37": 100,
+            "38": 100,
+            "39": 100,
+            "40": 100,
+            "41": 100,
+            "42": 250,
+            "43": 100,
+            "44": 100,
+            "45": 100,
+            "46": 100,
+            "47": 100,
+            "48": 100,
+            "49": 100,
+            "50": 100,
+            "51": 100,
+            "52": 100,
+            "53": 100,
+            "54": 100,
+            "55": 100,
+            "56": 100,
+            "57": 100,
+            "58": 100,
+            "59": 100,
+            "60": 100,
+            "61": 100,
+            "62": 100,
+            "63": 100,
+            "64": 100,
+            "65": 100,
+            "66": 100,
+            "67": 100,
+            "68": 100,
+            "69": 100,
+            "70": 100,
+            "71": 100,
+            "72": 100,
+            "73": 100,
+            "74": 100,
+            "75": 100,
+            "76": 100,
+            "77": 100,
+            "78": 100,
+            "79": 100,
+            "80": 100,
+            "81": 100,
+            "82": 100,
+            "83": 100,
+            "84": 100,
+            "85": 100,
+            "86": 100,
+            "87": 100,
+            "88": 100,
+            "89": 100,
+            "90": 100,
+            "91": 100,
+            "92": 100,
+            "93": 100,
+            "94": 100,
+            "95": 100,
+            "96": 100,
+            "97": 100,
+            "98": 100,
+            "99": 100,
+            "100": 100,
+            "101": 100,
+            "102": 100,
+            "103": 100,
+            "104": 100,
+            "105": 100,
+            "106": 100,
+            "107": 100,
+            "108": 100,
+            "109": 100,
+            "110": 100,
+            "111": 100,
+            "112": 100,
+            "113": 100,
+            "114": 100,
+            "115": 100,
+            "116": 100,
+            "117": 100,
+            "118": 100,
+            "119": 100,
+            "120": 100,
+            "121": 100,
+            "122": 100,
+            "123": 100,
+            "124": 100,
+            "125": 100,
+            "126": 100,
+            "127": 100,
+            "128": 100,
+            "129": 100,
+            "130": 100,
+            "131": 100,
+            "132": 100,
+            "133": 100,
+            "134": 100,
+            "135": 100,
+            "136": 100,
+            "137": 100,
+            "138": 100,
+            "139": 100,
+            "140": 100,
+            "141": 100,
+            "142": 100,
+            "143": 100,
+            "144": 100,
+            "145": 100,
+            "146": 100,
+            "147": 100,
+            "148": 100,
+            "149": 100,
+            "150": 100
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        }
+      },
+      "overlaps": {
+        "real_train/validation": 3,
+        "synthetic/validation": 0,
+        "synthetic/real_train": 0
+      },
+      "class_names": [
+        "restaurant_reviews",
+        "nutrition_info",
+        "account_blocked",
+        "oil_change_how",
+        "time",
+        "weather",
+        "redeem_rewards",
+        "interest_rate",
+        "gas_type",
+        "accept_reservations",
+        "smart_home",
+        "user_name",
+        "report_lost_card",
+        "repeat",
+        "whisper_mode",
+        "what_are_your_hobbies",
+        "order",
+        "jump_start",
+        "schedule_meeting",
+        "meeting_schedule",
+        "freeze_account",
+        "what_song",
+        "meaning_of_life",
+        "restaurant_reservation",
+        "traffic",
+        "make_call",
+        "text",
+        "bill_balance",
+        "improve_credit_score",
+        "change_language",
+        "no",
+        "measurement_conversion",
+        "timer",
+        "flip_coin",
+        "do_you_have_pets",
+        "balance",
+        "tell_joke",
+        "last_maintenance",
+        "exchange_rate",
+        "uber",
+        "car_rental",
+        "credit_limit",
+        "oos",
+        "shopping_list",
+        "expiration_date",
+        "routing",
+        "meal_suggestion",
+        "tire_change",
+        "todo_list",
+        "card_declined",
+        "rewards_balance",
+        "change_accent",
+        "vaccines",
+        "reminder_update",
+        "food_last",
+        "change_ai_name",
+        "bill_due",
+        "who_do_you_work_for",
+        "share_location",
+        "international_visa",
+        "calendar",
+        "translate",
+        "carry_on",
+        "book_flight",
+        "insurance_change",
+        "todo_list_update",
+        "timezone",
+        "cancel_reservation",
+        "transactions",
+        "credit_score",
+        "report_fraud",
+        "spending_history",
+        "directions",
+        "spelling",
+        "insurance",
+        "what_is_your_name",
+        "reminder",
+        "where_are_you_from",
+        "distance",
+        "payday",
+        "flight_status",
+        "find_phone",
+        "greeting",
+        "alarm",
+        "order_status",
+        "confirm_reservation",
+        "cook_time",
+        "damaged_card",
+        "reset_settings",
+        "pin_change",
+        "replacement_card_duration",
+        "new_card",
+        "roll_dice",
+        "income",
+        "taxes",
+        "date",
+        "who_made_you",
+        "pto_request",
+        "tire_pressure",
+        "how_old_are_you",
+        "rollover_401k",
+        "pto_request_status",
+        "how_busy",
+        "application_status",
+        "recipe",
+        "calendar_update",
+        "play_music",
+        "yes",
+        "direct_deposit",
+        "credit_limit_change",
+        "gas",
+        "pay_bill",
+        "ingredients_list",
+        "lost_luggage",
+        "goodbye",
+        "what_can_i_ask_you",
+        "book_hotel",
+        "are_you_a_bot",
+        "next_song",
+        "change_speed",
+        "plug_type",
+        "maybe",
+        "w2",
+        "oil_change_when",
+        "thank_you",
+        "shopping_list_update",
+        "pto_balance",
+        "order_checks",
+        "travel_alert",
+        "fun_fact",
+        "sync_device",
+        "schedule_maintenance",
+        "apr",
+        "transfer",
+        "ingredient_substitution",
+        "calories",
+        "current_location",
+        "international_fees",
+        "calculator",
+        "definition",
+        "next_holiday",
+        "update_playlist",
+        "mpg",
+        "min_payment",
+        "change_user_name",
+        "restaurant_suggestion",
+        "travel_notification",
+        "cancel",
+        "pto_used",
+        "travel_suggestion",
+        "change_volume"
+      ]
+    },
+    "AG-News": {
+      "files": {
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\train-00000-of-00001.parquet": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Scripts\\DataGeneration\\AG-News\\settings.py": "5399b1f49d2d6d60c0fa1dc2f095dfe9caf571e1aeab7d5e0f485433d6d96e90",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746"
+      },
+      "frames": {
+        "real_train": {
+          "rows": 107999,
+          "sha256": "0c681a71b8d567c20a0471692934b0ff5d9c359cde9be79ec2179066391f325a",
+          "class_counts": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "duplicate_text_rows": 135,
+          "conflicting_label_texts": 20
+        },
+        "validation": {
+          "rows": 12001,
+          "sha256": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+          "class_counts": {
+            "0": 3000,
+            "1": 2998,
+            "2": 3002,
+            "3": 3001
+          },
+          "duplicate_text_rows": 16,
+          "conflicting_label_texts": 2
+        },
+        "synthetic": {
+          "rows": 107999,
+          "sha256": "c6d46da4c04e17035b999c5b465e9f8d348176805e0050c0a8b93785dfc943b3",
+          "class_counts": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        }
+      },
+      "overlaps": {
+        "real_train/validation": 0,
+        "synthetic/validation": 0,
+        "synthetic/real_train": 0
+      },
+      "class_names": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ]
+    },
+    "SST-2": {
+      "files": {
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\SST-2\\train-00000-of-00001.parquet": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\SST-2\\validation-00000-of-00001.parquet": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Scripts\\DataGeneration\\SST-2\\settings.py": "634b2df2d737d9d23e3441c737ad377927a37e6a6f426aa946d33935ba2baa4b",
+        "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\SST-2\\synthetic_train_with_definition\\data.parquet": "0a953b65a5bdd599c10f24684730d90dcdabc3bfc8c8a49bc2faf0d7229ea6a4"
+      },
+      "frames": {
+        "real_train": {
+          "rows": 67349,
+          "sha256": "7aff64f8bfaf8f8473d1a5931fd9d444c4fe3b83c9d82f50374a59fdff4ee951",
+          "class_counts": {
+            "0": 29780,
+            "1": 37569
+          },
+          "duplicate_text_rows": 371,
+          "conflicting_label_texts": 5
+        },
+        "validation": {
+          "rows": 872,
+          "sha256": "1634eb46c11b298dc5b58b3948cfb8b56702b64e8f9b2e06391eca5880dfd36f",
+          "class_counts": {
+            "0": 428,
+            "1": 444
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        },
+        "synthetic": {
+          "rows": 67349,
+          "sha256": "65aa704ceb36b61558e7d20bef62ef84287959a28635a4ea56eecadda51177f4",
+          "class_counts": {
+            "0": 29780,
+            "1": 37569
+          },
+          "duplicate_text_rows": 0,
+          "conflicting_label_texts": 0
+        }
+      },
+      "overlaps": {
+        "real_train/validation": 0,
+        "synthetic/validation": 0,
+        "synthetic/real_train": 0
+      },
+      "class_names": [
+        "negative",
+        "positive"
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "index": 1,
+      "dataset": "CLINC150",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "CLINC150",
+        "version": "real",
+        "experiment": "CLINC150_real"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 2000,
+      "splits": {
+        "real_train": {
+          "rows": 15250,
+          "max_tokens": 28,
+          "total_tokens": 128015,
+          "unknown_tokens": 4995,
+          "unknown_token_rate": 0.039018864976760534,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 1566,
+          "unknown_token_rate": 0.06058261441448412,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "dataset": "CLINC150",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "CLINC150",
+        "version": "real",
+        "experiment": "CLINC150_real"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 5000,
+      "splits": {
+        "real_train": {
+          "rows": 15250,
+          "max_tokens": 28,
+          "total_tokens": 128015,
+          "unknown_tokens": 703,
+          "unknown_token_rate": 0.005491543959692224,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 898,
+          "unknown_token_rate": 0.03474022205888042,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "dataset": "CLINC150",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "CLINC150",
+        "version": "real",
+        "experiment": "CLINC150_real"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 5703,
+      "splits": {
+        "real_train": {
+          "rows": 15250,
+          "max_tokens": 28,
+          "total_tokens": 128015,
+          "unknown_tokens": 0,
+          "unknown_token_rate": 0.0,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 803,
+          "unknown_token_rate": 0.031065031529266124,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "dataset": "CLINC150",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "CLINC150",
+        "version": "fake",
+        "experiment": "CLINC150_fake"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 2000,
+      "splits": {
+        "synthetic": {
+          "rows": 15250,
+          "max_tokens": 80,
+          "total_tokens": 311492,
+          "unknown_tokens": 6453,
+          "unknown_token_rate": 0.020716422893685874,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 2723,
+          "unknown_token_rate": 0.10534256644357616,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "dataset": "CLINC150",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "CLINC150",
+        "version": "fake",
+        "experiment": "CLINC150_fake"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 4195,
+      "splits": {
+        "synthetic": {
+          "rows": 15250,
+          "max_tokens": 80,
+          "total_tokens": 311492,
+          "unknown_tokens": 0,
+          "unknown_token_rate": 0.0,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 1748,
+          "unknown_token_rate": 0.0676235057449031,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "dataset": "CLINC150",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "CLINC150",
+        "version": "fake",
+        "experiment": "CLINC150_fake"
+      },
+      "initial_updates": 76250,
+      "vocabulary_size": 4195,
+      "splits": {
+        "synthetic": {
+          "rows": 15250,
+          "max_tokens": 80,
+          "total_tokens": 311492,
+          "unknown_tokens": 0,
+          "unknown_token_rate": 0.0,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 3100,
+          "max_tokens": 24,
+          "total_tokens": 25849,
+          "unknown_tokens": 1748,
+          "unknown_token_rate": 0.0676235057449031,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "dataset": "AG-News",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "AG-News",
+        "version": "real",
+        "experiment": "AG-News_real"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 2000,
+      "splits": {
+        "real_train": {
+          "rows": 107999,
+          "max_tokens": 199,
+          "total_tokens": 4628270,
+          "unknown_tokens": 1095127,
+          "unknown_token_rate": 0.23661692165755238,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 121590,
+          "unknown_token_rate": 0.23748974569319115,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "dataset": "AG-News",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "AG-News",
+        "version": "real",
+        "experiment": "AG-News_real"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 5000,
+      "splits": {
+        "real_train": {
+          "rows": 107999,
+          "max_tokens": 199,
+          "total_tokens": 4628270,
+          "unknown_tokens": 621802,
+          "unknown_token_rate": 0.13434868752255164,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 69425,
+          "unknown_token_rate": 0.13560100003906403,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "dataset": "AG-News",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "AG-News",
+        "version": "real",
+        "experiment": "AG-News_real"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 10000,
+      "splits": {
+        "real_train": {
+          "rows": 107999,
+          "max_tokens": 199,
+          "total_tokens": 4628270,
+          "unknown_tokens": 356341,
+          "unknown_token_rate": 0.0769922670889987,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 40211,
+          "unknown_token_rate": 0.07854017735067777,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "dataset": "AG-News",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "AG-News",
+        "version": "fake",
+        "experiment": "AG-News_fake"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 2000,
+      "splits": {
+        "synthetic": {
+          "rows": 107999,
+          "max_tokens": 276,
+          "total_tokens": 5652137,
+          "unknown_tokens": 1359908,
+          "unknown_token_rate": 0.24060067899981902,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 220183,
+          "unknown_token_rate": 0.43006172116098285,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "dataset": "AG-News",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "AG-News",
+        "version": "fake",
+        "experiment": "AG-News_fake"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 5000,
+      "splits": {
+        "synthetic": {
+          "rows": 107999,
+          "max_tokens": 276,
+          "total_tokens": 5652137,
+          "unknown_tokens": 509286,
+          "unknown_token_rate": 0.09010503460903371,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 163497,
+          "unknown_token_rate": 0.31934255244345483,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "dataset": "AG-News",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "AG-News",
+        "version": "fake",
+        "experiment": "AG-News_fake"
+      },
+      "initial_updates": 539995,
+      "vocabulary_size": 10000,
+      "splits": {
+        "synthetic": {
+          "rows": 107999,
+          "max_tokens": 276,
+          "total_tokens": 5652137,
+          "unknown_tokens": 162444,
+          "unknown_token_rate": 0.02874028000382864,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 12001,
+          "max_tokens": 195,
+          "total_tokens": 511980,
+          "unknown_tokens": 122646,
+          "unknown_token_rate": 0.23955232626274464,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 13,
+      "dataset": "SST-2",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "SST-2",
+        "version": "real",
+        "experiment": "SST-2_real"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 2000,
+      "splits": {
+        "real_train": {
+          "rows": 67349,
+          "max_tokens": 53,
+          "total_tokens": 637324,
+          "unknown_tokens": 120858,
+          "unknown_token_rate": 0.18963353019814097,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 3312,
+          "unknown_token_rate": 0.1927262147221414,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 14,
+      "dataset": "SST-2",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "SST-2",
+        "version": "real",
+        "experiment": "SST-2_real"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 5000,
+      "splits": {
+        "real_train": {
+          "rows": 67349,
+          "max_tokens": 53,
+          "total_tokens": 637324,
+          "unknown_tokens": 58782,
+          "unknown_token_rate": 0.0922325222335892,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 2079,
+          "unknown_token_rate": 0.1209775967413442,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 15,
+      "dataset": "SST-2",
+      "version": "real",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "SST-2",
+        "version": "real",
+        "experiment": "SST-2_real"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 10000,
+      "splits": {
+        "real_train": {
+          "rows": 67349,
+          "max_tokens": 53,
+          "total_tokens": 637324,
+          "unknown_tokens": 16266,
+          "unknown_token_rate": 0.025522340285317986,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 1382,
+          "unknown_token_rate": 0.08041897003200466,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 16,
+      "dataset": "SST-2",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 2000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 2000
+        },
+        "dataset": "SST-2",
+        "version": "fake",
+        "experiment": "SST-2_fake"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 2000,
+      "splits": {
+        "synthetic": {
+          "rows": 67349,
+          "max_tokens": 110,
+          "total_tokens": 755883,
+          "unknown_tokens": 16107,
+          "unknown_token_rate": 0.02130885335428896,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 5406,
+          "unknown_token_rate": 0.31457666569682863,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 17,
+      "dataset": "SST-2",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 5000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 5000
+        },
+        "dataset": "SST-2",
+        "version": "fake",
+        "experiment": "SST-2_fake"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 5000,
+      "splits": {
+        "synthetic": {
+          "rows": 67349,
+          "max_tokens": 110,
+          "total_tokens": 755883,
+          "unknown_tokens": 1190,
+          "unknown_token_rate": 0.0015743177184828869,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 3755,
+          "unknown_token_rate": 0.21850450974687227,
+          "overlength_rows": 0
+        }
+      }
+    },
+    {
+      "index": 18,
+      "dataset": "SST-2",
+      "version": "fake",
+      "tokenizer": "word",
+      "architecture": "mean-pooling",
+      "sequence_length": 320,
+      "tokenizer_params": {
+        "vocabulary_limit": 10000
+      },
+      "parameters": {
+        "seed": 42,
+        "sequence_length": 320,
+        "architecture": "mean-pooling",
+        "embedding_dim": 64,
+        "learning_rate": 0.01,
+        "epochs": 5,
+        "tokenizer_instance": "word",
+        "tokenizer_params": {
+          "vocabulary_limit": 10000
+        },
+        "dataset": "SST-2",
+        "version": "fake",
+        "experiment": "SST-2_fake"
+      },
+      "initial_updates": 336745,
+      "vocabulary_size": 6190,
+      "splits": {
+        "synthetic": {
+          "rows": 67349,
+          "max_tokens": 110,
+          "total_tokens": 755883,
+          "unknown_tokens": 0,
+          "unknown_token_rate": 0.0,
+          "overlength_rows": 0
+        },
+        "validation": {
+          "rows": 872,
+          "max_tokens": 47,
+          "total_tokens": 17185,
+          "unknown_tokens": 3426,
+          "unknown_token_rate": 0.19935990689554844,
+          "overlength_rows": 0
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "CLINC150/real_train/validation: 3 normalized overlapping texts; source data is unchanged.",
+    "AG-News/real_train: 135 duplicate text rows (20 texts have conflicting labels).",
+    "AG-News/validation: 16 duplicate text rows (2 texts have conflicting labels).",
+    "AG-News/real_train/word/{\"vocabulary_limit\": 2000}/real_train: unknown-token rate 23.66% exceeds 20.00%.",
+    "AG-News/real_train/word/{\"vocabulary_limit\": 2000}/validation: unknown-token rate 23.75% exceeds 20.00%.",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 2000}/synthetic: unknown-token rate 24.06% exceeds 20.00%.",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 2000}/validation: unknown-token rate 43.01% exceeds 20.00%.",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 5000}/validation: unknown-token rate 31.93% exceeds 20.00%.",
+    "AG-News/synthetic/word/{\"vocabulary_limit\": 10000}/validation: unknown-token rate 23.96% exceeds 20.00%.",
+    "SST-2/real_train: 371 duplicate text rows (5 texts have conflicting labels).",
+    "SST-2/synthetic/word/{\"vocabulary_limit\": 2000}/validation: unknown-token rate 31.46% exceeds 20.00%.",
+    "SST-2/synthetic/word/{\"vocabulary_limit\": 5000}/validation: unknown-token rate 21.85% exceeds 20.00%."
+  ],
+  "errors": [],
+  "policies": {
+    "overlap_policy": "error",
+    "real_overlap_policy": "warn",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  }
+}

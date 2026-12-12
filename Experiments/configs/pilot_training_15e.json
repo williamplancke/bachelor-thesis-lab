@@ -1,0 +1,25 @@
+{
+  "datasets": ["AG-News"],
+  "versions": ["real", "fake"],
+  "tokenizers": ["word"],
+  "classifiers": ["mean-pooling"],
+  "defaults": {
+    "sequence_length": 320,
+    "embedding_dim": 64,
+    "epochs": 15,
+    "learning_rate": 0.01
+  },
+  "hyperparameters": {
+    "seed": [42],
+    "tokenizer_params": [
+      {"vocabulary_limit": 5000}
+    ]
+  },
+  "preflight": {
+    "overlap_policy": "error",
+    "real_overlap_policy": "warn",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  },
+  "data": {}
+}

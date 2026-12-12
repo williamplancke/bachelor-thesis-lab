@@ -1,0 +1,27 @@
+{
+  "datasets": ["CLINC150", "AG-News", "SST-2"],
+  "versions": ["real", "fake"],
+  "tokenizers": ["word"],
+  "classifiers": ["mean-pooling"],
+  "defaults": {
+    "sequence_length": 320,
+    "embedding_dim": 64,
+    "epochs": 5,
+    "learning_rate": 0.01
+  },
+  "hyperparameters": {
+    "seed": [42],
+    "tokenizer_params": [
+      {"vocabulary_limit": 2000},
+      {"vocabulary_limit": 5000},
+      {"vocabulary_limit": 10000}
+    ]
+  },
+  "preflight": {
+    "overlap_policy": "error",
+    "real_overlap_policy": "warn",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  },
+  "data": {}
+}

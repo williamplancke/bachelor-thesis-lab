@@ -74,6 +74,20 @@ class WordTokenizerTests(unittest.TestCase):
         self.assertEqual(restored.encode(["customer", "happy", "unseen"]),
                          tokenizer.encode(["customer", "happy", "unseen"]))
 
+    def test_lookup_index_tracks_fitted_and_loaded_vocabulary(self):
+        tokenizer = Tokenizer(vocabulary_limit=10000)
+        tokenizer.encode(["early", "late", "late"])
+        tokenizer.fit()
+        tokenizer.freeze_vocabulary()
+        expected = {token: index for index, token in enumerate(tokenizer.vocabulary)}
+        self.assertEqual(tokenizer.token_to_id, expected)
+        self.assertEqual(tokenizer.encode(["late", "early"]), [2, 3])
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "tokenizer.json"
+            tokenizer.save(path)
+            restored = Tokenizer.load(path)
+        self.assertEqual(restored.token_to_id, expected)
+
     def test_legacy_vocabulary_preserves_saved_order(self):
         tokenizer = Tokenizer(vocabulary=["<PAD>", "<UNK>", "zebra", "ant"], vocabulary_limit=4)
         tokenizer.freeze_vocabulary()

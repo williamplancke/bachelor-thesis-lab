@@ -1,0 +1,62 @@
+{
+  "seed": 42,
+  "sequence_length": 320,
+  "architecture": "mean-pooling",
+  "embedding_dim": 64,
+  "learning_rate": 0.01,
+  "epochs": 5,
+  "tokenizer_instance": "word",
+  "tokenizer_params": {
+    "vocabulary_limit": 5000
+  },
+  "dataset": "AG-News",
+  "version": "fake",
+  "experiment": "AG-News_fake",
+  "preflight_report": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\preflight\\20261212_134329_932260.json",
+  "preflight_report_sha256": "d392180561b86c5fe4269af1507b47f415741838c38386ba0fb1cab5b5d8a095",
+  "input_fingerprints": {
+    "files": {
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\train-00000-of-00001.parquet": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Scripts\\DataGeneration\\AG-News\\settings.py": "5399b1f49d2d6d60c0fa1dc2f095dfe9caf571e1aeab7d5e0f485433d6d96e90",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746"
+    },
+    "frames": {
+      "real_train": "0c681a71b8d567c20a0471692934b0ff5d9c359cde9be79ec2179066391f325a",
+      "validation": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+      "synthetic": "c6d46da4c04e17035b999c5b465e9f8d348176805e0050c0a8b93785dfc943b3"
+    }
+  },
+  "validation_frame_sha256": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+  "training_data": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet",
+  "training_frame_sha256": "c6d46da4c04e17035b999c5b465e9f8d348176805e0050c0a8b93785dfc943b3",
+  "training_stage": "initial",
+  "run_format_version": 1,
+  "architecture_params": {
+    "embedding_dim": 64
+  },
+  "total_parameters": 320260,
+  "trainable_parameters": 320260,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "vocabulary_size": 5000,
+  "number_of_classes": 4,
+  "padding_id": 0,
+  "label_to_id": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "optimizer": "SGD",
+  "training_examples": 107999,
+  "completed_epochs": 5,
+  "training_updates": 539995,
+  "batch_size": 1,
+  "device": "cuda",
+  "history_file": "history.json",
+  "validation_frequency": "after every full or partial epoch"
+}

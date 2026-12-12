@@ -12,6 +12,7 @@ class Tokenizer():
                 self.vocabulary.append("<PAD>")
             if "<UNK>" not in self.vocabulary:
                 self.vocabulary.append("<UNK>")
+        self.token_to_id = {token: index for index, token in enumerate(self.vocabulary)}
         self.punctuation = [".", "!", "?", ",", ";"]
         self.sentence_end = [".", "!", "?"]
         if 0 < vocabulary_limit < 2:
@@ -52,14 +53,15 @@ class Tokenizer():
         if not self.frozen_vocabulary and input not in ("<PAD>", "<UNK>"):
             # Count every occurrence, even after the provisional vocabulary is full.
             self.record_word_occurrence(input)
-        if input not in self.vocabulary:
+        if input not in self.token_to_id:
             if not self.frozen_vocabulary and (
                 self.vocabulary_limit <= 0 or len(self.vocabulary) < self.vocabulary_limit
             ):
+                self.token_to_id[input] = len(self.vocabulary)
                 self.vocabulary.append(input)
             else:
                 input = "<UNK>"
-        return self.vocabulary.index(input)
+        return self.token_to_id[input]
     def obtain_word(self, input):
         if 0 <= input < len(self.vocabulary):
             return self.vocabulary[input]
@@ -96,6 +98,7 @@ class Tokenizer():
         if self.vocabulary_limit > 0:
             words = words[:self.vocabulary_limit - 2]
         self.vocabulary = ["<PAD>", "<UNK>"] + words
+        self.token_to_id = {token: index for index, token in enumerate(self.vocabulary)}
         return
     def construct_output(self, tokens):
         sentence_start = True

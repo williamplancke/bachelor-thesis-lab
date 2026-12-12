@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from time import perf_counter
 
 import pandas as pd
 import torch
@@ -7,7 +8,7 @@ import torch
 from Architecture.Classifier import architecture_config, build_model
 from Architecture.Tokenizers.WordTokenizer import Tokenizer as WordTokenizer
 from Architecture.Tokenizers.BytePairTokenizer import SubwordBPETokenizer
-from Training.metrics import classification_metrics, confusion_matrix
+from Training.evaluation import evaluate_dataset
 from Training.data import encode_dataset
 from Training.device import require_cuda
 from Training.load import load_run
@@ -21,6 +22,8 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
     Only optimization/experiment settings come from params in that mode.
     Optional max_updates overrides epochs with an exact optimizer-step budget;
     the last shuffled pass may be partial. Saved epochs counts passes started.
+    Validate after each pass and save history.json; no early stopping or automatic
+    best-checkpoint selection is applied. model.pt always contains final weights.
     """
     if df_train.empty:
         raise ValueError("The training dataset must not be empty.")
@@ -103,7 +106,10 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
     print(f"Model is on {device}")
     classifier.train() # Enable training mode
     training_updates = 0
+    history = []
+    validation_metrics = None
     for epoch in range(training_epochs):
+        epoch_start = perf_counter()
         total_loss = 0.0
         epoch_updates = 0
         # Sample row positions with the same pandas shuffle as the old pipeline.
@@ -125,38 +131,33 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
             if max_updates is not None and training_updates >= max_updates:
                 break
         average_loss = total_loss / epoch_updates
-        print(f"Epoch {epoch + 1}: loss = {average_loss:.4f}")
+        training_seconds = perf_counter() - epoch_start
+        validation_start = perf_counter()
+        validation_metrics = evaluate_dataset(classifier, validation_dataset, labels)
+        history.append({
+            "epoch": epoch + 1, "epoch_updates": epoch_updates,
+            "training_updates": training_updates,
+            "epoch_complete": epoch_updates == len(train_dataset),
+            "training_loss": average_loss, "validation_loss": validation_metrics["loss"],
+            "validation_accuracy": validation_metrics["accuracy"],
+            "validation_macro_f1": validation_metrics["macro_f1"],
+            "training_seconds": training_seconds,
+            "validation_seconds": perf_counter() - validation_start,
+        })
+        print(f"Epoch {epoch + 1}: train loss = {average_loss:.4f}, "
+              f"val loss = {validation_metrics['loss']:.4f}, "
+              f"val accuracy = {validation_metrics['accuracy']:.3f}, "
+              f"val macro F1 = {validation_metrics['macro_f1']:.3f}")
     classifier.eval()
-    targets = []
-    predictions = []
-
-    with torch.no_grad():
-        for input_ids, attention_mask, target in validation_dataset:
-            logits = classifier(input_ids.unsqueeze(0), attention_mask.unsqueeze(0))
-            predicted_id = logits.argmax(dim=1).item()
-            targets.append(target.item())
-            predictions.append(predicted_id)
-    # Summarize validation predictions. Class order matches label_to_id.
-    matrix = confusion_matrix(targets, predictions, len(labels))
-    metrics = classification_metrics(matrix)
+    # Zero-epoch checkpoint checks still need final validation metrics.
+    if validation_metrics is None:
+        validation_metrics = evaluate_dataset(classifier, validation_dataset, labels)
+    # metrics.json always describes the FINAL weights, not the best history row.
     print("Confusion matrix (rows = actual, columns = predicted):")
-    print(pd.DataFrame(matrix, index=labels, columns=labels))
-    print(f"Validation accuracy: {metrics['accuracy']:.3f}")
-    print(f"Validation macro F1: {metrics['macro_f1']:.3f}")
-    per_class = {
-        label: metrics['per_class'][class_id]
-        for label, class_id in label_to_id.items()
-    }
-    print(pd.DataFrame.from_dict(per_class, orient="index"))
-
-    # Store the label order alongside the matrix so it remains interpretable.
-    validation_metrics = {
-        "labels": labels,
-        "confusion_matrix": matrix.tolist(),
-        "accuracy": metrics["accuracy"],
-        "macro_f1": metrics["macro_f1"],
-        "per_class": per_class,
-    }
+    print(pd.DataFrame(validation_metrics["confusion_matrix"], index=labels, columns=labels))
+    print(f"Validation accuracy: {validation_metrics['accuracy']:.3f}")
+    print(f"Validation macro F1: {validation_metrics['macro_f1']:.3f}")
+    print(pd.DataFrame.from_dict(validation_metrics["per_class"], orient="index"))
     # 5. Save everything needed to recreate the trained classifier.
     config = {
         **params,
@@ -182,6 +183,8 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
         "training_updates": training_updates,
         "batch_size": 1,
         "device": str(device),
+        "history_file": "history.json",
+        "validation_frequency": "after every full or partial epoch",
     }
     if run_dir is None:
         project_root = Path(__file__).resolve().parent.parent
@@ -190,6 +193,8 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
     with staged_run(run_dir) as staging_dir:
         with (staging_dir / "metrics.json").open("w", encoding="utf-8") as file:
             json.dump(validation_metrics, file, ensure_ascii=False, indent=2)
+        with (staging_dir / "history.json").open("w", encoding="utf-8") as file:
+            json.dump(history, file, ensure_ascii=False, indent=2)
         torch.save(classifier.state_dict(), staging_dir / "model.pt")
         tokenizer.save(staging_dir / "tokenizer.json")
         with (staging_dir / "config.json").open("w", encoding="utf-8") as file:
