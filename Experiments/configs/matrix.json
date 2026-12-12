@@ -1,6 +1,6 @@
 {
   "datasets": ["CLINC150", "AG-News", "SST-2"],
-  "versions": ["real", "fake", "fake-finetuned"],
+  "versions": ["real", "fake", "fake-replay-control", "fake-finetuned"],
   "tokenizers": ["word", "subword-bpe"],
   "classifiers": ["mean-pooling", "transformer-encoder"],
   "defaults": {

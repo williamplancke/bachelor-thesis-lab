@@ -20,6 +20,13 @@ LEARNING_RATE_FACTOR = 0.1
 SUPPLEMENT_FRACTION = 0.2
 
 
+def supplement_sample_count(original_count, fraction):
+    """Shared rounding rule for replay mixtures and matched continuation budgets."""
+    if not 0 < fraction < 1:
+        raise ValueError("Supplement fraction must be strictly between zero and one.")
+    return max(1, round(original_count * fraction / (1 - fraction)))
+
+
 def replay_mixture(original, supplement, fraction=SUPPLEMENT_FRACTION, seed=42):
     """Keep every original row and sample supplement rows to approximate fraction.
 
@@ -45,7 +52,7 @@ def replay_mixture(original, supplement, fraction=SUPPLEMENT_FRACTION, seed=42):
         raise ValueError("Supplement contains duplicate sentences.")
     if normalized.isin(normalize(original)).any():
         raise ValueError("Supplement overlaps the replay dataset.")
-    count = max(1, round(len(original) * fraction / (1 - fraction)))
+    count = supplement_sample_count(len(original), fraction)
     sampled = supplement[["text", "intent"]].sample(n=count, replace=True, random_state=seed)
     mixture = pd.concat([original[["text", "intent"]], sampled], ignore_index=True)
     metadata = {

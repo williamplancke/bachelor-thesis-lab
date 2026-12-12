@@ -3,6 +3,7 @@ import argparse
 from copy import deepcopy
 from itertools import product
 import json
+from math import isfinite
 from pathlib import Path
 import warnings
 
@@ -11,11 +12,11 @@ import pandas as pd
 from Experiments.common import (
     PARAMS, PROJECT_ROOT, load_training_data, validate_synthetic_data,
 )
-from Experiments.Synthetic_data_finetuned import replay_mixture
+from Experiments.Synthetic_data_finetuned import replay_mixture, supplement_sample_count
 from Training.train import main as train
 
 DATASETS = ("CLINC150", "AG-News", "SST-2")
-VERSIONS = ("real", "fake", "fake-finetuned")
+VERSIONS = ("real", "fake", "fake-replay-control", "fake-finetuned")
 TOKENIZERS = ("word", "subword-bpe")
 CLASSIFIERS = ("mean-pooling", "transformer-encoder")
 DEFAULT_CONFIG = Path(__file__).parent / "configs" / "matrix.json"
@@ -71,8 +72,34 @@ def read_synthetic(path):
     return frame
 
 
-def run_experiment(params, config):
-    """One condition; fine-tuning saves both stages and retains its parent link."""
+def continuation_settings(params, tuning, original_count):
+    """Use the treatment's epoch budget for BOTH branches unless steps are explicit."""
+    factor = tuning.get("learning_rate_factor", 0.1)
+    epochs = tuning.get("epochs", 3)
+    if not isinstance(factor, (int, float)) or isinstance(factor, bool) or not isfinite(factor) or factor <= 0:
+        raise ValueError("Fine-tuning learning_rate_factor must be positive and finite.")
+    if not isinstance(epochs, int) or isinstance(epochs, bool) or epochs < 1:
+        raise ValueError("Fine-tuning epochs must be a positive integer.")
+    reference_size = original_count + supplement_sample_count(
+        original_count, tuning.get("supplement_fraction", 0.2),
+    )
+    updates = tuning.get("max_updates", epochs * reference_size)
+    if not isinstance(updates, int) or isinstance(updates, bool) or updates < 1:
+        raise ValueError("Fine-tuning max_updates must be a positive integer.")
+    return {
+        "learning_rate": params["learning_rate"] * factor,
+        "max_updates": updates, "optimizer_reset": True,
+        "continuation_budget_reference_examples": reference_size,
+        "continuation_budget_reference_epochs": epochs,
+    }
+
+
+def run_experiment(params, config, initial_runs=None):
+    """One condition; reuse initial checkpoints within this matrix invocation.
+
+    Control and treatment independently reload the same immutable checkpoint.
+    The optional cache is deliberately local to one invocation, not disk resume.
+    """
     params = deepcopy(params)
     real, validation = load_training_data(params["dataset"])
     paths = data_paths(config, params["dataset"])
@@ -81,28 +108,37 @@ def run_experiment(params, config):
     original = read_synthetic(paths["synthetic"])
     validate_synthetic_data(original, real)
     params["training_data"] = str(paths["synthetic"])
-    if params["version"] == "fake":
-        return train(original, validation, params, label_col_name="intent")
-
     tuning = config.get("finetuning", {})
-    factor = tuning.get("learning_rate_factor", 0.1)
-    epochs = tuning.get("epochs", 3)
-    if not isinstance(factor, (int, float)) or factor <= 0:
-        raise ValueError("Fine-tuning learning_rate_factor must be positive.")
-    if not isinstance(epochs, int) or isinstance(epochs, bool) or epochs < 1:
-        raise ValueError("Fine-tuning epochs must be a positive integer.")
-    mixture, info = replay_mixture(
-        original, read_synthetic(paths["supplement"]),
-        fraction=tuning.get("supplement_fraction", 0.2), seed=params["seed"],
-    )
-    warnings.warn("Supplement labels are generator-assigned; mechanical checks do not ensure semantic correctness.")
-    initial = train(original, validation, {
-        **params, "experiment": params["experiment"] + "_initial", "training_stage": "initial",
-    }, label_col_name="intent")
-    return train(mixture, validation, {
-        **params, **info, "training_stage": "full_finetuning", "optimizer_reset": True,
-        "supplement_data": str(paths["supplement"]),
-        "learning_rate": params["learning_rate"] * factor, "epochs": epochs,
+    continuation = {}
+    training_frame = original
+    info = {}
+    if params["version"] != "fake":
+        continuation = continuation_settings(params, tuning, len(original))
+        if params["version"] == "fake-finetuned":
+            training_frame, info = replay_mixture(
+                original, read_synthetic(paths["supplement"]),
+                fraction=tuning.get("supplement_fraction", 0.2), seed=params["seed"],
+            )
+            info["supplement_data"] = str(paths["supplement"])
+            warnings.warn("Supplement labels are generator-assigned; mechanical checks do not ensure semantic correctness.")
+        else:
+            info = {"replay_examples_per_epoch": len(original),
+                    "supplement_examples_per_epoch": 0, "actual_supplement_fraction": 0.0}
+
+    initial_params = {
+        **params, "version": "fake", "experiment": f"{params['dataset']}_fake",
+        "training_stage": "initial",
+    }
+    key = json.dumps(initial_params, sort_keys=True)
+    initial_runs = {} if initial_runs is None else initial_runs
+    if key not in initial_runs:
+        initial_runs[key] = train(original, validation, initial_params, label_col_name="intent")
+    initial = initial_runs[key]
+    if params["version"] == "fake":
+        return initial
+    return train(training_frame, validation, {
+        **params, **continuation, **info,
+        "training_stage": "replay_control" if params["version"] == "fake-replay-control" else "full_finetuning",
     }, label_col_name="intent", checkpoint=initial)
 
 
@@ -134,17 +170,18 @@ def main(argv=None):
         if getattr(args, key) is not None:
             config[key] = getattr(args, key)
     specs = expand_matrix(config)
-    print(f"{len(specs)} experiments (fine-tuned conditions each train two stages)")
+    print(f"{len(specs)} conditions (synthetic conditions share initial checkpoints within this run)")
     if args.dry_run:
         for index, spec in enumerate(specs, 1):
             print(f"{index}: {json.dumps(spec, sort_keys=True)}")
         return specs
     preflight(specs, config)
     results = []
+    initial_runs = {}
     for index, spec in enumerate(specs, 1):
         print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
               f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
-        results.append(run_experiment(spec, config))
+        results.append(run_experiment(spec, config, initial_runs))
     return results
 
 

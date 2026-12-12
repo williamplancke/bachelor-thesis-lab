@@ -18,9 +18,18 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
 
     Checkpoint mode preserves the model, frozen tokenizer, and original labels.
     Only optimization/experiment settings come from params in that mode.
+    Optional max_updates overrides epochs with an exact optimizer-step budget;
+    the last shuffled pass may be partial. Saved epochs counts passes started.
     """
     if df_train.empty:
         raise ValueError("The training dataset must not be empty.")
+
+    max_updates = params.get("max_updates")
+    if max_updates is not None and (
+        not isinstance(max_updates, int) or isinstance(max_updates, bool) or max_updates < 1
+    ):
+        raise ValueError("max_updates must be a positive integer.")
+    training_epochs = (max_updates + len(df_train) - 1) // len(df_train) if max_updates is not None else params["epochs"]
 
     device = params.get("device", "cuda" if torch.cuda.is_available() else "cpu")
     loaded = None
@@ -59,7 +68,7 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
             # BPE needs corpus-wide pair counts before it can encode text.
             tokenizer.words_to_characters(words)
         else:
-            # The word tokenizer builds its vocabulary while encoding.
+            # Collect word counts; fit() then selects the final vocabulary.
             tokenizer.encode(words)
     print("Building vocabulary")
     if loaded is None:
@@ -92,8 +101,10 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
     classifier.to(device)
     print(f"Model is on {device}")
     classifier.train() # Enable training mode
-    for epoch in range(params["epochs"]):
+    training_updates = 0
+    for epoch in range(training_epochs):
         total_loss = 0.0
+        epoch_updates = 0
         # Sample row positions with the same pandas shuffle as the old pipeline.
         shuffled_indices = pd.Series(range(len(train_dataset))).sample(
             frac=1,
@@ -108,7 +119,11 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
             loss.backward()       # Calculate gradients; weights are unchanged yet.
             optimizer.step()      # Update the embedding and classifier weights.
             total_loss += loss.item() # Extract tensor content as 1 scaler value
-        average_loss = total_loss / len(df_train)
+            training_updates += 1
+            epoch_updates += 1
+            if max_updates is not None and training_updates >= max_updates:
+                break
+        average_loss = total_loss / epoch_updates
         print(f"Epoch {epoch + 1}: loss = {average_loss:.4f}")
     classifier.eval()
     targets = []
@@ -161,7 +176,9 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
         "label_to_id": label_to_id,
         "optimizer": "SGD",
         "training_examples": len(df_train),
-        "training_updates": len(df_train) * params["epochs"],
+        "epochs": training_epochs,
+        "completed_epochs": training_updates // len(df_train),
+        "training_updates": training_updates,
         "batch_size": 1,
         "device": str(device),
     }

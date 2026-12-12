@@ -33,10 +33,10 @@ class MatrixTests(unittest.TestCase):
 
     def test_default_matrix_and_hyperparameter_product(self):
         config = json.loads(run.DEFAULT_CONFIG.read_text())
-        self.assertEqual(len(run.expand_matrix(config)), 36)
+        self.assertEqual(len(run.expand_matrix(config)), 48)
         config["hyperparameters"] = {"seed": [42, 43], "learning_rate": [0.01, 0.1]}
         specs = run.expand_matrix(config)
-        self.assertEqual(len(specs), 144)
+        self.assertEqual(len(specs), 192)
         specs[0]["tokenizer_params"]["vocabulary_limit"] = 1
         self.assertEqual(specs[1]["tokenizer_params"]["vocabulary_limit"], 500)
 
@@ -80,13 +80,16 @@ class MatrixTests(unittest.TestCase):
                     with self.subTest(dataset=dataset, version=version), \
                          patch.object(run, "load_training_data", return_value=(self.original, self.original)), \
                          patch.object(run, "train", side_effect=[root / "initial", root / "final"]) as trainer:
-                        if version == "fake-finetuned":
-                            with self.assertWarns(UserWarning):
+                        if version in ("fake-replay-control", "fake-finetuned"):
+                            if version == "fake-finetuned":
+                                with self.assertWarns(UserWarning):
+                                    result = run.run_experiment(spec, config)
+                            else:
                                 result = run.run_experiment(spec, config)
                             self.assertEqual(trainer.call_count, 2)
                             final = trainer.call_args
                             self.assertEqual(final.kwargs["checkpoint"], root / "initial")
-                            self.assertEqual(final.args[2]["epochs"], 3)
+                            self.assertEqual(final.args[2]["max_updates"], 9)
                             self.assertEqual(final.args[2]["learning_rate"], spec["learning_rate"] * 0.1)
                             self.assertEqual(result, root / "final")
                         else:

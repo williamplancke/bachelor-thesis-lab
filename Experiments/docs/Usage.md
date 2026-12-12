@@ -24,7 +24,7 @@ fine-tuning inputs from these folders relative to the project root.
 ## Preview and run
 
 ```bash
-# Preview the default 36 conditions without loading data or training.
+# Preview the default 48 conditions without loading data or training.
 python -m Experiments.run --dry-run
 
 # Run one condition.
@@ -40,13 +40,13 @@ python -m Experiments.run --config Experiments/configs/my_matrix.json
 `Experiments/configs/matrix.json` defines the Cartesian product:
 
 - datasets: `CLINC150`, `AG-News`, `SST-2`
-- versions: `real`, `fake`, `fake-finetuned`
+- versions: `real`, `fake`, `fake-replay-control`, `fake-finetuned`
 - tokenizers: `word`, `subword-bpe`
 - classifiers: `mean-pooling`, `transformer-encoder`
 - hyperparameters: each key contains a list of values to cross
 
 For example, `"seed": [42, 43]` and `"learning_rate": [0.01, 0.001]`
-yield four hyperparameter combinations and **144 conditions**. Put fixed training
+yield four hyperparameter combinations and **192 conditions**. Put fixed training
 settings in `defaults`. Nested dictionaries, such as `tokenizer_params` or
 `architecture_params`, can be grid values too; each dictionary is one complete
 setting, not a recursively expanded grid. Architecture-specific settings should
@@ -55,10 +55,18 @@ be used in a matrix restricted to that classifier.
 ## Data and versions
 
 - `real`: real training data, real validation data.
-- `fake`: synthetic training data, the same real validation data.
-- `fake-finetuned`: synthetic training followed by full-model fine-tuning on
-  synthetic replay plus a sampled synthetic supplement. Both stages save runs;
-  the second preserves the first stage's tokenizer and label mapping.
+- `fake`: initial synthetic training, evaluated on real validation data.
+- `fake-replay-control`: continue from the initial synthetic checkpoint using
+  only the original synthetic data.
+- `fake-finetuned`: continue from that SAME initial checkpoint using synthetic
+  replay plus a sampled synthetic supplement.
+
+Within one matrix invocation, matching synthetic conditions share one initial
+checkpoint (same dataset, tokenizer, classifier, seed, and initial settings).
+The control and treatment each independently reload that checkpoint, preserving
+its tokenizer and label mapping. Neither branch starts from the other's result.
+If only continuation conditions are selected, the runner creates their initial
+checkpoint automatically. The control does not require a supplement file.
 
 By default, synthetic training uses
 `Data/<dataset>/synthetic_train_with_definition/data.parquet`; supplements use
@@ -88,12 +96,43 @@ AG-News uses the generation pipeline's fixed grouped training/validation split,
 not its test set. SST-2 uses its supplied validation split. CLINC150 keeps its
 existing train/validation splits. No test split is loaded.
 
-`finetuning` controls `epochs`, `learning_rate_factor`, and
-`supplement_fraction`. The defaults preserve the earlier CLINC150 procedure.
+## Matched continuation budget
+
+Both continuation branches use the same seed, reset SGD optimizer, reduced
+learning rate, batch size (one), and exact number of optimizer updates.
+
+By default, the budget is `finetuning.epochs * mixture_size`, where mixture size
+is the original row count plus the supplement sample count computed using
+`finetuning.supplement_fraction`. This retains the previous treatment budget,
+while giving the replay-only control the SAME number of updates. The control
+may therefore traverse its smaller dataset more times and stop mid-epoch.
+
+To set an explicit budget instead, add `max_updates` to `finetuning`:
+
+```json
+"finetuning": {
+  "max_updates": 10000,
+  "learning_rate_factor": 0.1,
+  "supplement_fraction": 0.2
+}
+```
+
+`max_updates` overrides the epoch-derived continuation budget, not the initial
+training duration. Saved configs record the exact `training_updates`, requested
+`max_updates`, passes started (`epochs`), full passes (`completed_epochs`), and
+`parent_checkpoint`. Compare control versus treatment to estimate the benefit
+of including the supplement under a fixed update budget; the initial `fake`
+run remains the before-continuation baseline.
+
+The legacy `Synthetic_data_finetuned` entry point retains its earlier two-stage
+procedure without the matched control. Use the matrix runner for this comparison.
 
 Runs are saved separately under `Runs/`. Dataset, version, seed, tokenizer,
 classifier, hyperparameters, source paths, and fine-tuning parent checkpoint are
 recorded in run configs. Runs execute sequentially and stop on the first failure;
 rerunning a matrix creates new runs rather than resuming or overwriting them.
-The 36 conditions include 12 two-stage conditions, i.e. 48 training stages per
-hyperparameter combination.
+The default matrix is **3 datasets × 4 versions × 2 tokenizers × 2 classifiers
+= 48 conditions** per hyperparameter combination. With initial-checkpoint reuse,
+these produce 48 unique training runs: 12 real, 12 initial synthetic, 12 replay
+controls, and 12 supplement treatments. Cache reuse lasts only for this process;
+there is no automatic reuse of checkpoints from earlier invocations.
