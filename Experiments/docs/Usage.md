@@ -101,6 +101,7 @@ Policy defaults are explicit in `Experiments/configs/matrix.json`:
 ```json
 "preflight": {
   "overlap_policy": "error",
+  "real_overlap_policy": "warn",
   "real_duplicates_policy": "warn",
   "unknown_token_warning_threshold": 0.2
 }
@@ -110,13 +111,15 @@ Native real-data duplicates are reported but retained by default, preserving the
 benchmark splits. Use `real_duplicates_policy: "error"` to reject them too.
 Synthetic and supplement duplicates always fail.
 
-**CLINC150 currently has three normalized real train/validation overlaps. The
-strict default will block its runs.** Preflight does not silently remove rows or
-rewrite any source files. Decide the research policy first: retain the canonical
-splits with an explicit `overlap_policy: "warn"` acknowledgement and report that
-limitation, or prepare a separately documented clean split. Warning-only overlap
-handling does not remove leakage. It applies to validation-overlap checks, not
-to synthetic/supplement copies of real training text.
+**The configured research policy retains the original benchmark splits.**
+CLINC150's three native train/validation overlaps (including two conflicting
+labels) are treated as existing dataset noise: `real_overlap_policy: "warn"`
+records them without blocking training. No source rows are removed or rewritten.
+Report this small overlap as a dataset limitation; retaining it does not make
+those examples independent. Synthetic/supplement validation overlaps remain
+errors under `overlap_policy: "error"`, and copies of real training text always
+fail. In custom configurations, omitted `real_overlap_policy` inherits
+`overlap_policy`, so relaxing native-overlap handling requires an explicit choice.
 
 Successful and failed audits save JSON under `Runs/preflight/<timestamp>.json`.
 Set an explicit destination with `--preflight-report path/to/audit.json` (that

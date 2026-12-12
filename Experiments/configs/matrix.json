@@ -20,6 +20,7 @@
   },
   "preflight": {
     "overlap_policy": "error",
+    "real_overlap_policy": "warn",
     "real_duplicates_policy": "warn",
     "unknown_token_warning_threshold": 0.2
   },

@@ -247,18 +247,20 @@ def check_matrix(specs, config, *, load_data, paths_for, read_synthetic, continu
         report["status"] = "failed"
         raise PreflightError(report)
     overlap_policy = options.get("overlap_policy", "error")
+    real_overlap_policy = options.get("real_overlap_policy", overlap_policy)
     duplicates_policy = options.get("real_duplicates_policy", "warn")
     threshold = options.get("unknown_token_warning_threshold", 0.2)
-    if set(options) - {"overlap_policy", "real_duplicates_policy", "unknown_token_warning_threshold"}:
+    if set(options) - {"overlap_policy", "real_overlap_policy", "real_duplicates_policy", "unknown_token_warning_threshold"}:
         report["errors"].append("Unknown preflight option(s).")
-    if overlap_policy not in ("error", "warn") or duplicates_policy not in ("error", "warn"):
+    if any(policy not in ("error", "warn") for policy in (overlap_policy, real_overlap_policy, duplicates_policy)):
         report["errors"].append("Overlap and real-duplicate policies must be 'error' or 'warn'.")
     if not isinstance(threshold, Real) or isinstance(threshold, bool) or not isfinite(threshold) or not 0 <= threshold <= 1:
         report["errors"].append("unknown_token_warning_threshold must be between zero and one.")
     if report["errors"]:
         report["status"] = "failed"
         raise PreflightError(report)
-    report["policies"] = {"overlap_policy": overlap_policy, "real_duplicates_policy": duplicates_policy,
+    report["policies"] = {"overlap_policy": overlap_policy, "real_overlap_policy": real_overlap_policy,
+                          "real_duplicates_policy": duplicates_policy,
                           "unknown_token_warning_threshold": threshold}
 
     def issue(message, policy="error"):
@@ -345,6 +347,8 @@ def check_matrix(specs, config, *, load_data, paths_for, read_synthetic, continu
                 dataset_report["overlaps"][f"{first}/{second}"] = overlap
                 if overlap:
                     policy = overlap_policy if second == "validation" else "error"
+                    if (first, second) == ("real_train", "validation"):
+                        policy = real_overlap_policy
                     issue(f"{dataset}/{first}/{second}: {overlap} normalized overlapping texts; source data is unchanged.", policy)
         except (ValueError, TypeError, KeyError, OSError) as error:
             issue(f"{dataset}: {error}")

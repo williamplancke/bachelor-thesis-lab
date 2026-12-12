@@ -127,6 +127,19 @@ class PreflightTests(unittest.TestCase):
         self.assertTrue(any("overlapping" in message for message in report["warnings"]))
         self.assertEqual(self.paths["validation"].read_bytes(), before)
 
+    def test_native_overlap_warning_does_not_relax_generated_overlap_checks(self):
+        self.config["versions"] = ["fake-finetuned"]
+        self.config["preflight"] = {"real_overlap_policy": "warn", "overlap_policy": "error"}
+        self.validation.assign(text=["real red", "check blue"]).to_parquet(self.paths["validation"], index=False)
+        report = self.audit()
+        self.assertEqual(report["policies"]["real_overlap_policy"], "warn")
+        self.assertTrue(any("real_train/validation" in message for message in report["warnings"]))
+        self.fake.assign(text=["check blue", "fake blue"]).to_parquet(self.paths["fake"], index=False)
+        self.assertTrue(any("synthetic/validation" in message for message in self.failure()["errors"]))
+        self.fake.to_parquet(self.paths["fake"], index=False)
+        self.supplement.assign(text=["check blue", "extra blue"]).to_parquet(self.paths["supplement"], index=False)
+        self.assertTrue(any("supplement/validation" in message for message in self.failure()["errors"]))
+
     def test_synthetic_validation_and_real_training_overlaps_fail(self):
         self.config["versions"] = ["fake"]
         for text in ("check red", "real red"):
