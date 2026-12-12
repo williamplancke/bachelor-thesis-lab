@@ -1,6 +1,7 @@
 """Configuration-driven experiment matrix: python -m Experiments.run --dry-run."""
 import argparse
 from copy import deepcopy
+from datetime import datetime
 from itertools import product
 import json
 from math import isfinite
@@ -13,6 +14,7 @@ from Experiments.common import (
     PARAMS, PROJECT_ROOT, load_training_data, validate_synthetic_data,
 )
 from Experiments.Synthetic_data_finetuned import replay_mixture, supplement_sample_count
+from Experiments.preflight import check_matrix, file_sha256, frame_sha256, verify_inputs, verify_frame
 from Training.train import main as train
 from Training.device import require_cuda
 
@@ -103,12 +105,18 @@ def run_experiment(params, config, initial_runs=None):
     """
     params = deepcopy(params)
     real, validation = load_training_data(params["dataset"])
+    verify_frame(real, "real_train", params)
+    verify_frame(validation, "validation", params)
+    params["validation_frame_sha256"] = frame_sha256(validation)
     paths = data_paths(config, params["dataset"])
     if params["version"] == "real":
+        params["training_frame_sha256"] = frame_sha256(real)
         return train(real, validation, params, label_col_name="intent")
     original = read_synthetic(paths["synthetic"])
+    verify_frame(original, "synthetic", params)
     validate_synthetic_data(original, real)
     params["training_data"] = str(paths["synthetic"])
+    params["training_frame_sha256"] = frame_sha256(original)
     tuning = config.get("finetuning", {})
     continuation = {}
     training_frame = original
@@ -116,8 +124,10 @@ def run_experiment(params, config, initial_runs=None):
     if params["version"] != "fake":
         continuation = continuation_settings(params, tuning, len(original))
         if params["version"] == "fake-finetuned":
+            supplement = read_synthetic(paths["supplement"])
+            verify_frame(supplement, "supplement", params)
             training_frame, info = replay_mixture(
-                original, read_synthetic(paths["supplement"]),
+                original, supplement,
                 fraction=tuning.get("supplement_fraction", 0.2), seed=params["seed"],
             )
             info["supplement_data"] = str(paths["supplement"])
@@ -139,22 +149,22 @@ def run_experiment(params, config, initial_runs=None):
         return initial
     return train(training_frame, validation, {
         **params, **continuation, **info,
+        "training_frame_sha256": frame_sha256(training_frame),
         "training_stage": "replay_control" if params["version"] == "fake-replay-control" else "full_finetuning",
     }, label_col_name="intent", checkpoint=initial)
 
 
 def preflight(specs, config):
-    """Reject absent generated inputs before starting any expensive training."""
-    required = set()
-    for spec in specs:
-        paths = data_paths(config, spec["dataset"])
-        if spec["version"] != "real":
-            required.add(paths["synthetic"])
-        if spec["version"] == "fake-finetuned":
-            required.add(paths["supplement"])
-    missing = sorted(str(path) for path in required if not path.is_file())
-    if missing:
-        raise FileNotFoundError("Generate these inputs or configure data paths first:\n" + "\n".join(missing))
+    """Audit all selected conditions before any model initialization/optimization."""
+    return check_matrix(specs, config, load_data=load_training_data,
+                        paths_for=data_paths, read_synthetic=read_synthetic,
+                        continuation_settings=continuation_settings)
+
+
+def save_preflight_report(report, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    print(f"Preflight {report['status']}: {path}", flush=True)
 
 
 def main(argv=None):
@@ -165,6 +175,8 @@ def main(argv=None):
     parser.add_argument("--tokenizers", nargs="+", choices=TOKENIZERS)
     parser.add_argument("--classifiers", nargs="+", choices=CLASSIFIERS)
     parser.add_argument("--dry-run", action="store_true", help="Print combinations without reading data or training")
+    parser.add_argument("--preflight-only", action="store_true", help="Audit selected inputs/tokenizers without training")
+    parser.add_argument("--preflight-report", type=Path, help="JSON audit destination (default: Runs/preflight/<timestamp>.json)")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
     for key in ("datasets", "versions", "tokenizers", "classifiers"):
@@ -179,13 +191,32 @@ def main(argv=None):
     # Fail before reading datasets or starting any selected condition.
     for spec in specs:
         require_cuda(spec.get("device"))
-    preflight(specs, config)
+    report_path = (args.preflight_report or PROJECT_ROOT / "Runs" / "preflight" /
+                   f"{datetime.now():%Y%m%d_%H%M%S_%f}.json").resolve()
+    try:
+        audit = preflight(specs, config)
+    except (ValueError, FileNotFoundError) as error:
+        if hasattr(error, "report"):
+            save_preflight_report(error.report, report_path)
+        raise
+    save_preflight_report(audit, report_path)
+    if args.preflight_only:
+        return audit
+    report_hash = file_sha256(report_path)
     results = []
     initial_runs = {}
     for index, spec in enumerate(specs, 1):
         print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
               f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
-        results.append(run_experiment(spec, config, initial_runs))
+        inputs = audit["datasets"][spec["dataset"]]
+        verify_inputs(inputs)
+        params = {
+            **spec, "preflight_report": str(report_path), "preflight_report_sha256": report_hash,
+            "input_fingerprints": {"files": inputs["files"], "frames": {
+                name: stats["sha256"] for name, stats in inputs["frames"].items()
+            }},
+        }
+        results.append(run_experiment(params, config, initial_runs))
     return results
 
 

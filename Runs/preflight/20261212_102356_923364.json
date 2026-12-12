@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-12T09:23:56.923722+00:00",
+  "status": "failed",
+  "matrix_sha256": "674477d66c12b19413290d80627342cbdfd97dd31cbe7661af46241ed44ba23f",
+  "datasets": {},
+  "conditions": [],
+  "warnings": [],
+  "errors": [
+    "Missing input: C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\finetuning_candidates_v6\\data.parquet",
+    "Missing input: C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\SST-2\\finetuning_candidates_v6\\data.parquet"
+  ],
+  "policies": {
+    "overlap_policy": "error",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  }
+}

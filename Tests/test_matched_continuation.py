@@ -11,7 +11,7 @@ import warnings
 import pandas as pd
 import torch
 
-from Experiments import run
+from Experiments import preflight, run
 from Training.train import main as train
 from Training.load import load_run
 
@@ -96,11 +96,19 @@ class MatchedContinuationTests(unittest.TestCase):
                         calls.append((saved, len(steps) - before))
                         return saved
 
-                    with patch.object(run, "load_training_data", return_value=(self.original, self.original)), \
+                    real = self.original.assign(text=["real alpha", "real beta", "real gamma"])
+                    validation = self.original.assign(text=["hi", "bye", "ok"])
+                    real_path, validation_path = root / "real.parquet", root / "validation.parquet"
+                    real.to_parquet(real_path)
+                    validation.to_parquet(validation_path)
+                    with patch.object(preflight, "real_source_paths", return_value=[real_path, validation_path]), \
+                         patch.object(run, "load_training_data", return_value=(real, validation)), \
                          patch.object(run, "train", side_effect=train_tiny), \
                          patch.object(torch.optim.SGD, "step", step), warnings.catch_warnings():
                         warnings.simplefilter("ignore", UserWarning)
-                        treatment_path, control_path, base_path = run.main(["--config", str(config_path)])
+                        treatment_path, control_path, base_path = run.main([
+                            "--config", str(config_path), "--preflight-report", str(root / "preflight.json"),
+                        ])
                     self.assertEqual(len(calls), 3)  # Initial training occurs exactly once.
                     self.assertEqual([count for _, count in calls], [3, 7, 7])
                     base, control, treatment = map(load_run, (base_path, control_path, treatment_path))
@@ -129,9 +137,17 @@ class MatchedContinuationTests(unittest.TestCase):
             config["data"] = {"CLINC150": {"synthetic": str(fake_path),
                                             "supplement": str(Path(directory) / "missing.parquet")}}
             spec = run.expand_matrix(config)[0]
-            run.preflight([spec], config)
-            with patch.object(run, "load_training_data", return_value=(self.original, self.original)), \
-                 patch.object(run, "train", return_value=Path(directory) / "run") as trainer:
+            real = self.original.assign(text=["real alpha", "real beta", "real gamma"])
+            validation = self.original.assign(text=["hi", "bye", "ok"])
+            real_path, validation_path = Path(directory) / "real.parquet", Path(directory) / "validation.parquet"
+            real.to_parquet(real_path)
+            validation.to_parquet(validation_path)
+            with patch.object(preflight, "real_source_paths", return_value=[real_path, validation_path]), \
+                 patch.object(run, "load_training_data", return_value=(real, validation)), \
+                 patch.object(run, "train", return_value=Path(directory) / "run") as trainer, \
+                 warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                run.preflight([spec], config)
                 run.run_experiment(spec, config)
             self.assertEqual(trainer.call_count, 2)
             self.assertEqual(trainer.call_args.args[2]["max_updates"], 12)

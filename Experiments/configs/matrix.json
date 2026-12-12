@@ -18,5 +18,10 @@
     "learning_rate_factor": 0.1,
     "supplement_fraction": 0.2
   },
+  "preflight": {
+    "overlap_policy": "error",
+    "real_duplicates_policy": "warn",
+    "unknown_token_warning_threshold": 0.2
+  },
   "data": {}
 }

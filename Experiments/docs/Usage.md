@@ -8,6 +8,7 @@ Use `python -m Experiments.run` from the project root. The older `Real_data`,
 ```text
 Experiments/
   run.py, common.py       # Matrix runner and shared dataset utilities
+  preflight.py            # Read-only data/config/tokenizer audits
   Real_data.py, Synthetic_data_*.py  # Earlier experiment entry points
   audit_data.py           # Dataset auditing
   configs/                # Experiment matrix configuration
@@ -42,7 +43,10 @@ CUDA-policy error checks still run. No full datasets are trained by the tests.
 # Preview the default 48 conditions without loading data or training.
 python -m Experiments.run --dry-run
 
-# Run one condition.
+# Audit selected available inputs and tokenizers, without model training.
+python -m Experiments.run --preflight-only --datasets AG-News SST-2 --versions real fake
+
+# Run one condition (automatically audits the entire selected matrix first).
 python -m Experiments.run --datasets SST-2 --versions real --tokenizers word --classifiers mean-pooling
 
 # Run both tokenizers and classifiers on the real datasets (12 conditions).
@@ -66,6 +70,68 @@ settings in `defaults`. Nested dictionaries, such as `tokenizer_params` or
 `architecture_params`, can be grid values too; each dictionary is one complete
 setting, not a recursively expanded grid. Architecture-specific settings should
 be used in a matrix restricted to that classifier.
+
+## Preflight checks and reports
+
+Every normal invocation audits **all selected conditions before any training**.
+Use `--preflight-only` to stop after the audit, or `--dry-run` to list combinations
+without reading data or fitting tokenizers. Preflight fits tokenizers on training
+text only, on the CPU; it does not allocate encoded GPU datasets or instantiate
+classifiers. BPE audits can take a few minutes on the larger datasets. CUDA is
+still checked before the audit, except for `--dry-run`.
+
+Checks cover:
+
+- Nonempty schemas/text, missing values, integer labels, imported ClassLabel
+  mappings, per-class counts, and synthetic distributions matching real training.
+- Casefold/whitespace-normalized duplicates, conflicting duplicate labels, and
+  train/validation overlaps. Synthetic/supplement overlaps with real training
+  data are rejected; replay/supplement overlaps are also rejected.
+- Numeric/tokenizer/classifier settings, supported parameter names, transformer
+  dimensions/sequence capacity, seeds, and matched continuation budgets.
+- Actual token counts for training, validation, and all supplement source rows,
+  using the same fitted/frozen tokenizer as that initial condition. Overlength
+  rows fail rather than being silently truncated. Continuation never fits a new
+  tokenizer on the supplement.
+- Unknown-token rates for each split. The default warning threshold is 20% of
+  encoded tokens; these warnings are diagnostic, not automatic vocabulary tuning.
+
+Policy defaults are explicit in `Experiments/configs/matrix.json`:
+
+```json
+"preflight": {
+  "overlap_policy": "error",
+  "real_duplicates_policy": "warn",
+  "unknown_token_warning_threshold": 0.2
+}
+```
+
+Native real-data duplicates are reported but retained by default, preserving the
+benchmark splits. Use `real_duplicates_policy: "error"` to reject them too.
+Synthetic and supplement duplicates always fail.
+
+**CLINC150 currently has three normalized real train/validation overlaps. The
+strict default will block its runs.** Preflight does not silently remove rows or
+rewrite any source files. Decide the research policy first: retain the canonical
+splits with an explicit `overlap_policy: "warn"` acknowledgement and report that
+limitation, or prepare a separately documented clean split. Warning-only overlap
+handling does not remove leakage. It applies to validation-overlap checks, not
+to synthetic/supplement copies of real training text.
+
+Successful and failed audits save JSON under `Runs/preflight/<timestamp>.json`.
+Set an explicit destination with `--preflight-report path/to/audit.json` (that
+report destination is replaced if it already exists). Reports contain effective
+condition settings, class counts, overlap counts, token diagnostics, warnings,
+errors, and SHA-256 fingerprints of source files and effective split rows in
+order. They contain no validation utterances and never load the test split.
+
+Each saved training config links to the preflight report, hashes that report,
+and includes input fingerprints plus hashes of its actual training frame
+(including the sampled replay mixture) and validation frame. Sources and effective frames are rechecked
+before training, so an input change requires a fresh audit. Tokenizer audits are
+cached across classifier/seed combinations inside preflight; actual training
+still fits its own tokenizer. A missing required input stops preflight before
+reading any datasets; select only available conditions when auditing a subset.
 
 ## Data and versions
 
