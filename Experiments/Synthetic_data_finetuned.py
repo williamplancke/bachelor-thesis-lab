@@ -13,6 +13,7 @@ from Experiments.common import (
     load_training_data, validate_synthetic_data,
 )
 from Training.train import main as train
+from Training.device import require_cuda
 
 SUPPLEMENT_PATH = DATA_DIR / "finetuning_candidates_v6" / "data.parquet"
 FINETUNING_EPOCHS = 3
@@ -71,6 +72,7 @@ def replay_mixture(original, supplement, fraction=SUPPLEMENT_FRACTION, seed=42):
 
 
 def main():
+    require_cuda(PARAMS.get("device"))
     real_train, validation = load_training_data()
     original = pd.read_parquet(SYNTHETIC_WITH_DEFINITION_PATH)
     validate_synthetic_data(original, real_train)

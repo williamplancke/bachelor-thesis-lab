@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from Scripts.DataGeneration import finetuning_pipeline as pipeline
+from Scripts.DataGeneration.CLINC150 import finetuning_pipeline as pipeline
 
 
 class FinetuningPipelineTests(unittest.TestCase):

@@ -9,6 +9,7 @@ from Architecture.Classifier import architecture_config, build_model
 from Architecture.Tokenizers.BytePairTokenizer import SubwordBPETokenizer
 from Architecture.Tokenizers.WordTokenizer import Tokenizer as WordTokenizer
 from Training.data import prepare_input
+from Training.device import require_cuda
 
 
 @dataclass
@@ -20,10 +21,10 @@ class LoadedRun:
 
     def logits(self, text):
         """Return CPU logits [1, number_of_classes] for one input string."""
+        device = require_cuda(next(self.model.parameters()).device)
         ids, mask = prepare_input(
-            self.tokenizer, text, self.config["sequence_length"], self.config["padding_id"],
+            self.tokenizer, text, self.config["sequence_length"], self.config["padding_id"], device=device,
         )
-        device = next(self.model.parameters()).device
         self.model.eval()
         with torch.no_grad():
             return self.model(ids.unsqueeze(0).to(device), mask.unsqueeze(0).to(device)).cpu()
@@ -33,14 +34,18 @@ class LoadedRun:
         return self.labels[self.logits(text).argmax(dim=1).item()]
 
 
-def load_run(run_dir, device="cpu"):
-    """Load model.pt, tokenizer.json, and config.json from an explicit run path.
+def load_run(run_dir, device=None):
+    """Load model.pt, tokenizer.json, and config.json onto a CUDA device.
+
+    CUDA is required; CPU devices are rejected. Logits are copied to CPU only
+    for reporting, after model computation has completed on the GPU.
 
     Legacy runs without architecture metadata use the unchanged mean-pooling
     classifier. Their metrics.json supplies original label types lost in JSON
     dictionary keys. Only tensor weights are deserialized from the checkpoint.
     This restores inference, not optimizer state for resumed training.
     """
+    device = require_cuda(device)
     run_dir = Path(run_dir)
     with (run_dir / "config.json").open("r", encoding="utf-8") as file:
         config = json.load(file)

@@ -1,4 +1,4 @@
-"""Tiny CPU checks for shared checkpoints and exact continuation budgets."""
+"""Tiny CUDA checks for shared checkpoints and exact continuation budgets."""
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -23,8 +23,9 @@ class MatchedContinuationTests(unittest.TestCase):
         self.extra = pd.DataFrame({"text": ["hi visitor", "bye visitor"], "intent": [0, 1]})
         self.params = {"seed": 42, "sequence_length": 16, "embedding_dim": 4,
                        "architecture": "mean-pooling", "tokenizer_instance": "word",
-                       "learning_rate": 0.01, "epochs": 1, "device": "cpu"}
+                       "learning_rate": 0.01, "epochs": 1, "device": "cuda"}
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
     def test_exact_updates_including_partial_and_multiple_passes(self):
         for budget in (1, 4, 7):
             with self.subTest(budget=budget), TemporaryDirectory() as directory, redirect_stdout(StringIO()):
@@ -60,6 +61,7 @@ class MatchedContinuationTests(unittest.TestCase):
         self.assertEqual(settings["max_updates"], 12)
         self.assertEqual(settings["learning_rate"], 0.001)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
     def test_matrix_shares_parent_and_matches_actual_optimizer_updates(self):
         # Treatment first also works: selecting/reordering conditions never changes the parent.
         for tokenizer in run.TOKENIZERS:

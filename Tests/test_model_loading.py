@@ -42,6 +42,7 @@ class ArchitectureConfigurationTests(unittest.TestCase):
             )
 
 
+@unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for checkpoint inference")
 class ModelLoadingTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
@@ -62,7 +63,8 @@ class ModelLoadingTests(unittest.TestCase):
 
     def test_explicit_architecture_params_and_inference_without_metrics_file(self):
         (self.run / "metrics.json").unlink()
-        loaded = load_run(self.run, device="cpu")
+        loaded = load_run(self.run, device="cuda")
+        self.assertEqual(next(loaded.model.parameters()).device.type, "cuda")
         self.assertEqual(loaded.config["architecture_params"], {"embedding_dim": 4})
         self.assertEqual(loaded.config["embedding_dim"], 4)
         self.assertEqual(loaded.labels, [10, 30])

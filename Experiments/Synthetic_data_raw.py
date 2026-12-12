@@ -3,9 +3,11 @@ import pandas as pd
 
 from Experiments.common import PARAMS, SYNTHETIC_PATH, load_training_data, validate_synthetic_data
 from Training.train import main as train
+from Training.device import require_cuda
 
 
 def main():
+    require_cuda(PARAMS.get("device"))
     real_train, df_val = load_training_data()
     if not SYNTHETIC_PATH.exists():
         raise FileNotFoundError(

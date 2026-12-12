@@ -20,13 +20,20 @@ class MatrixTests(unittest.TestCase):
         self.supplement = pd.DataFrame({"text": ["extra first", "extra second"], "label": [0, 1]})
 
     def test_relocated_configuration_and_generation_paths(self):
-        from Scripts.DataGeneration.CLINC150 import finetuning_pipeline, finetuning_trial
+        from Scripts.DataGeneration.CLINC150 import (
+            definitions, finetuning_pipeline, finetuning_trial, intent_samples,
+        )
 
         self.assertTrue(run.DEFAULT_CONFIG.is_file())
         self.assertTrue(finetuning_pipeline.DEFAULT_SPEC.is_file())
         self.assertTrue(finetuning_trial.PILOT.is_file())
         self.assertEqual(finetuning_pipeline.ROOT, run.PROJECT_ROOT)
         self.assertEqual(finetuning_trial.ROOT, run.PROJECT_ROOT)
+        for module in (definitions, intent_samples):
+            self.assertEqual(module.PROJECT_ROOT, run.PROJECT_ROOT)
+            self.assertEqual(module.DATA_DIR, run.PROJECT_ROOT / "Data" / "CLINC150")
+            self.assertTrue((module.DATA_DIR / "audit" / "intent_names.json").is_file())
+        self.assertTrue(definitions.MAPPING_PATH.is_file())
         # Loading the spec also verifies that dataset-relative paths still work.
         spec, _ = finetuning_pipeline.load_spec(finetuning_pipeline.DEFAULT_SPEC)
         self.assertTrue(spec["intents"])

@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import pandas as pd
+import torch
 
 from Training import train as training
 from Training.runs import run_name, staged_run
@@ -70,6 +71,7 @@ class RunStorageTests(unittest.TestCase):
             self.assertEqual(list(Path(directory).iterdir()), [run])
 
 
+@unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
 class TrainingRunStorageTests(unittest.TestCase):
     def setUp(self):
         self.data = pd.DataFrame({"text": ["hello", "goodbye"], "label": [0, 1]})

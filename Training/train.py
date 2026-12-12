@@ -9,6 +9,7 @@ from Architecture.Tokenizers.WordTokenizer import Tokenizer as WordTokenizer
 from Architecture.Tokenizers.BytePairTokenizer import SubwordBPETokenizer
 from Training.metrics import classification_metrics, confusion_matrix
 from Training.data import encode_dataset
+from Training.device import require_cuda
 from Training.load import load_run
 from Training.runs import run_name, staged_run
 
@@ -31,7 +32,7 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
         raise ValueError("max_updates must be a positive integer.")
     training_epochs = (max_updates + len(df_train) - 1) // len(df_train) if max_updates is not None else params["epochs"]
 
-    device = params.get("device", "cuda" if torch.cuda.is_available() else "cpu")
+    device = require_cuda(params.get("device"))
     loaded = None
     if checkpoint is not None:
         loaded = load_run(checkpoint, device=device)

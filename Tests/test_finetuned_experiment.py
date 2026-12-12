@@ -1,4 +1,4 @@
-"""Tiny CPU tests; no full dataset training or test-split access."""
+"""Tiny CUDA training tests; no full datasets or test-split access."""
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -20,7 +20,7 @@ class FinetuningTests(unittest.TestCase):
         self.original = pd.DataFrame({"text": ["hello customer", "goodbye customer"], "intent": [10, 30]})
         self.supplement = pd.DataFrame({"text": ["hi visitor", "bye visitor"], "intent": [10, 30]})
         self.params = {"seed": 42, "sequence_length": 32, "embedding_dim": 4,
-                       "learning_rate": 0.01, "epochs": 1, "device": "cpu"}
+                       "learning_rate": 0.01, "epochs": 1, "device": "cuda"}
 
     def test_replay_is_reproducible_and_keeps_every_original(self):
         mixture, info = experiment.replay_mixture(self.original, self.supplement, fraction=0.5)
@@ -40,6 +40,7 @@ class FinetuningTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 experiment.replay_mixture(self.original, self.supplement, fraction)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
     def test_checkpoint_preserved_then_all_weights_can_update(self):
         with TemporaryDirectory() as directory, redirect_stdout(StringIO()):
             root = Path(directory)
@@ -68,6 +69,7 @@ class FinetuningTests(unittest.TestCase):
                 train(self.supplement.assign(intent=99), self.original, self.params,
                       root / "bad", "intent", checkpoint=base)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
     def test_two_stage_entrypoint(self):
         with TemporaryDirectory() as directory, redirect_stdout(StringIO()):
             root = Path(directory)

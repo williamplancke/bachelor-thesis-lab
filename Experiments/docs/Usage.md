@@ -21,6 +21,21 @@ Experiments/
 Python module entry points are unchanged. Generation scripts resolve their
 fine-tuning inputs from these folders relative to the project root.
 
+## CUDA requirement
+
+Training, continuation, validation, and saved-model inference require a
+CUDA-capable GPU and CUDA-enabled PyTorch. There is no CPU fallback. Requesting
+a CPU device raises an error, and unavailable CUDA fails before experiment data
+loading. Omit `device` to use the current CUDA device or set it to `cuda:0`, etc.
+
+Tokenization, pandas, and file I/O still execute on the CPU. Encoded training and
+validation tensors and model computation use CUDA; reported inference scores
+are copied back to CPU for consumption. `--dry-run` remains usable without CUDA.
+
+Run all tests with `python -m unittest discover -s Tests`. Training/inference
+tests use CUDA and are skipped if it is unavailable; pure utility tests and
+CUDA-policy error checks still run. No full datasets are trained by the tests.
+
 ## Preview and run
 
 ```bash

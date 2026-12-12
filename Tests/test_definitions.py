@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from Scripts.DataGeneration import definitions
+from Scripts.DataGeneration.CLINC150 import definitions
 
 
 def response(value):

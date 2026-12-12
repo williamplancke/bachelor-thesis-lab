@@ -54,6 +54,7 @@ class InputPreparationTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             prepare_input(tokenizer, None, 4, 0)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for dataset encoding")
     def test_dataset_preserves_row_order_and_label_mapping(self):
         tokenizer = self.fitted_tokenizer("word")
         frame = pd.DataFrame({
@@ -61,14 +62,16 @@ class InputPreparationTests(unittest.TestCase):
             "intent": [30, 10, 30],
         }, index=[9, 2, 9])
         dataset = encode_dataset(frame, tokenizer, {10: 0, 30: 1}, 4, 0, "intent")
+        self.assertTrue(all(tensor.device.type == "cuda" for tensor in dataset.tensors))
         self.assertEqual(dataset.tensors[0].shape, (3, 4))
         self.assertEqual(dataset.tensors[1].shape, (3, 4))
         self.assertEqual(dataset.tensors[2].tolist(), [1, 0, 1])
         for position, text in enumerate(frame["text"]):
             ids, mask = prepare_input(tokenizer, text, 4, 0)
-            self.assertTrue(torch.equal(dataset[position][0], ids))
-            self.assertTrue(torch.equal(dataset[position][1], mask))
+            self.assertTrue(torch.equal(dataset[position][0].cpu(), ids))
+            self.assertTrue(torch.equal(dataset[position][1].cpu(), mask))
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for dataset encoding")
     def test_bad_datasets_fail_clearly(self):
         tokenizer = self.fitted_tokenizer("word")
         for frame in (
@@ -80,6 +83,7 @@ class InputPreparationTests(unittest.TestCase):
                 encode_dataset(frame, tokenizer, {0: 0}, 4, 0)
 
 
+@unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
 class CachedTrainingTests(unittest.TestCase):
     def setUp(self):
         self.frame = pd.DataFrame({
@@ -89,7 +93,7 @@ class CachedTrainingTests(unittest.TestCase):
         self.validation = pd.DataFrame({"text": ["happyhappy"], "label": [0]})
         self.params = {
             "seed": 42, "sequence_length": 64, "embedding_dim": 4,
-            "learning_rate": 0.01, "epochs": 3,
+            "learning_rate": 0.01, "epochs": 3, "device": "cuda",
         }
 
     def test_encoding_count_does_not_grow_with_epochs(self):
@@ -141,7 +145,7 @@ class CachedTrainingTests(unittest.TestCase):
 
                 # Independent reference: the old tokenize/pad/update loop, including
                 # its exact pandas shuffle and one optimizer step per sentence.
-                reference = models["reference"]
+                reference = models["reference"].to("cuda")
                 optimizer = torch.optim.SGD(reference.parameters(), lr=self.params["learning_rate"])
                 loss_function = torch.nn.CrossEntropyLoss()
                 length = self.params["sequence_length"]
@@ -152,8 +156,8 @@ class CachedTrainingTests(unittest.TestCase):
                         mask = [1] * len(ids) + [0] * (length - len(ids))
                         ids = ids + [0] * (length - len(ids))
                         optimizer.zero_grad()
-                        logits = reference(torch.tensor([ids]), torch.tensor([mask]))
-                        loss = loss_function(logits, torch.tensor([int(row["label"])]))
+                        logits = reference(torch.tensor([ids], device="cuda"), torch.tensor([mask], device="cuda"))
+                        loss = loss_function(logits, torch.tensor([int(row["label"])], device="cuda"))
                         loss.backward()
                         optimizer.step()
                 for key, value in reference.state_dict().items():

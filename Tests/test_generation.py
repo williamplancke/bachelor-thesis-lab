@@ -10,7 +10,7 @@ from unittest.mock import patch
 import pandas as pd
 
 
-from Scripts.DataGeneration import intent_samples as generator
+from Scripts.DataGeneration.CLINC150 import intent_samples as generator
 
 
 class GenerationTests(unittest.TestCase):

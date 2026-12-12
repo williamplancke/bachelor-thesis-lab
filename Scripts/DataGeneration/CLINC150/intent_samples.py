@@ -6,7 +6,7 @@ import ollama
 import pandas as pd
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = PROJECT_ROOT / "Data" / "CLINC150"
 MODEL_NAME = "qwen2.5:3b"
 MAX_TEXT_LENGTH = 800

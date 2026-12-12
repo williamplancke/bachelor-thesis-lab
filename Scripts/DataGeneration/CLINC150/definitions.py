@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 import pandas as pd
 MODEL_NAME = "qwen2.5:3b"
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = PROJECT_ROOT / "Data" / "CLINC150"
 MAPPING_PATH = DATA_DIR / "audit" / "intent_names.json"
 BASE_PROMPT = """Infer the underlying intent from the supplied label and real training messages.

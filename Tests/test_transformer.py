@@ -70,6 +70,7 @@ class TransformerClassifierTests(unittest.TestCase):
         self.assertEqual(params["max_sequence_length"], 32)
         self.assertEqual(params["number_of_layers"], 1)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training")
     def test_tiny_training_and_reload_with_both_tokenizers(self):
         data = pd.DataFrame({
             "text": ["happy customer", "sad customer", ""],
@@ -93,10 +94,10 @@ class TransformerClassifierTests(unittest.TestCase):
                 self.assertFalse(loaded.model.training)
                 self.assertEqual(loaded.config["architecture_params"]["max_sequence_length"], 16)
                 text = "happyhappy"
-                ids, mask = prepare_input(loaded.tokenizer, text, 16, 0)
+                ids, mask = prepare_input(loaded.tokenizer, text, 16, 0, device="cuda")
                 with torch.no_grad():
                     direct_logits = loaded.model(ids.unsqueeze(0), mask.unsqueeze(0))
-                torch.testing.assert_close(loaded.logits(text), direct_logits, rtol=0, atol=0)
+                torch.testing.assert_close(loaded.logits(text), direct_logits.cpu(), rtol=0, atol=0)
                 torch.testing.assert_close(loaded.logits(text), again.logits(text), rtol=0, atol=0)
                 self.assertIn(loaded.predict(text), loaded.labels)
                 self.assertTrue(torch.isfinite(loaded.logits("")).all())

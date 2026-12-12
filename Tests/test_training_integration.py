@@ -22,6 +22,7 @@ from Training.data import prepare_input
 from Training.load import load_run
 
 
+@unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for training integration")
 class TokenizerIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.train = pd.DataFrame({
@@ -32,7 +33,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
         })
         self.params = {
             "seed": 42, "sequence_length": 64, "embedding_dim": 4,
-            "learning_rate": 0.01, "epochs": 1,
+            "learning_rate": 0.01, "epochs": 1, "device": "cuda",
         }
 
     def test_bpe_preprocessing_uses_merges_without_mutating_training_state(self):
@@ -77,7 +78,8 @@ class TokenizerIntegrationTests(unittest.TestCase):
             prepare_input(tokenizer, text, config["sequence_length"], config["padding_id"])
             for text in texts
         ]
-        return torch.stack([ids for ids, _ in examples]), torch.stack([mask for _, mask in examples])
+        return (torch.stack([ids for ids, _ in examples]).to(config["device"]),
+                torch.stack([mask for _, mask in examples]).to(config["device"]))
 
     def test_saved_run_reproduces_logits_predictions_and_metrics(self):
         for name in ("word", "subword-bpe"):
@@ -112,7 +114,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
                     original_model = captured["model"]
                     self.assertFalse(original_model.training)
                     self.assertTrue(any(
-                        not torch.equal(value, captured["initial_weights"][key])
+                        not torch.equal(value.cpu(), captured["initial_weights"][key])
                         for key, value in original_model.state_dict().items()
                     ), "The smoke test must perform an actual optimization step.")
 
@@ -155,7 +157,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
                         actual_logits.argmax(dim=1).tolist(), expected_logits.argmax(dim=1).tolist(),
                     )
                     for index, text in enumerate(texts):
-                        torch.testing.assert_close(loaded.logits(text), actual_logits[index:index + 1])
+                        torch.testing.assert_close(loaded.logits(text), actual_logits[index:index + 1].cpu())
                         prediction = loaded.predict(text)
                         self.assertEqual(prediction, loaded.labels[actual_logits[index].argmax().item()])
                         self.assertIsInstance(prediction, type(labels[0]))
@@ -212,7 +214,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
                 root = Path(directory)
                 synthetic_path = root / "synthetic.parquet"
                 self.train.to_parquet(synthetic_path, index=False)
-                params = {**PARAMS, "epochs": 1, "embedding_dim": 4}
+                params = {**PARAMS, "epochs": 1, "embedding_dim": 4, "sequence_length": 64, "device": "cuda"}
 
                 def train_tiny(train, validation, experiment_params, label_col_name):
                     return training.main(

@@ -2,8 +2,10 @@
 import torch
 from torch.utils.data import TensorDataset
 
+from Training.device import require_cuda
 
-def prepare_input(tokenizer, text, sequence_length, padding_id):
+
+def prepare_input(tokenizer, text, sequence_length, padding_id, device=None):
     """Return fixed-length token IDs and mask, without a batch dimension.
 
     Oversized inputs are rejected, not silently truncated. An empty input has
@@ -18,8 +20,8 @@ def prepare_input(tokenizer, text, sequence_length, padding_id):
     if len(ids) > sequence_length:
         raise ValueError(f"Input ({len(ids)}) exceeds sequence length ({sequence_length}).")
     padding_length = sequence_length - len(ids)
-    input_ids = torch.tensor(ids + [padding_id] * padding_length, dtype=torch.long)
-    attention_mask = torch.tensor([1] * len(ids) + [0] * padding_length, dtype=torch.long)
+    input_ids = torch.tensor(ids + [padding_id] * padding_length, dtype=torch.long, device=device)
+    attention_mask = torch.tensor([1] * len(ids) + [0] * padding_length, dtype=torch.long, device=device)
     return input_ids, attention_mask
 
 
@@ -37,14 +39,14 @@ def encode_dataset(frame, tokenizer, label_to_id, sequence_length, padding_id, l
         raise ValueError("Sequence length must be a positive integer.")
 
     # Preallocate to avoid retaining both a list of tensors and a stacked copy.
-    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    device = require_cuda(device)
     input_ids = torch.empty((len(frame), sequence_length), dtype=torch.long, device=device)
     attention_masks = torch.empty_like(input_ids)
     targets = torch.empty(len(frame), dtype=torch.long, device=device)
     for position, (text, label) in enumerate(zip(frame["text"], frame[label_col_name])):
         if label not in label_to_id:
             raise ValueError(f"Row {position}: label {label!r} is absent from the training label mapping.")
-        ids, mask = prepare_input(tokenizer, text, sequence_length, padding_id)
+        ids, mask = prepare_input(tokenizer, text, sequence_length, padding_id, device=device)
         input_ids[position] = ids
         attention_masks[position] = mask
         targets[position] = label_to_id[label]

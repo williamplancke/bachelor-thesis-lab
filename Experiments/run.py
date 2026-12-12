@@ -14,6 +14,7 @@ from Experiments.common import (
 )
 from Experiments.Synthetic_data_finetuned import replay_mixture, supplement_sample_count
 from Training.train import main as train
+from Training.device import require_cuda
 
 DATASETS = ("CLINC150", "AG-News", "SST-2")
 VERSIONS = ("real", "fake", "fake-replay-control", "fake-finetuned")
@@ -175,6 +176,9 @@ def main(argv=None):
         for index, spec in enumerate(specs, 1):
             print(f"{index}: {json.dumps(spec, sort_keys=True)}")
         return specs
+    # Fail before reading datasets or starting any selected condition.
+    for spec in specs:
+        require_cuda(spec.get("device"))
     preflight(specs, config)
     results = []
     initial_runs = {}
