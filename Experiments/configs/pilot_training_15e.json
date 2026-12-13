@@ -10,7 +10,7 @@
     "learning_rate": 0.01
   },
   "hyperparameters": {
-    "seed": [42],
+    "seed": [42, 43, 44],
     "tokenizer_params": [
       {"vocabulary_limit": 5000}
     ]
