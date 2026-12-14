@@ -299,7 +299,8 @@ class PreflightTests(unittest.TestCase):
         config_path, report_path = self.root / "matrix.json", self.root / "preflight.json"
         config_path.write_text(json.dumps(self.config))
         with patch.object(run, "require_cuda"), patch.object(run, "train", return_value=self.root / "saved") as trainer, \
-             redirect_stdout(StringIO()), warnings.catch_warnings():
+             patch.object(run, "PersistentBatch") as batch, redirect_stdout(StringIO()), warnings.catch_warnings():
+            batch.return_value.__enter__.return_value.execute.side_effect = lambda *a, **k: trainer(*a, **k)
             warnings.simplefilter("ignore", UserWarning)
             run.main(["--config", str(config_path), "--preflight-report", str(report_path)])
         params = trainer.call_args.args[2]

@@ -92,7 +92,7 @@ class MatchedContinuationTests(unittest.TestCase):
 
                     def train_tiny(frame, validation, params, **kwargs):
                         before = len(steps)
-                        saved = train(frame, validation, params, run_dir=root / f"stage{len(calls)}", **kwargs)
+                        saved = train(frame, validation, params, **kwargs)
                         calls.append((saved, len(steps) - before))
                         return saved
 
@@ -108,6 +108,7 @@ class MatchedContinuationTests(unittest.TestCase):
                         warnings.simplefilter("ignore", UserWarning)
                         treatment_path, control_path, base_path = run.main([
                             "--config", str(config_path), "--preflight-report", str(root / "preflight.json"),
+                            "--batch-dir", str(root / "batch"),
                         ])
                     self.assertEqual(len(calls), 3)  # Initial training occurs exactly once.
                     self.assertEqual([count for _, count in calls], [3, 7, 7])

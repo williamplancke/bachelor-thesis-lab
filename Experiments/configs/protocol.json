@@ -1,0 +1,49 @@
+{
+  "name": "synthetic-classification-final",
+  "status": "draft",
+  "research_questions": [
+    "How does definition-guided synthetic training compare with real training under a shared parameter search?",
+    "Does a synthetic supplement improve continued training relative to replay-only continuation at matched update budgets?"
+  ],
+  "datasets": ["CLINC150", "AG-News", "SST-2"],
+  "versions": ["real", "fake", "fake-replay-control", "fake-finetuned"],
+  "seeds": [42, 43, 44],
+  "primary_metric": "macro_f1",
+  "secondary_metrics": ["accuracy"],
+  "test_metric_availability": {
+    "CLINC150": ["macro_f1", "accuracy"],
+    "AG-News": ["macro_f1", "accuracy"],
+    "SST-2": ["accuracy_from_external_benchmark"]
+  },
+  "checkpoint_rule": "final",
+  "selection_rule": "joint_real_fake_mean_macro_f1",
+  "tie_break": "canonical_settings_ascending",
+  "evaluation": {
+    "CLINC150": {
+      "mode": "labeled",
+      "path": "Data/CLINC150/test-00000-of-00001.parquet",
+      "text_column": "text",
+      "label_column": "intent"
+    },
+    "AG-News": {
+      "mode": "labeled",
+      "path": "Data/AG-News/test-00000-of-00001.parquet",
+      "text_column": "text",
+      "label_column": "label"
+    },
+    "SST-2": {
+      "mode": "submission",
+      "path": "Data/SST-2/test-00000-of-00001.parquet",
+      "text_column": "sentence",
+      "id_column": "idx",
+      "score_status": "external_benchmark_access_required"
+    }
+  },
+  "limitations": [
+    "Generation methods/models differ across datasets; this is not a controlled generator comparison.",
+    "The current grid does not isolate the effect of definitions versus raw generation.",
+    "Native benchmark overlaps are retained and reported as dataset limitations.",
+    "Seeds measure classifier training variation, not independently regenerated synthetic corpora.",
+    "SST-2 hidden labels require an official benchmark submission or a separately declared labeled test source."
+  ]
+}

@@ -2,8 +2,10 @@
 
 Use `python -m Experiments.run` from the project root. The older `Real_data`,
 `Synthetic_data_*` modules remain available for reproducing earlier CLINC150 runs.
-For the vocabulary/convergence pilot, see [Pilot.md](Pilot.md): coverage audits
-at 2k/5k/10k words, then an explicit four-run training shortlist.
+For development pilots, see [Pilot.md](Pilot.md). For protocol freezing, reliable
+batch recovery, aggregation, validation-only selection, and held-out evaluation,
+see [Final_experiment.md](Final_experiment.md). No more pilots are required to
+exercise that workflow; its tests use tiny fixtures.
 
 ## File layout
 
@@ -12,9 +14,12 @@ Experiments/
   run.py, common.py       # Matrix runner and shared dataset utilities
   preflight.py            # Read-only data/config/tokenizer audits
   pilot.py                # Read-only vocabulary/convergence summaries
+  batch.py, provenance.py # Persistent work graph, hashes, source/environment archives
+  protocol.py             # Explicit final-protocol approval and freezing
+  results.py, evaluate.py # Aggregation, validation selection, held-out evaluation
   Real_data.py, Synthetic_data_*.py  # Earlier experiment entry points
   audit_data.py           # Dataset auditing
-  configs/                # Experiment matrix configuration
+  configs/                # Matrices and draft final protocol
   docs/                   # Usage guide and experiment report
   finetuning/
     specs/                # Current generation spec and versioned snapshots
@@ -148,7 +153,7 @@ reading any datasets; select only available conditions when auditing a subset.
 - `fake-finetuned`: continue from that SAME initial checkpoint using synthetic
   replay plus a sampled synthetic supplement.
 
-Within one matrix invocation, matching synthetic conditions share one initial
+Within a matrix batch, matching synthetic conditions share one initial
 checkpoint (same dataset, tokenizer, classifier, seed, and initial settings).
 The control and treatment each independently reload that checkpoint, preserving
 its tokenizer and label mapping. Neither branch starts from the other's result.
@@ -224,12 +229,18 @@ run remains the before-continuation baseline.
 The legacy `Synthetic_data_finetuned` entry point retains its earlier two-stage
 procedure without the matched control. Use the matrix runner for this comparison.
 
-Runs are saved separately under `Runs/`. Dataset, version, seed, tokenizer,
-classifier, hyperparameters, source paths, and fine-tuning parent checkpoint are
-recorded in run configs. Runs execute sequentially and stop on the first failure;
-rerunning a matrix creates new runs rather than resuming or overwriting them.
+Matrix runs are now saved under `Runs/batches/<batch>/runs/<condition-id>/`.
+Dataset, version, seed, tokenizer, classifier, hyperparameters, source paths,
+fine-tuning parent, phase, code/environment, and generation provenance are
+recorded in configs. `manifest.json` tracks pending/running/completed/failed
+stages. Runs execute sequentially and stop on the first failure. Repeat the
+same `--batch-dir` to reuse verified completed work and restart failed stages;
+a changed grid/input/code/runtime requires a new batch. Partial-stage optimizer
+recovery is not implemented. Default invocations use a new timestamped batch.
+Without a frozen `--protocol`, runs are development-only, not final results.
 The default matrix is **3 datasets × 4 versions × 2 tokenizers × 2 classifiers
 = 48 conditions** per hyperparameter combination. With initial-checkpoint reuse,
 these produce 48 unique training runs: 12 real, 12 initial synthetic, 12 replay
-controls, and 12 supplement treatments. Cache reuse lasts only for this process;
-there is no automatic reuse of checkpoints from earlier invocations.
+controls, and 12 supplement treatments. The in-memory cache and persistent
+manifest both reuse synthetic parents. No existing standalone pilot is silently
+promoted or imported into a final batch.

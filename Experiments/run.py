@@ -17,6 +17,8 @@ from Experiments.Synthetic_data_finetuned import replay_mixture, supplement_samp
 from Experiments.preflight import check_matrix, file_sha256, frame_sha256, verify_inputs, verify_frame
 from Training.train import main as train
 from Training.device import require_cuda
+from Experiments.batch import PersistentBatch, plan_conditions, base_settings
+from Experiments.provenance import capture
 
 DATASETS = ("CLINC150", "AG-News", "SST-2")
 VERSIONS = ("real", "fake", "fake-replay-control", "fake-finetuned")
@@ -97,13 +99,16 @@ def continuation_settings(params, tuning, original_count):
     }
 
 
-def run_experiment(params, config, initial_runs=None):
+def run_experiment(params, config, initial_runs=None, executor=None):
     """One condition; reuse initial checkpoints within this matrix invocation.
 
     Control and treatment independently reload the same immutable checkpoint.
-    The optional cache is deliberately local to one invocation, not disk resume.
+    The optional cache is process-local; a persistent executor additionally
+    verifies/reuses stage publications across invocations of the same batch.
     """
     params = deepcopy(params)
+    params.setdefault("base_settings", base_settings(params))
+    train_call = executor or train
     real, validation = load_training_data(params["dataset"])
     verify_frame(real, "real_train", params)
     verify_frame(validation, "validation", params)
@@ -111,7 +116,7 @@ def run_experiment(params, config, initial_runs=None):
     paths = data_paths(config, params["dataset"])
     if params["version"] == "real":
         params["training_frame_sha256"] = frame_sha256(real)
-        return train(real, validation, params, label_col_name="intent")
+        return train_call(real, validation, params, label_col_name="intent")
     original = read_synthetic(paths["synthetic"])
     verify_frame(original, "synthetic", params)
     validate_synthetic_data(original, real)
@@ -143,11 +148,11 @@ def run_experiment(params, config, initial_runs=None):
     key = json.dumps(initial_params, sort_keys=True)
     initial_runs = {} if initial_runs is None else initial_runs
     if key not in initial_runs:
-        initial_runs[key] = train(original, validation, initial_params, label_col_name="intent")
+        initial_runs[key] = train_call(original, validation, initial_params, label_col_name="intent")
     initial = initial_runs[key]
     if params["version"] == "fake":
         return initial
-    return train(training_frame, validation, {
+    return train_call(training_frame, validation, {
         **params, **continuation, **info,
         "training_frame_sha256": frame_sha256(training_frame),
         "training_stage": "replay_control" if params["version"] == "fake-replay-control" else "full_finetuning",
@@ -177,6 +182,8 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="Print combinations without reading data or training")
     parser.add_argument("--preflight-only", action="store_true", help="Audit selected inputs/tokenizers without training")
     parser.add_argument("--preflight-report", type=Path, help="JSON audit destination (default: Runs/preflight/<timestamp>.json)")
+    parser.add_argument("--batch-dir", type=Path, help="Persistent batch directory; reuse it to skip verified completed stages")
+    parser.add_argument("--protocol", type=Path, help="Frozen protocol directory; required for a final experiment")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
     for key in ("datasets", "versions", "tokenizers", "classifiers"):
@@ -203,20 +210,29 @@ def main(argv=None):
     if args.preflight_only:
         return audit
     report_hash = file_sha256(report_path)
+    provenance = capture()
+    metadata = {"experiment_phase": "development", "reproducibility": provenance}
+    if args.protocol:
+        from Experiments.protocol import authorize_batch
+        metadata.update(authorize_batch(args.protocol, config, audit, provenance))
+    plan = plan_conditions(specs, config, audit, metadata, continuation_settings)
+    batch_dir = args.batch_dir or PROJECT_ROOT / "Runs" / "batches" / report_path.stem
     results = []
     initial_runs = {}
-    for index, spec in enumerate(specs, 1):
-        print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
-              f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
-        inputs = audit["datasets"][spec["dataset"]]
-        verify_inputs(inputs)
-        params = {
-            **spec, "preflight_report": str(report_path), "preflight_report_sha256": report_hash,
-            "input_fingerprints": {"files": inputs["files"], "frames": {
-                name: stats["sha256"] for name, stats in inputs["frames"].items()
-            }},
-        }
-        results.append(run_experiment(params, config, initial_runs))
+    with PersistentBatch(batch_dir, plan, config, audit, provenance, train) as batch:
+        for index, spec in enumerate(specs, 1):
+            print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
+                  f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
+            inputs = audit["datasets"][spec["dataset"]]
+            verify_inputs(inputs)
+            params = {
+                **spec, **metadata, "generation_provenance": inputs.get("generation_provenance", {}),
+                "preflight_report": str(report_path), "preflight_report_sha256": report_hash,
+                "input_fingerprints": {"files": inputs["files"], "frames": {
+                    name: stats["sha256"] for name, stats in inputs["frames"].items()
+                }},
+            }
+            results.append(run_experiment(params, config, initial_runs, batch.execute))
     return results
 
 

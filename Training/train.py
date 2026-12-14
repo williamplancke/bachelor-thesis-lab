@@ -13,6 +13,7 @@ from Training.data import encode_dataset
 from Training.device import require_cuda
 from Training.load import load_run
 from Training.runs import run_name, staged_run
+from Experiments.provenance import capture
 
 
 def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpoint=None):
@@ -162,6 +163,8 @@ def main(df_train, df_val, params, run_dir=None, label_col_name="label", checkpo
     config = {
         **params,
         "run_format_version": 1,
+        "experiment_phase": params.get("experiment_phase", "development"),
+        "reproducibility": params.get("reproducibility") or capture(),
         "architecture": architecture,
         "architecture_params": model_params,
         "embedding_dim": model_params["embedding_dim"],

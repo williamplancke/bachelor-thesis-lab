@@ -16,6 +16,7 @@ from Architecture.Tokenizers.BytePairTokenizer import SubwordBPETokenizer
 from Experiments.common import PARAMS, PROJECT_ROOT, validate_synthetic_data
 from Experiments.Synthetic_data_finetuned import replay_mixture
 from Training.train import get_tokenizer
+from Experiments.provenance import generation_provenance
 
 
 class PreflightError(ValueError):
@@ -311,6 +312,13 @@ def check_matrix(specs, config, *, load_data, paths_for, read_synthetic, continu
             if any(spec["version"] == "fake-finetuned" for _, spec in selected):
                 frames["supplement"] = read_synthetic(paths["supplement"])
                 source_paths.append(paths["supplement"])
+            dataset_report["generation_provenance"] = {}
+            for role in ("synthetic", "supplement"):
+                if role in frames:
+                    info = generation_provenance(paths[role])
+                    dataset_report["generation_provenance"][role] = info
+                    if info["available"]:
+                        source_paths.append(Path(info["path"]))
             dataset_report["files"] = {str(Path(path).resolve()): file_sha256(path) for path in source_paths}
             for name, frame in frames.items():
                 try:
