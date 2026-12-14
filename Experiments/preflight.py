@@ -319,6 +319,12 @@ def check_matrix(specs, config, *, load_data, paths_for, read_synthetic, continu
                     dataset_report["generation_provenance"][role] = info
                     if info["available"]:
                         source_paths.append(Path(info["path"]))
+                        status = info["metadata"].get("status")
+                        if status is not None and status not in ("completed", "completed_unreviewed"):
+                            raise ValueError(f"{role} generation is not complete (status={status}).")
+                        expected_hash = info["metadata"].get("data_sha256")
+                        if expected_hash is not None and file_sha256(paths[role]) != expected_hash:
+                            raise ValueError(f"{role} data does not match its completed generation manifest.")
             dataset_report["files"] = {str(Path(path).resolve()): file_sha256(path) for path in source_paths}
             for name, frame in frames.items():
                 try:

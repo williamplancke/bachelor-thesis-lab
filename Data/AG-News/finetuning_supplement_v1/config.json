@@ -1,0 +1,101 @@
+{
+  "dataset": "AG-News",
+  "identity": {
+    "spec_sha256": "70c2fa1901c688c915c8a7b6a6353b21ddf76828e25ca599416aa80dd809af59",
+    "runner_sha256": "3445b672f28f202b08e0befbbc91d87633e2bf936f446ef3d100935bc0b7f444",
+    "real_source_sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+    "replay_sha256": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746",
+    "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "settings_sha256": "e5da885f8fb026554e0786a5e900fb965b414d3dbdfcf550ad9222a1a80aa0e6"
+  },
+  "specification": {
+    "version": "classification-supplement-v1",
+    "dataset": "AG-News",
+    "model": "qwen3.5:9b",
+    "seed": 20544,
+    "temperature": 0.8,
+    "examples_per_class": 50,
+    "batch_size": 10,
+    "max_retries": 5,
+    "max_characters": 600,
+    "max_words": 70,
+    "instructions": "Write realistic English headline-plus-short-report news snippets, usually 20-45 words. Do not write assistant replies or introduce a category heading. Make the central news event unambiguous. Names/events may be fictional. Avoid stock templates, label-word stuffing, placeholders, and near-duplicates. Mention another domain only when the target category clearly remains primary.",
+    "styles": [
+      "A concise headline followed by one reporting sentence.",
+      "A short wire-service report; no headline or explanation.",
+      "A local or regional report with a concrete event and consequence.",
+      "A report on a less prominent participant, institution, or location; avoid celebrity-name shortcuts.",
+      "A concise report using indirect wording instead of stereotypical category keywords."
+    ],
+    "coverage": {
+      "0": [
+        "Diplomatic negotiations or a treaty dispute; the political consequences dominate.",
+        "A national election, parliamentary vote, or constitutional reform.",
+        "Humanitarian relief or evacuation following an international crisis.",
+        "A court ruling or civil-rights protest with public-policy consequences.",
+        "A ceasefire negotiation or border dispute; do not make weapons technology the subject.",
+        "Public health restrictions as a government policy decision, not a medical discovery.",
+        "An international organization responding to migration or disaster.",
+        "A local government's public-service decision with civic consequences."
+      ],
+      "1": [
+        "An athletic contest's result and the decisive performance.",
+        "A team's preparation or tactical change before a competition.",
+        "An athlete's injury or return and its competitive implications.",
+        "A qualification event or a lower-profile sport's tournament.",
+        "A coach's selection decision or a training adjustment.",
+        "A disputed refereeing decision affecting a match.",
+        "A record performance by an amateur or youth competitor.",
+        "A transfer or lineup change described through its sporting consequences, not financial markets."
+      ],
+      "2": [
+        "A company's earnings, sales, or profit forecast.",
+        "A merger, acquisition, or commercial restructuring.",
+        "Employment, inflation, trade, or other economic indicators.",
+        "A technology company's stock or financial results; do not describe an invention as the primary event.",
+        "A retailer, manufacturer, or transport company's pricing or operations.",
+        "A regulatory decision with primarily commercial or financial consequences.",
+        "A market or currency movement explained by economic news.",
+        "A sports-related business's investment or balance sheet; not the result of a match."
+      ],
+      "3": [
+        "A scientific finding and how researchers established it.",
+        "A new computing method, software capability, or security vulnerability.",
+        "An engineering prototype or technical performance improvement.",
+        "Astronomy, space research, or a measurement made by an instrument.",
+        "A medical or biological discovery; not government health policy.",
+        "An environmental research result with a scientific mechanism.",
+        "A communications or energy technology breakthrough; not a company's share price.",
+        "Archaeology, materials science, or fundamental research outside familiar gadget topics."
+      ]
+    }
+  },
+  "model": "qwen3.5:9b",
+  "prompt_version": "classification-supplement-v1",
+  "created_at": "2026-12-14T11:58:47.795075+00:00",
+  "next_seed": 20565,
+  "semantic_review_performed": false,
+  "label_verification": "generator-assigned",
+  "validation_and_test_used_for_generation": false,
+  "coverage_policy": "fixed class boundaries/tasks; not selected from validation errors",
+  "status": "completed_unreviewed",
+  "completed_at": "2026-12-14T12:20:25.454194+00:00",
+  "examples": 200,
+  "counts": {
+    "0": 50,
+    "1": 50,
+    "2": 50,
+    "3": 50
+  },
+  "data_sha256": "2842703f19cc2bd465faedae465eb2fecd4f4febe30747a6255add1112ab5f1e",
+  "generation_runtime": {
+    "ollama_server_version": "0.34.0",
+    "ollama_python_version": "0.6.3",
+    "full_gpu_residency_verified_after_every_request": true,
+    "loaded_size_bytes": 5727972228,
+    "size_vram_bytes": 5727972228,
+    "context_length": 8192,
+    "num_gpu": 999,
+    "thinking": false
+  }
+}

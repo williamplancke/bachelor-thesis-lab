@@ -1,0 +1,83 @@
+{
+  "dataset": "SST-2",
+  "identity": {
+    "spec_sha256": "7dd6c571e9a5b6ea3aa1ab22995eacf55d91e6b72cddd8e9524490a914533522",
+    "runner_sha256": "3445b672f28f202b08e0befbbc91d87633e2bf936f446ef3d100935bc0b7f444",
+    "real_source_sha256": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
+    "replay_sha256": "0a953b65a5bdd599c10f24684730d90dcdabc3bfc8c8a49bc2faf0d7229ea6a4",
+    "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "settings_sha256": "85adc43b7edf52c65167c95e3d3922eee1f99a7e01930cd7792ead615cf09a6c"
+  },
+  "specification": {
+    "version": "classification-supplement-v1",
+    "dataset": "SST-2",
+    "model": "qwen3.5:9b",
+    "seed": 30544,
+    "temperature": 0.8,
+    "examples_per_class": 100,
+    "batch_size": 10,
+    "max_retries": 5,
+    "max_characters": 400,
+    "max_words": 40,
+    "instructions": "Write English movie-review text with a clear overall target sentiment. Include natural negation, qualified judgments, or understated opinion when the meaning remains unambiguous. Never add a sentiment heading, stars, metadata, or an explanation to the review text. Avoid product/service reviews, neutral plot summaries, repeated praise/complaint templates, and label-word stuffing. Do not copy reference text. The short label cue is review metadata only, not part of the text.",
+    "styles": [
+      "Short review fragments, mostly 3-8 words; preserve clear sentiment.",
+      "Complete review sentences of roughly 9-25 words.",
+      "Short, understated judgments, mostly 3-8 words; not generic star-rating slogans.",
+      "Qualified judgments of roughly 9-25 words: acknowledge a minor drawback/strength while keeping the overall target sentiment decisive.",
+      "Natural conversational review fragments or sentences; vary syntax and cinematic aspects."
+    ],
+    "coverage": {
+      "0": [
+        "Acting or character chemistry that undermines the film.",
+        "Pacing or editing that makes the film ineffective.",
+        "Dialogue or humor that does not work.",
+        "An initially promising premise whose execution disappoints.",
+        "A visually attractive film with a clearly unfavorable overall judgment.",
+        "A predictable story or unconvincing character motivation.",
+        "An understated unfavorable judgment without obvious sentiment adjectives.",
+        "Negation that clearly expresses dislike, not an ambiguous double negative.",
+        "An unsatisfying emotional payoff or ending.",
+        "Direction or tone that fails despite one minor strength."
+      ],
+      "1": [
+        "Acting or character chemistry that makes the film work.",
+        "Pacing or editing that sustains interest.",
+        "Dialogue or humor that succeeds.",
+        "An unpromising premise redeemed by strong execution.",
+        "A modest-looking film with a clearly favorable overall judgment.",
+        "An inventive story or convincing character motivation.",
+        "An understated favorable judgment without obvious sentiment adjectives.",
+        "Negation that clearly expresses approval, not an ambiguous double negative.",
+        "A satisfying emotional payoff or ending.",
+        "Direction or tone that succeeds despite one minor weakness."
+      ]
+    }
+  },
+  "model": "qwen3.5:9b",
+  "prompt_version": "classification-supplement-v1",
+  "created_at": "2026-12-14T12:20:26.842681+00:00",
+  "next_seed": 30566,
+  "semantic_review_performed": false,
+  "label_verification": "generator-assigned",
+  "validation_and_test_used_for_generation": false,
+  "coverage_policy": "fixed class boundaries/tasks; not selected from validation errors",
+  "status": "completed_unreviewed",
+  "completed_at": "2026-12-14T12:34:00.259301+00:00",
+  "examples": 200,
+  "counts": {
+    "0": 100,
+    "1": 100
+  },
+  "data_sha256": "c3a4524167d4723f38bce231441b3dfb2cf384cacdc13ddb70d42b0eb40081b8",
+  "generation_runtime": {
+    "ollama_server_version": "0.34.0",
+    "ollama_python_version": "0.6.3",
+    "full_gpu_residency_verified_after_every_request": true,
+    "loaded_size_bytes": 5727972228,
+    "size_vram_bytes": 5727972228,
+    "context_length": 8192,
+    "num_gpu": 999,
+    "thinking": false
+  }
+}

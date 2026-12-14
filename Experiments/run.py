@@ -66,7 +66,7 @@ def data_paths(config, dataset):
     return {
         "synthetic": PROJECT_ROOT / overrides.get("synthetic", str(synthetic)),
         "supplement": PROJECT_ROOT / overrides.get(
-            "supplement", str(directory / "finetuning_candidates_v6" / "data.parquet")),
+            "supplement", str(directory / ("finetuning_candidates_v6" if dataset == "CLINC150" else "finetuning_supplement_v1") / "data.parquet")),
     }
 
 

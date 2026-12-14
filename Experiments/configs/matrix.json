@@ -24,5 +24,8 @@
     "real_duplicates_policy": "warn",
     "unknown_token_warning_threshold": 0.2
   },
-  "data": {}
+  "data": {
+    "AG-News": {"supplement": "Data/AG-News/finetuning_supplement_v1/data.parquet"},
+    "SST-2": {"supplement": "Data/SST-2/finetuning_supplement_v1/data.parquet"}
+  }
 }

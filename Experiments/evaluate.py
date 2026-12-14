@@ -114,6 +114,8 @@ def evaluate_selection(selection_path, dataset, output):
     source = Path(spec["path"])
     if sha256(source) != spec["sha256"]:
         raise ValueError("Test source changed since protocol freeze.")
+    if spec.get("provenance_file") and sha256(spec["provenance_file"]) != spec["provenance_sha256"]:
+        raise ValueError("Test scoring provenance changed since protocol freeze.")
     if Path(output).exists():
         raise FileExistsError(output)
     protocol_dir = Path(selection["protocol_directory"])

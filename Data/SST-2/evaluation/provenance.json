@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-12-14T11:59:35.166694+00:00",
+  "source_repository": "https://github.com/PrincetonML/SIF",
+  "source_revision": "84b5b4c1c1ca20b6af19fc78cae005a1818ec571",
+  "source_role": "public academic SST-2 labeled release mirror",
+  "source_files": {
+    "sentiment-dev": {
+      "url": "https://raw.githubusercontent.com/PrincetonML/SIF/84b5b4c1c1ca20b6af19fc78cae005a1818ec571/data/sentiment-dev",
+      "sha256": "9a6c7403b71a9b762158387afe4431253ae10cdfb2319b5275289f3766f48291"
+    },
+    "sentiment-test": {
+      "url": "https://raw.githubusercontent.com/PrincetonML/SIF/84b5b4c1c1ca20b6af19fc78cae005a1818ec571/data/sentiment-test",
+      "sha256": "4fefd1cd67526cf87ebc7fafc3afc21cc7cfa6ae53b45e74f77f9456e3c62752"
+    }
+  },
+  "original_validation_sha256": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529",
+  "original_hidden_test_sha256": "20d27a86c0c59acb746a41a481ebb1fc71edb72d94b5ccee7f23b9041b17adcf",
+  "validation_rows_verified": 872,
+  "validation_label_mismatches": 0,
+  "test_rows_matched": 1821,
+  "unmatched_test_rows": 0,
+  "ambiguous_matches": 0,
+  "alignment": "exact casefold/whitespace-normalized sentence keys; no fuzzy or positional matching",
+  "class_mapping": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "test_text_order_ids_preserved": true,
+  "model_test_evaluation_performed": false,
+  "use": "Local held-out evaluation; not an official GLUE server score. Never use for training/generation/tuning.",
+  "output_sha256": "af3d3b821a72ca541502e03fb756c4aa2235155873f1d2c285cd36a26ebc9b95",
+  "builder_sha256": "6b655b47410dc757d7cf25da662906ebb81b7a07f68d0a75393948bcff64de16"
+}

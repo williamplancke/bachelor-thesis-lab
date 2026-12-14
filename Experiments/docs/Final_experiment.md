@@ -21,9 +21,9 @@ study has already been approved. Its implemented rules are:
   all declared seeds**. Apply that same setting to all four versions. The
   continuation branches do not influence this selection. Ties use ascending
   canonical settings JSON, not a favorable seed or held-out result.
-- Accuracy is secondary where labeled local test data exists. The official
-  SST-2 benchmark can provide accuracy, not the macro F1 unavailable without
-  its labels. Reports must state this metric-availability exception.
+- Macro F1 and accuracy are available for all three local held-out datasets.
+  SST-2's public labeled release is exactly aligned to the imported test text;
+  the results are local held-out scores, not official GLUE server submissions.
 
 Before approval, edit the intended matrix and seed axis. The current general
 `matrix.json` still has its earlier one-seed defaults; freezing will reject it
@@ -129,17 +129,46 @@ output directory. A stale evaluation lock needs the same manual process check as
 a batch lock. This prevents accidental workflow leakage, not intentional manual
 inspection of files. Do not tune against held-out results outside this workflow.
 
-## 5. SST-2: no fabricated local scores
+## 5. SST-2: verified public labels for local scoring
 
-The imported SST-2 test labels are `-1`. The draft therefore uses **submission**
-mode, writing one official-format `SST-2.tsv` (`index`, `prediction`) for each
-selected model, with source/model/prediction hashes and no local accuracy/F1.
+The original imported test file still has `-1` labels and is unchanged. The draft
+now uses `Data/SST-2/evaluation/test_labeled.parquet`, built from PrincetonML's
+public SIF SST-2 labeled release at a pinned Git revision. All **872** development
+sentences/labels agree with the existing validation set, and all **1,821** test
+sentences match unambiguously under case/whitespace normalization. Matching is
+by text, never row position or model prediction; original text/order/IDs are
+preserved. Source URLs/checksums and alignment evidence are recorded in
+`Data/SST-2/evaluation/provenance.json` and pinned by protocol freeze/evaluation.
+
+Preparation has already been completed. To reproduce it into a NEW destination:
+
+```bash
+python -m Scripts.DataPreparation.sst2_test --download --prepare --output Data/SST-2/evaluation_rebuilt
+```
+
+This produces no model predictions or scores. Do not feed these labels or test
+text to training, supplement generation, or configuration selection. No model
+has been evaluated on the newly prepared labels as part of this setup. Local
+held-out macro F1/accuracy are available without an external account or submission
+quota, but must not be presented as official GLUE leaderboard scores.
+
+```bash
+python -m Experiments.evaluate test --selection Runs/reports/final-selection.json --dataset SST-2 --output Runs/evaluation/sst2-test
+python -m Experiments.results --evaluation Runs/evaluation/sst2-test/evaluation.json --output Runs/reports/sst2-test.json
+```
+
+### Optional official submission route
+
+Submission mode remains supported if explicitly chosen in the draft before
+freezing: use the original hidden-label test path, mode `submission`, text column
+`sentence`, and ID column `idx`. It writes one official-format `SST-2.tsv`
+(`index`, `prediction`) per selected model, with hashes but no local metrics.
 
 ```bash
 python -m Experiments.evaluate test --selection Runs/reports/final-selection.json --dataset SST-2 --output Runs/evaluation/sst2-submissions
 ```
 
-**Before final approval, confirm benchmark access and submission limits.** Full
+**If choosing this optional route, confirm benchmark access and submission limits.** Full
 seed-level comparisons require scores for every selected condition, not just the
 best seed. The code does not upload data, obtain hidden labels, or create a test
 set from validation already used during development. If submission limits make
@@ -182,7 +211,8 @@ Generation sidecars are hashed and model/prompt/source metadata are recorded.
 Legacy generated files with no sidecar are explicitly marked provenance-unknown,
 not assigned guessed generation settings. Existing input rows are never changed.
 
-Software readiness does not resolve external research decisions: approve the
-actual final grid, complete the missing supplements, and confirm SST-2's scoring
-route. All infrastructure can be tested using tiny fixtures; no further full
-training pilots are needed to develop it.
+The AG-News/SST-2 supplements and public-label SST-2 scoring route are prepared;
+see `Experiments/docs/Data_readiness.md` for provenance and limitations. The
+remaining operator decision is approval of the actual final grid/protocol. All
+infrastructure can be tested using tiny fixtures; no further full training pilots
+are needed to develop it.

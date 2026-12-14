@@ -15,7 +15,7 @@ import torch
 from Experiments import run, protocol, results, evaluate
 from Experiments.batch import PersistentBatch, plan_conditions, condition_id
 from Experiments.preflight import frame_sha256
-from Experiments.provenance import atomic_json, capture
+from Experiments.provenance import atomic_json, capture, sha256
 from Training.train import main as train
 
 
@@ -82,7 +82,7 @@ class WorkflowTests(unittest.TestCase):
                 run.run_experiment({**spec, **self.metadata, "input_fingerprints": inputs}, self.config, cache, batch.execute)
         return self.batch_dir / "manifest.json"
 
-    def freeze_fixture(self, dataset="CLINC150", mode="labeled"):
+    def freeze_fixture(self, dataset="CLINC150", mode="labeled", with_provenance=False):
         if dataset != self.dataset:
             self.config["datasets"] = [dataset]
             self.config["data"] = {dataset: self.config["data"].pop(self.dataset)}
@@ -95,6 +95,10 @@ class WorkflowTests(unittest.TestCase):
         else:
             self.real.assign(text=["held red", "held blue"]).to_parquet(test)
             test_spec = {"mode": mode, "path": str(test), "text_column": "text", "label_column": "intent"}
+        if with_provenance:
+            evidence = self.root / "scoring_provenance.json"
+            atomic_json(evidence, {"output_sha256": sha256(test), "model_test_evaluation_performed": False})
+            test_spec["provenance_file"] = str(evidence)
         draft = json.loads((run.DEFAULT_CONFIG.parent / "protocol.json").read_text())
         draft.update(datasets=[dataset], evaluation={dataset: test_spec})
         config_path, draft_path = self.root / "matrix.json", self.root / "draft.json"
@@ -214,6 +218,17 @@ class WorkflowTests(unittest.TestCase):
             file.write(b"changed")
         with self.assertRaisesRegex(ValueError, "archive"):
             protocol.load_frozen(directory)
+
+    def test_scoring_provenance_is_pinned_before_test_inference(self):
+        directory, snapshot = self.freeze_fixture(with_provenance=True)
+        manifest = self.execute()
+        selection_path = self.root / "selection.json"
+        evaluate.select_models(manifest, directory, selection_path)
+        evidence = Path(snapshot["evaluation"][self.dataset]["provenance_file"])
+        self.assertEqual(snapshot["evaluation"][self.dataset]["provenance_sha256"], sha256(evidence))
+        evidence.write_text(evidence.read_text() + " ")
+        with patch.object(evaluate, "require_cuda"), self.assertRaisesRegex(ValueError, "scoring provenance changed"):
+            evaluate.evaluate_selection(selection_path, self.dataset, self.root / "test-results")
 
     def test_selection_is_validation_only_and_requires_complete_replication(self):
         self.config["hyperparameters"]["tokenizer_params"].append({"vocabulary_limit": 20})

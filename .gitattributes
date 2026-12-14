@@ -1,0 +1,3 @@
+# Preserve checksum-pinned public release bytes (no CRLF conversion).
+Data/SST-2/source/sentiment-dev -text
+Data/SST-2/source/sentiment-test -text

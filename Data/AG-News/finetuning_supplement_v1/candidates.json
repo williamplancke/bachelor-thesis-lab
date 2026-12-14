@@ -1,0 +1,1202 @@
+[
+  {
+    "text": "Foreign ministers from three nations signed a historic treaty today to halt border skirmishes, ending months of diplomatic deadlock over resource rights in the disputed valley.",
+    "label_cue": "treaty to halt border skirmishes",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "The parliament voted unanimously to amend the constitution, extending voting rights to expatriates living abroad for the upcoming national election scheduled next month.",
+    "label_cue": "parliament amended constitution for expats",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "Thousands evacuated by international aid crews after a sudden flood displaced villages near the river border, with neighboring countries offering temporary shelter and food supplies.",
+    "label_cue": "international aid crews evacuated flood victims",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "A regional court ruled that the new immigration law violates civil liberties, sparking mass protests as demonstrators demand immediate repeal of the controversial border security measures.",
+    "label_cue": "court ruled immigration law unconstitutional",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "Negotiators met at the summit to discuss a ceasefire in the eastern sector, aiming to resolve the territorial dispute that has plagued relations for two years.",
+    "label_cue": "negotiators discussed ceasefire in eastern sector",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "The government announced mandatory indoor masking and lockdown extensions due to rising infection rates, a policy decision prioritizing public safety over economic activity this week.",
+    "label_cue": "government mandated masks and lockdown",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "The UN dispatched an emergency task force to coordinate refugee resettlement efforts after the earthquake destroyed camps in the southern region, triggering a massive displacement crisis.",
+    "label_cue": "UN task force coordinated refugee resettlement",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "City council approved funding for new public transit lines, a move expected to reduce traffic congestion and improve access to essential services for low-income neighborhoods.",
+    "label_cue": "city council funded public transit lines",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "Diplomats announced breakthrough talks on trade barriers after years of tension, signaling a potential end to the economic sanctions that have strained bilateral relations for decades.",
+    "label_cue": "diplomats announced breakthrough trade talks",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "Voters headed to polling stations nationwide as political leaders debated key policies ahead of the general election, with early exit polls showing a tight race in swing districts.",
+    "label_cue": "voters headed to polling stations",
+    "label": 0,
+    "seed": 20544
+  },
+  {
+    "text": "International mediators reached an agreement to open humanitarian corridors in war-torn regions, allowing aid trucks to reach millions displaced by ongoing conflict despite lingering diplomatic tensions.",
+    "label_cue": "mediators reach agreement open humanitarian corridors",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Supreme court upheld new border legislation restricting movement of unverified citizens, sparking protests from human rights groups who argue the ruling undermines fundamental democratic freedoms and equality.",
+    "label_cue": "supreme court uphold border legislation protests",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Diplomats in Geneva announced tentative steps toward resolving a decades-old territorial dispute, with both sides agreeing to withdraw troops from the contested peninsula under international supervision.",
+    "label_cue": "diplomats Geneva announce steps resolve territorial dispute",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "National legislature passed controversial amendments limiting freedom of assembly, drawing sharp criticism from international observers who warn the changes threaten the stability of democratic institutions and civil liberties.",
+    "label_cue": "legislature pass amendments limit freedom of assembly",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "United Nations refugee agency coordinates massive evacuation operation as rising sea levels displace coastal communities, prompting neighboring states to open borders for temporary resettlement of thousands of families.",
+    "label_cue": "UN agency coordinate evacuation rising sea levels",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Municipal council voted to expand public libraries and community centers in underserved districts, aiming to improve educational access and social cohesion within rapidly growing metropolitan areas.",
+    "label_cue": "council vote expand public libraries underserved",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Foreign ministers finalized a landmark agreement on climate cooperation, emphasizing that environmental protection must take precedence over short-term economic gains in the face of global warming threats.",
+    "label_cue": "ministers finalize climate cooperation agreement warming",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Referendum results show narrow approval for constitutional reform limiting executive power, with political analysts suggesting the shift could reshape government structure and judicial independence for decades.",
+    "label_cue": "referendum approve constitutional reform limit executive power",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "Humanitarian organizations distribute emergency food supplies to famine-stricken regions after regional conflict disrupted supply chains, while international donors pledge additional funds to support vulnerable populations displaced by violence.",
+    "label_cue": "organizations distribute food supplies famine-stricken regions",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "High court ruled that mandatory national service violates privacy rights, invalidating a law passed last year and triggering celebrations among civil society groups who had long opposed the draft system.",
+    "label_cue": "high court rule mandatory service violates privacy",
+    "label": 0,
+    "seed": 20545
+  },
+  {
+    "text": "European Union leaders convened emergency summit to address rising border tensions in Eastern Europe, agreeing on a new refugee resettlement framework that relocates thousands of displaced families from conflict zones to member states.",
+    "label_cue": "EU summit addresses border tension",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Local council approved stricter noise ordinances after residents reported disturbances from construction sites near the historic district, aiming to balance urban development with community peace and quiet preservation.",
+    "label_cue": "City approves noise rules",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "United Nations envoy praised diplomatic breakthrough between rival nations, signaling potential end to decades-long border standoff as both sides agreed to withdraw troops from disputed coastal waters under international supervision.",
+    "label_cue": "UN envoy praises border deal",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "National parliament voted overwhelmingly to raise the voting age to twenty-one, sparking celebrations among youth groups who argue the change will ensure more inclusive representation in upcoming democratic elections.",
+    "label_cue": "Parliament raises voting age",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "International aid agencies coordinate massive food relief operation as drought conditions worsen in southern region, with neighboring countries opening borders for temporary resettlement of displaced families seeking safety and sustenance.",
+    "label_cue": "Aid agency coordinates food relief",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Civil court ruled that mandatory digital surveillance violates privacy rights, invalidating recent government security laws and triggering protests from human rights advocates who warn it threatens fundamental democratic freedoms.",
+    "label_cue": "Court rules on privacy law",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Health ministry announced new restrictions limiting large gatherings during flu season, urging citizens to follow mask mandates and vaccination requirements as part of broader public health policy to prevent widespread infection outbreaks.",
+    "label_cue": "Ministry imposes gathering limits",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Ambassadors signed bilateral treaty resolving long-standing maritime dispute, establishing clear fishing zones and trade routes while committing to annual joint patrols to ensure peaceful resolution of territorial conflicts.",
+    "label_cue": "Ambassadors sign maritime treaty",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Regional election results show narrow victory for reformist party, with analysts suggesting the new government could reshape national policies regarding education and healthcare access for rural communities in coming years.",
+    "label_cue": "Election results favor reforms",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Government announced free public transport initiative for students across the metro area, aiming to reduce educational inequality by ensuring all children can afford reliable travel to schools regardless of family income levels.",
+    "label_cue": "Govt launches student transport",
+    "label": 0,
+    "seed": 20546
+  },
+  {
+    "text": "Regional assembly votes to close coastal parks pending review of endangered species habitats, delaying planned tourism infrastructure projects and sparking debate among local business owners worried about revenue losses.",
+    "label_cue": "coastal parks closed for habitat review",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Diplomats from rival nations meet in neutral Geneva to discuss border stability without mentioning military hardware, focusing instead on civilian safety protocols and cross-border trade route security measures.",
+    "label_cue": "diplomats meet for border stability talks",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "National government announces free school meal program for low-income families following parliamentary approval of budget reallocation, aiming to reduce childhood malnutrition rates across rural districts nationwide.",
+    "label_cue": "government approves free school meals",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Emergency summit concludes with agreement to relocate climate-displaced families from sinking island nations to continental territories, establishing new legal frameworks for international migration and asylum processing.",
+    "label_cue": "summit agrees on climate migrant relocation",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Supreme court strikes down national security law allowing mass data collection, ruling it violates constitutional privacy guarantees and prompting immediate shutdown of government surveillance monitoring systems.",
+    "label_cue": "court strikes down surveillance law",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Mayor signs order mandating mask usage in crowded indoor venues during respiratory virus surge, citing public health guidelines rather than medical research findings on the pathogen itself.",
+    "label_cue": "mayor mandates masks in venues",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Parliamentary committee rejects proposal to lower voting age to sixteen, arguing that current threshold better reflects maturity levels required for informed participation in national democratic processes.",
+    "label_cue": "parliament rejects lowering voting age",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "International refugee council deploys aid ships to Mediterranean coast to assist boats carrying fleeing families, coordinating with naval forces to ensure safe passage without weaponizing rescue operations.",
+    "label_cue": "refugee council deploys aid ships",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "City council approves funding for community gardens in neglected neighborhoods, prioritizing food security over commercial agriculture interests and engaging residents in urban planning decisions.",
+    "label_cue": "city funds community gardens for food security",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Foreign ministers sign agreement to limit air pollution crossing borders, agreeing to share monitoring data and coordinate industrial emissions standards without discussing energy independence strategies.",
+    "label_cue": "ministers sign air pollution limit deal",
+    "label": 0,
+    "seed": 20547
+  },
+  {
+    "text": "Ambassadors from neighboring states resume talks in Brussels regarding water rights allocation downstream, aiming to resolve tensions that have persisted for two decades without resorting to force.",
+    "label_cue": "diplomats resolve water rights dispute",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Parliament votes on constitutional amendments lowering retirement age after heated debate over economic stability and social security funding levels facing an aging population demographic shift.",
+    "label_cue": "parliament votes retirement age change",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Humanitarian convoy enters border zone delivering food supplies to displaced families following sudden conflict escalation, coordinating with international aid agencies for safe passage through checkpoints.",
+    "label_cue": "aid convoy reaches displaced families",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "High court bans controversial surveillance program citing privacy violations in new ruling that forces government agencies to dismantle decades of digital monitoring infrastructure systems immediately.",
+    "label_cue": "court bans surveillance program",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Diplomats meet to discuss border demarcation lines after recent skirmishes, focusing on civilian safety protocols and establishing trust mechanisms without mentioning military hardware capabilities.",
+    "label_cue": "diplomats discuss border demarcation",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Health minister announces mandatory vaccination requirement for all public sector workers as preventive policy measure rather than responding to new scientific research findings on virus variants.",
+    "label_cue": "government mandates vaccination policy",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "UN agency deploys rescue teams to flood-stricken regions of southern continent, coordinating logistics with local authorities to evacuate civilians before infrastructure collapses under rising water levels.",
+    "label_cue": "UN rescues flood victims",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Metropolitan mayor approves extension of public transit hours during summer season, citing civic duty to ensure mobility for night-shift workers and students commuting daily.",
+    "label_cue": "mayor extends transit hours",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Leaders from rival nations sign peace accord ending years of territorial dispute, agreeing to share resources peacefully while establishing joint committees for long-term stability.",
+    "label_cue": "leaders sign peace accord",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "Election commission certifies final results showing narrow victory for coalition party promising reforms in agriculture and education sectors during upcoming parliamentary session proceedings.",
+    "label_cue": "election results certified",
+    "label": 0,
+    "seed": 20548
+  },
+  {
+    "text": "The Thunderstruck Titans secured a thrilling 3-2 victory over the Iron Wolves, with striker Mara Lin's last-minute equalizer proving decisive in the tightly contested derby.",
+    "label_cue": "decisive performance and match result",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Coach Silas Vance has rotated his starting lineup for Tuesday's semifinal, introducing three rookie players to test their readiness against a seasoned opponent.",
+    "label_cue": "team preparation and tactical change",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Star runner Jaxon Cole suffered a torn ACL during Friday's practice; doctors say he will miss the national championships but aims to return next season.",
+    "label_cue": "athlete injury and competitive implications",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "The Valley Eagles finished third in the regional qualifying tournament after winning seven of their final eight matches in an impressive comeback campaign.",
+    "label_cue": "qualification event and lower-profile sport",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "After months of debate, Head Coach Rivera announced she will bench her star midfielder to rest key players ahead of the championship quarterfinals.",
+    "label_cue": "coach selection decision or training adjustment",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Referee Elias Thorne awarded a controversial penalty in the 90th minute, sparking riots among fans while the opposing captain argued vehemently against the call.",
+    "label_cue": "disputed refereeing decision affecting match",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Sixteen-year-old swimmer Toby Reed broke the junior record by clocking 54.2 seconds in the 100-meter butterfly at last night's invitational gala meet.",
+    "label_cue": "record performance by youth competitor",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Defender Sam Quick was ruled out for the upcoming league opener after sustaining a hamstring strain, forcing manager Alvarez to reshuffle the backline.",
+    "label_cue": "transfer or lineup change with sporting consequences",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "The Crimson Hawks defeated the Blue Lions 4-1 in extra time, as goalkeeper Dan Foster made three spectacular saves to preserve his team's lead.",
+    "label_cue": "decisive performance and match result",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Midfielder Alex Grant is being evaluated for a permanent move after impressing scouts with his tactical awareness during the international youth showcase tournament.",
+    "label_cue": "team preparation or tactical change",
+    "label": 1,
+    "seed": 20549
+  },
+  {
+    "text": "Local high school sprinter Maya Chen shattered the state record with a 10.8-second run at yesterday's regional qualifiers, securing her spot in nationals.",
+    "label_cue": "youth competitor record performance",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "The Northville Hawks suffered a narrow 79-77 loss after a contentious final shot was disallowed by the official for traveling on full court.",
+    "label_cue": "referee decision disputed match outcome",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "Manager Elena Rossi replaced her injured captain with reserve veteran Marcus Cole to stabilize the defense ahead of Sunday's crucial league fixture.",
+    "label_cue": "lineup change coaching adjustment",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "The Green Bay Knights qualified for the continental finals following a dominant 3-0 semi-final victory over the rival Silver Creek Dynamo squad.",
+    "label_cue": "qualification event lower-profile tournament",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "Star forward Kevin O'Brien returned to training this week after missing three months, offering hope of availability for next month's playoff elimination game.",
+    "label_cue": "athlete injury return implications",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "The Ocean View Athletics Club will host the regional decathlon championships next weekend featuring twelve events across track and field disciplines nationwide.",
+    "label_cue": "qualification event lower-profile sport tournament",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "University tennis team captain Sarah Lin retired mid-match due to a sudden cramp, handing over control to substitute player Jordan Smith immediately.",
+    "label_cue": "coaching selection decision adjustment",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "The Riverdale Rovers secured the championship title with a dramatic 3-2 penalty shootout win after regular time ended in a tight stalemate result.",
+    "label_cue": "athletic contest result decisive performance",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "Head coach David Park implemented a aggressive high-press tactic during Tuesday's practice session to counter the opponent's slow midfield build-up strategy.",
+    "label_cue": "team preparation tactical change before competition",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "Young gymnast Zoe Martin earned the all-around gold medal at the district championships, finishing ahead of the heavily favored senior competitors.",
+    "label_cue": "record performance amateur youth competitor",
+    "label": 1,
+    "seed": 20550
+  },
+  {
+    "text": "Midfielder Jordan Hayes was dropped from the starting lineup after missing three consecutive training sessions due to a persistent hamstring strain.",
+    "label_cue": "Player injury and training absence",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "The referee awarded a penalty in the final minute after ruling that defender Mike Torres touched the ball with his hand during a clearance attempt.",
+    "label_cue": "Disputed refereeing call in match",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Seventeen-year-old swimmer Leo Vance broke the junior world record with a 46.2-second time at the regional championships yesterday.",
+    "label_cue": "Youth competitor sets new record",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Striker Omar Ali scored twice in the second half to secure a 3-1 victory for his team against the visiting rivals.",
+    "label_cue": "Athletic contest result and decisive goals",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "The squad implemented a high defensive line shift during Tuesday's practice to counter the opponent's quick forward transitions.",
+    "label_cue": "Team tactical preparation session",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Gymnast Sofia Rossi fell on her uneven bars routine but managed to complete the floor exercise to finish third overall.",
+    "label_cue": "Qualification event performance details",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Coach Marcus Webb decided to rest his top scorer ahead of the derby match to prevent further fatigue before the season finale.",
+    "label_cue": "Coach selection and training adjustment",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "The match was abandoned at 85 minutes when rain turned the pitch into a muddy hazard unsuitable for continued play.",
+    "label_cue": "Match interruption due to weather",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Basketball forward Ryan Cole returned from his ACL surgery last week, showing improved mobility in today's limited practice activity.",
+    "label_cue": "Athlete return from injury update",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "The local cycling club won the regional road race after maintaining a steady pace throughout the 120-kilometer mountain stage.",
+    "label_cue": "Local sport tournament result",
+    "label": 1,
+    "seed": 20551
+  },
+  {
+    "text": "Local junior skier Ethan Cole secured silver at the national youth championships, finishing just behind defending champion Maya Lin in a thrilling downhill run.",
+    "label_cue": "junior skier secures silver",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Midfielder Sarah Jenkins was transferred to the rival league club on loan, boosting their midfield depth for the upcoming derby against the city rivals.",
+    "label_cue": "midfielder transferred to rival",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "The final round ended with a dramatic penalty kick that secured the victory for the home team after extra time in the championship match.",
+    "label_cue": "penalty kick secures victory",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Team captain Alex Rivera adjusted the starting lineup by moving the striker into defense to neutralize the opponent's prolific forward during pre-match drills.",
+    "label_cue": "lineup change tactical adjustment",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Star runner Jordan Smith returned to action after a knee injury scare, completing a full training session ahead of the regional track meet next week.",
+    "label_cue": "runner returns from injury",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "The junior tennis tournament concluded with an upset victory by a seventeen-year-old local player who defeated the seeded number one in straight sets.",
+    "label_cue": "junior tournament upset victory",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Head coach Elena Ross decided to bench her top scorer to manage fatigue ahead of the crucial playoff match against the league leaders.",
+    "label_cue": "coach benches top scorer",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Controversial referee ruling disallowed a clear goal in the last ten minutes, sparking protests before the final whistle blew in the league deciding game.",
+    "label_cue": "disputed refereeing decision impacts game",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Young basketball prospect Liam West set a new high school record with forty points, helping his team advance to the state championship tournament.",
+    "label_cue": "prospect sets record points",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "Winger Kevin Doyle missed the match due to a persistent ankle sprain sustained during last weekend's friendly, forcing a late substitution in the midfield.",
+    "label_cue": "winger misses match due injury",
+    "label": 1,
+    "seed": 20552
+  },
+  {
+    "text": "The midnight marathon concluded with veteran runner Elena Frost crossing the finish line first, shattering the previous course record by over two minutes during the rainy night race.",
+    "label_cue": "Elena Frost set new marathon record",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "Head Coach Marcus Thorne substituted his star winger early in the second half to protect against an opponent's relentless high-pressing style that threatened to exhaust the entire squad.",
+    "label_cue": "Coach made tactical substitution for press",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "Swimmer Daniel Cross returned from shoulder surgery today, completing his full morning workout as the team prepares for the regional qualifiers next month without further complications.",
+    "label_cue": "Swimmer returned to full training",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "The underdog soccer academy secured a historic victory at the youth cup, defeating the defending champions on penalties after a scoreless ninety-minute first half ended in stalemate.",
+    "label_cue": "Academy won youth cup final",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "Tennis coach Sofia Vane decided to switch her doubles partner before the tournament began, citing better court chemistry despite the newcomer having less professional match experience.",
+    "label_cue": "Doubles partnership changed for tournament",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "A disputed foul in the penalty box sparked heated arguments between players and officials, leading to a red card just before halftime in the championship decider.",
+    "label_cue": "Controversial red card near halftime",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "High school gymnast Zoe Park flipped into a perfect landing during the prelims, earning top marks and advancing to the finals despite missing her routine earlier.",
+    "label_cue": "Gymnast advanced from prelims",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "Midfielder Ben Torres moved up to striker position in the starting lineup, a shift designed to utilize his long-range shooting ability against a weak defense.",
+    "label_cue": "Player position change for lineup",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "The indoor track final ended with sprinter Amara Lee winning gold by a fraction of a second after the rival favorite stumbled at the starting blocks.",
+    "label_cue": "Indoor track final result",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "Baseball manager Rick Stone adjusted his bullpen rotation by pulling his ace pitcher early in the eighth inning to preserve energy for the upcoming playoff series.",
+    "label_cue": "Bullpen rotation adjustment made",
+    "label": 1,
+    "seed": 20553
+  },
+  {
+    "text": "GlobalTech Industries announced a record quarterly profit of $450 million, driven by strong demand for its cloud computing services and artificial intelligence software solutions.",
+    "label_cue": "record quarterly profit",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "Meridian Corp will merge with rival supplier Nexus Systems in a deal valued at $2.3 billion to expand its logistics network across Europe.",
+    "label_cue": "merge with rival supplier",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "The unemployment rate fell to 3.8% last month as manufacturing output expanded, signaling improved economic conditions for workers and businesses nationwide.",
+    "label_cue": "unemployment rate fell",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "BioSynth Pharmaceuticals shares jumped 12% after the company reported better-than-expected revenue from its new diabetes treatment lineup this fiscal quarter.",
+    "label_cue": "shares jumped 12%",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "CityMart retailers are rolling back prices on essential groceries following a decision to lower wholesale costs and offer deeper discounts to shoppers.",
+    "label_cue": "rolling back prices",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "The Federal Reserve kept interest rates steady, aiming to cool inflation without disrupting the housing market or small business lending operations.",
+    "label_cue": "kept interest rates steady",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "RailFast Transport filed for Chapter 11 bankruptcy protection after years of operating losses forced it to cut routes and sell its fleet.",
+    "label_cue": "filed for Chapter 11",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "Aerospace Dynamics reported a balance sheet surplus following a major investment from private equity firms seeking to modernize its commercial jet engine division.",
+    "label_cue": "reported a balance sheet surplus",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "GreenEnergy Corp predicts sales of its solar panels will triple by next year as government subsidies make residential installation significantly cheaper for homeowners.",
+    "label_cue": "predicts sales will triple",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "SteelWorks Group completes acquisition of regional foundry in a $500 million restructuring designed to secure long-term raw material supply chains.",
+    "label_cue": "completes acquisition of regional foundry",
+    "label": 2,
+    "seed": 20554
+  },
+  {
+    "text": "TechNova Systems shares rose 8% after CEO confirmed quarterly revenue exceeded analyst estimates, driven by robust enterprise cloud adoption across major sectors despite broader market volatility.",
+    "label_cue": "shares rose after revenue exceeded estimates",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "Federal regulators approved new antitrust guidelines affecting merger filings, potentially reshaping investment strategies for mid-sized tech firms seeking to consolidate their supply chain operations.",
+    "label_cue": "regulatory approval reshapes merger strategies",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "GlobalMart announced a 15% price increase on electronics following rising shipping costs, warning consumers that inflationary pressures will continue to impact retail margins throughout the quarter.",
+    "label_cue": "retailer raises prices due to costs",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "PennyLane Logistics secured a $400 million investment from private equity investors to expand its electric truck fleet, aiming to reduce fuel expenses and boost operational efficiency.",
+    "label_cue": "company secures large investment for fleet",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "The unemployment rate ticked up to 4.2% as hiring slowed in the service sector, prompting economists to warn of potential slowdowns in consumer spending and retail growth.",
+    "label_cue": "unemployment rises causing spending worries",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "Oceanic Freight merged with rival vessel operator StarLine in a deal valued at $1.8 billion, creating the world's largest container shipping network targeting Asian trade routes.",
+    "label_cue": "merger creates largest shipping network",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "ChipMakers Inc reported a 20% drop in profit as semiconductor demand softened globally, forcing the firm to scale back production plans and delay new factory expansions.",
+    "label_cue": "profit drops due to soft demand",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "CitySavers Bank slashed interest rates on personal loans by 0.5% to stimulate lending activity, a move analysts say aims to capture market share from competitors.",
+    "label_cue": "bank cuts loan rates to grow",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "FarmFresh Foods is closing three regional distribution centers to cut overhead costs, resulting in projected job losses for approximately 150 warehouse employees over the next six months.",
+    "label_cue": "company closes centers causing layoffs",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "AeroSpace Industries stock dipped after releasing a conservative sales forecast for its commercial jet division, citing uncertain global travel recovery and high manufacturing input costs.",
+    "label_cue": "stock dips on conservative sales forecast",
+    "label": 2,
+    "seed": 20556
+  },
+  {
+    "text": "MetroRetail cuts fuel surcharges on delivery services effective Tuesday. The move aims to neutralize rising logistics costs while maintaining promised consumer price stability during the upcoming holiday shopping season.",
+    "label_cue": "retailer pricing strategy",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "The Commerce Department lifted a ban on textile imports from SouthVesta, causing immediate market volatility as local manufacturers scramble to adjust production quotas for foreign competitors entering the domestic supply chain.",
+    "label_cue": "regulatory decision impact",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "NationalDairy Corp shares fell 4% after quarterly earnings missed expectations due to sustained feed inflation. Analysts note that margin compression persists despite aggressive cost-cutting measures implemented by the farm cooperative.",
+    "label_cue": "earnings miss report",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "NorthStar Airline purchased a minority stake in regional charter operator SkyLink, restructuring its short-haul network to capture untapped leisure travel demand following summer peak season performance trends.",
+    "label_cue": "merger acquisition deal",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "Inflation reports show consumer prices rising 0.3% this month, driven mainly by food and energy sectors. Economists warn that persistent wage growth will further pressure disposable income over the next fiscal quarter.",
+    "label_cue": "economic indicator data",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "BuildRight Construction finalized a $200 million contract to upgrade its heavy machinery fleet, aiming to reduce operational downtime and improve safety compliance across all active commercial infrastructure projects nationwide.",
+    "label_cue": "manufacturer operations update",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "Finance Authority rejected TechFlow's bid to acquire smaller rival DataStream due to insufficient capital reserves. Regulators cited concerns over market concentration and potential risk to consumer banking security standards.",
+    "label_cue": "regulatory decision impact",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "EcoTransport unveiled a 12% price hike on its freight shipping rates, citing soaring diesel costs and port congestion delays. The carrier warned that customers unable to absorb these fees may face service interruptions.",
+    "label_cue": "transport pricing strategy",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "SilverLine Electronics reported record quarterly profits driven by strong smartphone sales in emerging markets. However, the company plans to delay expansion of its manufacturing plant until supply chain bottlenecks clear.",
+    "label_cue": "company earnings forecast",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "Regional Bank Union announced a 10% salary freeze for entry-level staff as it navigates tighter credit conditions. The decision follows a sharp decline in commercial loan demand from the retail sector this quarter.",
+    "label_cue": "employment market shift",
+    "label": 2,
+    "seed": 20557
+  },
+  {
+    "text": "GlobalChip announces a 20% dividend increase to shareholders following record quarterly profits driven by robust demand for artificial intelligence processors worldwide.",
+    "label_cue": "dividend increase due to record profits",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "OceanFreight Logistics raises shipping rates by 15% effective next month as fuel costs and port congestion continue to strain operational margins significantly.",
+    "label_cue": "shipping rates rise due to cost pressures",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "MetroBank reduces entry-level hiring freeze following unexpected surge in commercial loan applications from the rapidly expanding fintech sector across the region.",
+    "label_cue": "hiring freeze ends after loan demand surges",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "ApexMills acquires rival bakery chain for $450 million, aiming to consolidate market share and eliminate excess production capacity in saturated local markets.",
+    "label_cue": "acquisition aims to consolidate market share",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "EnergyCo stock jumps 8% after beating analyst expectations on quarterly earnings, citing lower operational costs from renewable fuel integration strategies.",
+    "label_cue": "stock rise beats analyst earnings expectations",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "RetailGiant implements new dynamic pricing algorithm for online sales, adjusting prices in real-time based on competitor activity and inventory levels daily.",
+    "label_cue": "dynamic pricing strategy alters online sales",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "LocalTrade Union negotiates wage increase of 7% with TechMfg to retain skilled workers amid national shortage of qualified engineering talent across the industry.",
+    "label_cue": "wage increase retains engineering talent",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "FinanceRegulator approves merger between two regional insurance firms, creating a larger entity capable of competing effectively against major international financial conglomerates.",
+    "label_cue": "regulatory approval facilitates insurance merger",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "EuroCurrency fluctuates sharply as European Central Bank hints at interest rate cuts to stimulate sluggish economic growth in the manufacturing sector.",
+    "label_cue": "currency fluctuates amid ECB rate hints",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "SportsVenue Corp reports record attendance revenue despite ticket price increases, signaling strong consumer appetite for live events post-pandemic recovery period.",
+    "label_cue": "record attendance revenue from ticket sales",
+    "label": 2,
+    "seed": 20558
+  },
+  {
+    "text": "Apex Foods announces a restructuring plan that could eliminate 500 jobs at its regional plants due to shifting consumer preferences toward plant-based alternatives in the current fiscal year.",
+    "label_cue": "job cuts due to product shift",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "NovaRetail reduces prices on winter inventory by 20% as forecasters predict an unusually mild season will lower demand for heavy coats and heated apparel across its stores.",
+    "label_cue": "price drop due to weather forecast",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "Quantum Systems stock falls after the firm missed quarterly earnings estimates, citing increased competition from new cloud computing entrants that are undercutting legacy hardware sales margins significantly.",
+    "label_cue": "stock drop on missed earnings",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "MergerTalks: two regional shipping conglomerates finalize a $2 billion deal to combine fleets, aiming to secure better rates with international ports and reduce carbon footprint emissions collectively.",
+    "label_cue": "shipping companies merge for fleet",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "UrbanMobility raises public transit fares by 12% to cover rising fuel costs while maintaining service levels during the peak summer commuting season in metropolitan areas nationwide.",
+    "label_cue": "fare increase covers fuel costs",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "The Finance Authority blocks the proposed acquisition of a major insurance startup, citing antitrust concerns that could harm competition and limit choice for small business customers significantly.",
+    "label_cue": "regulatory block on insurance deal",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "GlobalCommodity markets see oil prices dip 3% as OPEC members agree to voluntary production cuts, yet analysts warn that demand softness in Asia may cap recovery potential.",
+    "label_cue": "oil price drop due to supply",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "Stadium Holdings reveals a net loss of $15 million for the quarter, driven by reduced sponsorship deals and lower attendance revenue despite implementing dynamic pricing strategies recently.",
+    "label_cue": "stadium company reports quarterly loss",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "BioMedCorp issues guidance that full-year sales will exceed expectations due to strong uptake of its diabetes treatment, pushing analysts to raise their profit forecast for the sector.",
+    "label_cue": "sales forecast beat on drug sales",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "Coastal Logistics acquires a smaller competitor specializing in cold-chain distribution to enter the fresh produce market, aiming to diversify revenue streams beyond heavy industrial freight transport.",
+    "label_cue": "acquisition to enter fresh food market",
+    "label": 2,
+    "seed": 20559
+  },
+  {
+    "text": "Scientists at Oakwood Institute reveal a novel protein that can repair damaged neural pathways in mice, potentially reversing early-stage paralysis. The breakthrough was achieved by engineering the molecule to recognize specific synaptic markers.",
+    "label_cue": "neural repair protein discovery in mice",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Researchers developed a quantum algorithm that solves optimization problems 40 times faster than current supercomputers using qubit entanglement. This software capability could revolutionize logistics and cryptographic security protocols within the next decade.",
+    "label_cue": "quantum optimization algorithm development",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Engineers at MetroTech fabricated a prototype wind turbine blade from carbon-nanotube composite, increasing energy efficiency by 25% while reducing weight significantly. Field tests confirm the material withstands extreme hurricane-force winds without fracturing.",
+    "label_cue": "high-efficiency wind turbine material prototype",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "The Jameson Array telescope detected a pulsar emitting radio waves at frequencies never observed before, located 1,200 light-years away. Analysis suggests the star has an unusually high magnetic field strength generated by its rapid rotation.",
+    "label_cue": "newly detected high-frequency pulsar signal",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Medical team identifies a gene mutation linked to rare metabolic disorder in 95% of diagnosed patients through genome sequencing. The discovery paves the way for targeted enzyme therapy rather than symptomatic management treatments.",
+    "label_cue": "gene mutation identified for rare disorder",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Climate scientists attribute recent coral bleaching events to ocean acidification accelerating due to excess carbon dioxide absorption. Measurements show pH levels in reef zones dropping twice as fast as historical models predicted.",
+    "label_cue": "coral bleaching caused by acidification",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Grid operators deploy a new high-voltage transmission line capable of carrying 10 gigawatts using superconducting cables at room temperature. This energy technology eliminates the need for liquid nitrogen cooling systems previously required.",
+    "label_cue": "room-temperature superconducting power grid",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Archaeologists uncovered a 3,000-year-old clay tablet in Babylon describing early algebraic equations that predate known Mesopotamian records. The find challenges existing timelines for the development of fundamental mathematical concepts.",
+    "label_cue": "ancient algebraic tablet discovery",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Material scientists created a transparent metal alloy that is both flexible and stronger than steel, useful for foldable smartphone screens. The composite utilizes a new lattice structure to prevent cracking under stress.",
+    "label_cue": "flexible transparent metal alloy creation",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Cybersecurity experts found a vulnerability in widely used encryption protocols allowing unauthorized decryption of data without keys. Researchers established the flaw through mathematical analysis of random number generation algorithms.",
+    "label_cue": "encryption protocol security vulnerability",
+    "label": 3,
+    "seed": 20560
+  },
+  {
+    "text": "Engineers at NovaDynamics unveiled a liquid-metal cooling system for fusion reactors that operates at atmospheric pressure. Tests show heat transfer rates exceeding current industrial standards by forty percent, promising safer future energy grids.",
+    "label_cue": "liquid-metal cooling system fusion",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "The Kepler successor telescope identified an exoplanet with Earth-like density orbiting within the habitable zone of a red dwarf. Spectroscopic analysis reveals potential water vapor in its atmosphere, offering new targets for exploration missions.",
+    "label_cue": "Kepler successor exoplanet atmosphere",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Biologists synthesized an enzyme variant that degrades plastic polymers into harmless organic acids within hours at ambient temperatures. This breakthrough accelerates natural decomposition processes significantly compared to existing microbial methods.",
+    "label_cue": "enzyme variant degrades plastic polymers",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Researchers demonstrated a room-temperature superconducting material composed of hydrogen sulfide under high pressure, enabling lossless electricity transmission without external cooling. The discovery challenges decades of theoretical limits on critical temperature thresholds.",
+    "label_cue": "room-temperature superconducting material hydrogen",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "A new neural network architecture named 'NeuroFlow' processes natural language queries with human-level accuracy while using half the memory of current models. The system adapts dynamically to context, improving response times for real-time applications.",
+    "label_cue": "NeuroFlow neural network memory usage",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Satellite imagery confirms a rare meteor shower caused by debris from a shattered comet fragment entering Earth's atmosphere. Astronomers tracked the event using multi-wavelength sensors to map the precise orbital decay path.",
+    "label_cue": "satellite imagery meteor shower comet",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Geologists discovered a subsurface reservoir of methane clathrate trapped in deep ocean sediments, potentially storing ten times more carbon than previously estimated. The find requires careful study to prevent destabilization during extraction.",
+    "label_cue": "subsurface reservoir methane clathrate",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Computer scientists developed a cryptographic protocol resistant to quantum computer attacks by leveraging lattice-based mathematics rather than prime factorization. Early implementations demonstrate security levels expected to last two decades against emerging threats.",
+    "label_cue": "cryptographic protocol quantum computer resistance",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Structural engineers tested a self-healing concrete mix containing bacteria that produce limestone when cracks form. Field trials indicate the material extends bridge lifespans by reducing maintenance costs and improving safety margins.",
+    "label_cue": "self-healing concrete bacteria limestone",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Astronomers measured a black hole's spin rate using gravitational wave signatures, revealing it rotates faster than previously theorized allowed. The data refines models of accretion disk dynamics and energy extraction mechanisms near event horizons.",
+    "label_cue": "black hole spin rate gravitational waves",
+    "label": 3,
+    "seed": 20561
+  },
+  {
+    "text": "Engineers at Oakridge Lab developed a photonic chip that routes light signals without electronic conversion, cutting data center heat by thirty percent. This optical interconnect technology replaces copper wiring in server racks to reduce energy consumption.",
+    "label_cue": "Optical chip reduces data center heat",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Marine biologists discovered a coral symbiont variant that survives rising ocean temperatures without bleaching. The algae produce specialized proteins that repair cellular damage, offering a potential buffer against climate-induced reef collapse in the Pacific.",
+    "label_cue": "Heat-resistant coral symbiont protein discovery",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Atmospheric scientists detected a new aerosol layer formed by high-altitude drone exhaust affecting jet stream patterns. Measurements from stratospheric balloons show altered wind speeds, complicating flight route optimization for commercial airlines.",
+    "label_cue": "Drone exhaust alters stratospheric winds",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Software developers created an AI compiler that automatically optimizes code for quantum processors, reducing error rates by twenty-five percent. The tool translates standard algorithms into stable qubit operations without manual circuit redesign.",
+    "label_cue": "AI compiler optimizes quantum code",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Geophysicists mapped a hidden magma chamber beneath the Andes using ground-penetrating radar and seismic tomography. The structure sits directly under major cities, requiring updated building codes to mitigate volcanic risk for millions.",
+    "label_cue": "Hidden magma chamber mapped under Andes",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Material scientists synthesized a graphene-based battery anode that charges in seconds and lasts ten years. Laboratory tests show energy density doubling current lithium-ion standards while eliminating rare metal dependencies like cobalt.",
+    "label_cue": "Graphene battery charges instantly",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Astronomers using the Vera Rubin Observatory spotted a fast radio burst repeating every four minutes from an unknown pulsar. The signal's precise periodicity suggests a binary star system influencing millisecond spin rates.",
+    "label_cue": "Repeating radio burst from new pulsar",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Robotics engineers deployed swarm drones that coordinate via pheromone-like digital signals to build 3D structures autonomously. The algorithm allows construction sites to repair bridges without direct human intervention during active traffic.",
+    "label_cue": "Swarm drones build autonomous structures",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Biochemists engineered a synthetic photosynthetic membrane that converts CO2 into liquid fuel at industrial scale. The process uses recycled sunlight and operates in low-light conditions, enabling biofuel production inside urban skyscrapers.",
+    "label_cue": "Synthetic membrane converts CO2 to fuel",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Linguists developed an open-source neural model that learns dead languages like Etruscan from fragmented inscriptions. Unlike commercial tools, it predicts missing glyphs based on grammatical context without requiring labeled training datasets.",
+    "label_cue": "AI model revives ancient Etruscan",
+    "label": 3,
+    "seed": 20562
+  },
+  {
+    "text": "Physicists at a regional university demonstrated room-temperature superconductivity in a copper-boron alloy under ambient pressure. The material conducts electricity with zero resistance, potentially revolutionizing power grid transmission and magnetic levitation technologies globally.",
+    "label_cue": "room-temperature superconductivity in copper-boron",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Engineers synthesized a biodegradable polymer from agricultural waste that degrades completely within six months. This new material replaces single-use plastics in packaging without compromising durability, offering a sustainable solution for industrial waste management.",
+    "label_cue": "biodegradable polymer from agricultural waste",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Researchers detected gravitational waves originating from the collision of two neutron stars located 130 million light-years away. The signal confirmed predictions regarding heavy element formation, providing new data on extreme cosmic environments and stellar evolution.",
+    "label_cue": "gravitational waves from neutron star collision",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "A team of cryptographers identified a flaw in legacy encryption algorithms that allows unauthorized decryption of archived government communications. The vulnerability exploits mathematical weaknesses in older protocols, prompting urgent updates to national security infrastructure.",
+    "label_cue": "flaw in legacy encryption algorithms",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Material scientists created a transparent solar glass coating for windows that converts ambient light into electricity efficiently. This technology generates clean energy without obstructing views, integrating renewable power directly into residential and commercial building architecture.",
+    "label_cue": "transparent solar glass coating for windows",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Neurobiologists mapped neural pathways in fruit flies that control social hierarchy formation using advanced imaging techniques. The study reveals how individual neurons coordinate behavior, offering insights into complex social interactions and brain function across species.",
+    "label_cue": "neural pathways controlling social hierarchy",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Geologists discovered a new mineral compound deep within the Earth's mantle that conducts heat differently than previously modeled. This finding alters theories about plate tectonics and volcanic activity, suggesting revised predictions for seismic hazard zones worldwide.",
+    "label_cue": "new mineral compound in Earths mantle",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Software architects developed a decentralized database system that maintains consistency across distributed nodes without central authority. The protocol prevents data corruption during network partitions, enhancing security for critical infrastructure and financial transaction records.",
+    "label_cue": "decentralized database system without central authority",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Oceanographers deployed autonomous underwater vehicles to track microplastic accumulation in deep-sea trenches. The robots collected samples showing plastic concentration levels higher than surface oceans, indicating a new sink for anthropogenic pollution in the global marine ecosystem.",
+    "label_cue": "autonomous vehicles tracking deep-sea microplastics",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Linguists reconstructed an extinct language by analyzing fragmented pottery inscriptions found in ancient ruins. The algorithmic approach identifies grammatical patterns, allowing researchers to generate plausible vocabulary lists and understand trade routes of past civilizations.",
+    "label_cue": "reconstructed extinct language from pottery",
+    "label": 3,
+    "seed": 20563
+  },
+  {
+    "text": "Biologists engineered a coral symbiont that thrives in acidic waters using synthetic biology tools. The organism absorbs excess carbon while maintaining growth rates under simulated climate scenarios, offering a biological buffer for reef ecosystems without direct genetic modification of the host coral.",
+    "label_cue": "acid-resistant coral symbiont developed",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Engineers constructed a modular bridge section from self-healing concrete infused with dormant bacterial spores. When cracks form, bacteria activate to produce limestone that seals fissures automatically, extending infrastructure lifespan significantly in harsh weather conditions observed during field tests.",
+    "label_cue": "self-healing concrete bridge prototype",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Astronomers detected a pulsar emitting unusual rhythmic bursts from a distant galaxy cluster. The signal patterns suggest interactions between neutron stars and dark matter clouds, challenging existing models of stellar dynamics and gravitational lensing effects in deep space observations.",
+    "label_cue": "unusual pulsar bursts detected",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Computer scientists created an AI system that learns quantum error correction codes by simulating millions of qubit states. The software optimizes logic gate placements to reduce decoherence rates, enabling stable quantum computations without requiring massive physical cooling infrastructure upgrades.",
+    "label_cue": "AI quantum error correction tool",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Physicists demonstrated a new method for generating clean hydrogen fuel using concentrated solar mirrors and electrolysis. The process achieves 90 percent efficiency in converting water vapor into high-purity hydrogen gas, bypassing traditional fossil-fuel dependence without needing underground storage caverns.",
+    "label_cue": "solar-driven hydrogen generation method",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Material scientists synthesized a flexible circuit skin embedded with organic sensors for wearable health monitors. This thin film detects heart rate and temperature fluctuations across uneven skin surfaces, maintaining signal fidelity during intense physical activity or varying environmental humidity levels.",
+    "label_cue": "flexible organic sensor skin",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Oceanographers developed an algorithm that predicts algal bloom locations by analyzing satellite thermal imagery data. The model identifies nutrient upwelling patterns weeks in advance, allowing fisheries to adjust routes before toxic blooms disrupt marine food chains and local economies.",
+    "label_cue": "algal bloom prediction algorithm",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Archaeologists used LiDAR scanning to reveal ancient irrigation networks buried beneath Amazonian rainforest canopy. The 3D mapping exposed forgotten agricultural terraces dating back three millennia, rewriting historical understandings of pre-Columbian engineering capabilities and sustainable land management in tropical climates.",
+    "label_cue": "ancient Amazon irrigation found",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Researchers isolated a protein variant that neutralizes antibiotic resistance mechanisms in bacterial cell walls. Laboratory trials show the compound remains effective against superbugs without developing new resistances, offering hope for treating chronic infections where current drugs fail repeatedly.",
+    "label_cue": "antibiotic-resistant bacteria neutralizer",
+    "label": 3,
+    "seed": 20564
+  },
+  {
+    "text": "Network architects designed a mesh communication protocol that functions without GPS satellites during solar storms. The system reroutes data packets through alternative nodes based on magnetic field disturbances, ensuring emergency services stay connected when traditional cellular infrastructure collapses globally.",
+    "label_cue": "GPS-independent mesh network",
+    "label": 3,
+    "seed": 20564
+  }
+]

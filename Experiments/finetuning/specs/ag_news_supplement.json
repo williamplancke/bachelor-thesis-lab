@@ -1,0 +1,20 @@
+{
+  "version": "classification-supplement-v1",
+  "dataset": "AG-News",
+  "model": "qwen3.5:9b",
+  "seed": 20544,
+  "temperature": 0.8,
+  "examples_per_class": 50,
+  "batch_size": 10,
+  "max_retries": 5,
+  "max_characters": 600,
+  "max_words": 70,
+  "instructions": "Write realistic English headline-plus-short-report news snippets, usually 20-45 words. Do not write assistant replies or introduce a category heading. Make the central news event unambiguous. Names/events may be fictional. Avoid stock templates, label-word stuffing, placeholders, and near-duplicates. Mention another domain only when the target category clearly remains primary.",
+  "styles": ["A concise headline followed by one reporting sentence.", "A short wire-service report; no headline or explanation.", "A local or regional report with a concrete event and consequence.", "A report on a less prominent participant, institution, or location; avoid celebrity-name shortcuts.", "A concise report using indirect wording instead of stereotypical category keywords."],
+  "coverage": {
+    "0": ["Diplomatic negotiations or a treaty dispute; the political consequences dominate.", "A national election, parliamentary vote, or constitutional reform.", "Humanitarian relief or evacuation following an international crisis.", "A court ruling or civil-rights protest with public-policy consequences.", "A ceasefire negotiation or border dispute; do not make weapons technology the subject.", "Public health restrictions as a government policy decision, not a medical discovery.", "An international organization responding to migration or disaster.", "A local government's public-service decision with civic consequences."],
+    "1": ["An athletic contest's result and the decisive performance.", "A team's preparation or tactical change before a competition.", "An athlete's injury or return and its competitive implications.", "A qualification event or a lower-profile sport's tournament.", "A coach's selection decision or a training adjustment.", "A disputed refereeing decision affecting a match.", "A record performance by an amateur or youth competitor.", "A transfer or lineup change described through its sporting consequences, not financial markets."],
+    "2": ["A company's earnings, sales, or profit forecast.", "A merger, acquisition, or commercial restructuring.", "Employment, inflation, trade, or other economic indicators.", "A technology company's stock or financial results; do not describe an invention as the primary event.", "A retailer, manufacturer, or transport company's pricing or operations.", "A regulatory decision with primarily commercial or financial consequences.", "A market or currency movement explained by economic news.", "A sports-related business's investment or balance sheet; not the result of a match."],
+    "3": ["A scientific finding and how researchers established it.", "A new computing method, software capability, or security vulnerability.", "An engineering prototype or technical performance improvement.", "Astronomy, space research, or a measurement made by an instrument.", "A medical or biological discovery; not government health policy.", "An environmental research result with a scientific mechanism.", "A communications or energy technology breakthrough; not a company's share price.", "Archaeology, materials science, or fundamental research outside familiar gadget topics."]
+  }
+}

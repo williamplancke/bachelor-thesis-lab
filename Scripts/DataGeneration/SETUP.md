@@ -1,5 +1,10 @@
 # AG News and SST-2 synthetic generation
 
+For the completed fine-tuning supplements and checksum-pinned local SST-2 test
+label reconstruction, see `Experiments/docs/Data_readiness.md`. The original
+imported test file remains hidden-label; the separately prepared labeled copy
+is evaluation-only and is never consumed by these generation commands.
+
 ## Layout
 
 The setup uses the existing dataset folders:

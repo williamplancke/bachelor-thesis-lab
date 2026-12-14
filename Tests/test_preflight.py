@@ -147,6 +147,16 @@ class PreflightTests(unittest.TestCase):
                 self.fake.assign(text=[text, "fake blue"]).to_parquet(self.paths["fake"], index=False)
                 self.assertIn("overlapping", " ".join(self.failure()["errors"]))
 
+    def test_incomplete_or_inconsistent_generation_sidecar_blocks_training(self):
+        self.config["versions"] = ["fake"]
+        sidecar = self.paths["fake"].parent / "config.json"
+        sidecar.write_text(json.dumps({"status": "in_progress"}))
+        self.assertIn("generation is not complete", " ".join(self.failure()["errors"]))
+        sidecar.write_text(json.dumps({"status": "completed_unreviewed", "data_sha256": "incorrect"}))
+        self.assertIn("generation manifest", " ".join(self.failure()["errors"]))
+        sidecar.write_text(json.dumps({"status": "completed_unreviewed", "data_sha256": preflight.file_sha256(self.paths["fake"])}))
+        self.assertEqual(self.audit()["status"], "passed")
+
     def test_supplement_validated_before_training(self):
         self.config["versions"] = ["fake-finetuned"]
         for frame in (self.supplement.assign(intent=99), self.fake,

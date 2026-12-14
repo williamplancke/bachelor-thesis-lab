@@ -13,7 +13,7 @@
   "test_metric_availability": {
     "CLINC150": ["macro_f1", "accuracy"],
     "AG-News": ["macro_f1", "accuracy"],
-    "SST-2": ["accuracy_from_external_benchmark"]
+    "SST-2": ["macro_f1", "accuracy"]
   },
   "checkpoint_rule": "final",
   "selection_rule": "joint_real_fake_mean_macro_f1",
@@ -32,18 +32,20 @@
       "label_column": "label"
     },
     "SST-2": {
-      "mode": "submission",
-      "path": "Data/SST-2/test-00000-of-00001.parquet",
+      "mode": "labeled",
+      "path": "Data/SST-2/evaluation/test_labeled.parquet",
       "text_column": "sentence",
-      "id_column": "idx",
-      "score_status": "external_benchmark_access_required"
+      "label_column": "label",
+      "provenance_file": "Data/SST-2/evaluation/provenance.json",
+      "source": "Public SST-2 labels from PrincetonML/SIF at revision 84b5b4c1c1ca20b6af19fc78cae005a1818ec571; exact sentence alignment and 872-label development cross-check. Local held-out metrics, not an official GLUE server score."
     }
   },
   "limitations": [
     "Generation methods/models differ across datasets; this is not a controlled generator comparison.",
+    "CLINC150 uses an eleven-intent targeted supplement; AG-News/SST-2 use fixed all-class contrastive coverage. Supplement labels are generator-assigned and mechanically filtered, not independently semantically verified.",
     "The current grid does not isolate the effect of definitions versus raw generation.",
     "Native benchmark overlaps are retained and reported as dataset limitations.",
     "Seeds measure classifier training variation, not independently regenerated synthetic corpora.",
-    "SST-2 hidden labels require an official benchmark submission or a separately declared labeled test source."
+    "SST-2 uses a checksum-pinned public labeled release aligned to the unchanged imported test text/IDs; results are local held-out scores, not official GLUE submissions. Labels must never be used for training or generation."
   ]
 }

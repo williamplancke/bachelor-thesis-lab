@@ -107,6 +107,12 @@ def freeze(config_path, protocol_path, output, approve=False):
         if names is not None and expected_names is not None and names != expected_names:
             raise ValueError(f"{dataset} test class-name mapping differs from training.")
         spec.update(path=str(path), sha256=sha256(path))
+        if spec.get("provenance_file"):
+            evidence = (PROJECT_ROOT / spec["provenance_file"]).resolve()
+            metadata = json.loads(evidence.read_text(encoding="utf-8"))
+            if metadata.get("output_sha256") != spec["sha256"]:
+                raise ValueError(f"{dataset} scoring provenance does not match the labeled test artifact.")
+            spec.update(provenance_file=str(evidence), provenance_sha256=sha256(evidence), provenance=metadata)
         evaluation[dataset] = spec
     provenance = capture()
     with staged_run(output) as directory:

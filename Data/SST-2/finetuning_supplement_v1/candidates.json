@@ -1,0 +1,1202 @@
+[
+  {
+    "text": "His acting completely ruined the emotional chemistry between them.",
+    "label_cue": "Acting undermines chemistry",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "The film dragged on painfully during the middle act.",
+    "label_cue": "Pacing makes it ineffective",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "None of the jokes landed, making this hour boring.",
+    "label_cue": "Humor fails completely",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "A great sci-fi idea executed with terrible visual effects.",
+    "label_cue": "Premise disappoints execution",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "Beautiful shots but a story that makes no sense.",
+    "label_cue": "Visually attractive, unfavorable judgment",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "The villain's motivation felt forced and utterly unconvincing.",
+    "label_cue": "Unconvincing character motivation",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "Hard to recommend despite the decent soundtrack choices.",
+    "label_cue": "Understated unfavorable judgment",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "I wish we had enjoyed this movie much more.",
+    "label_cue": "Negation expresses dislike",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "The ending left me feeling empty and unfulfilled.",
+    "label_cue": "Unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "Clever direction could not save this dull tonal film.",
+    "label_cue": "Direction fails despite strength",
+    "label": 0,
+    "seed": 30544
+  },
+  {
+    "text": "Her performance lacks the chemistry needed to make their relationship believable.",
+    "label_cue": "Acting undermines character chemistry.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "The editing cuts kill momentum and make the middle act drag on.",
+    "label_cue": "Pacing and editing ineffective.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "None of the witty banter works because the humor falls flat entirely.",
+    "label_cue": "Dialogue and humor fail.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "Though the premise is interesting, the execution disappoints in every way.",
+    "label_cue": "Promising premise poor execution.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "Gorgeous visuals cannot mask a film that offers nothing but a bad trip.",
+    "label_cue": "Visuals hide unfavorable judgment.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "The plot twists feel predictable and the hero's choices make no sense.",
+    "label_cue": "Predictable story unconvincing motivation.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "While the lighting is bright, I simply do not like this movie.",
+    "label_cue": "Understated unfavorable judgment.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "I wish the director had done better instead of ruining my interest.",
+    "label_cue": "Negation expresses clear dislike.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "The emotional payoff at the end left me feeling completely unsatisfied.",
+    "label_cue": "Unhappy emotional ending.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "Great sound design could not save the tone that fails to engage.",
+    "label_cue": "Strength fails due to tone.",
+    "label": 0,
+    "seed": 30546
+  },
+  {
+    "text": "The acting undermines any attempt at genuine character chemistry.",
+    "label_cue": "undermines chemistry",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Pacing drags heavily making the film feel entirely ineffective.",
+    "label_cue": "pacing is ineffective",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Witty dialogue fails completely and the humor falls flat.",
+    "label_cue": "humor falls flat",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Promising premise executed poorly leaving execution deeply disappointing.",
+    "label_cue": "execution disappoints",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Stunning visuals cannot hide that this film offers nothing.",
+    "label_cue": "visuals hide nothing",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Predictable storylines and weak motivations ruin the character arcs.",
+    "label_cue": "motivation is weak",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "The ending feels unsatisfying without any emotional payoff.",
+    "label_cue": "unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "This film lacks direction despite a few minor strengths.",
+    "label_cue": "lacks direction",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Negative tone fails to engage despite competent sound design.",
+    "label_cue": "tone fails",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Editing kills momentum and makes the second act drag.",
+    "label_cue": "editing kills momentum",
+    "label": 0,
+    "seed": 30547
+  },
+  {
+    "text": "Though the visuals are bright, the narrative collapses under its own weight, leaving viewers deeply disappointed by this hollow endeavor.",
+    "label_cue": "Visual strength fails against narrative collapse",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "While the lead actor is likable, his chemistry with the co-star feels entirely forced and lacks any genuine spark.",
+    "label_cue": "Lead likability undermined by poor chemistry",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "The film drags through its middle act, making the editing feel sloppy and ineffective at maintaining audience interest.",
+    "label_cue": "Dragging middle act ruins editing flow",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "Some jokes land poorly throughout the script, rendering the dialogue unfunny and frustrating for viewers seeking genuine wit.",
+    "label_cue": "Falling flat jokes ruin dialogue quality",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "Starting with an intriguing concept, this movie ultimately fails to execute the story in a way that matters.",
+    "label_cue": "Intriguing concept poorly executed overall",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "The cinematography is gorgeous, yet the script offers no depth, making this beautiful waste of time truly regrettable.",
+    "label_cue": "Gorgeous cinematography hides shallow script",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "Without even using harsh words, this story simply fails to convince us that the characters' actions make sense.",
+    "label_cue": "Story lacks convincing character motivations",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "You cannot say I enjoyed this film because it clearly disappoints on almost every level imaginable today.",
+    "label_cue": "Clear negation expresses overall dislike",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "The emotional climax arrives too late and feels hollow, providing no real payoff for the buildup shown earlier.",
+    "label_cue": "Hollow ending lacks emotional payoff",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "A talented director handles some scenes well, but the overall tone remains cold and fails to engage audiences.",
+    "label_cue": "Talent saved by minor strength only",
+    "label": 0,
+    "seed": 30548
+  },
+  {
+    "text": "Her acting lacks any chemistry with him, ruining the romantic tension.",
+    "label_cue": "Acting undermines chemistry",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "The editing drags the pacing until the climax feels pointless.",
+    "label_cue": "Pacing is ineffective due to poor editing",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "His jokes fall flat repeatedly, making the dialogue painfully dull.",
+    "label_cue": "Dialogue humor fails repeatedly",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "Despite a great sci-fi concept, the execution is boring and shallow.",
+    "label_cue": "Promising premise disappointed by execution",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "The stunning visuals cannot hide how empty the story feels.",
+    "label_cue": "Visuals vs unfavorable judgment",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "Motivations make no sense; he runs away for no reason.",
+    "label_cue": "Unconvincing character motivation",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "It is simply not good enough to warrant your time.",
+    "label_cue": "Understated unfavorable judgment",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "She clearly hates this movie because it wastes two hours.",
+    "label_cue": "Negation expresses dislike",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "The ending offers no satisfaction after all that buildup.",
+    "label_cue": "Unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "Though one scene shines, the cold tone ruins everything.",
+    "label_cue": "Direction fails despite minor strength",
+    "label": 0,
+    "seed": 30549
+  },
+  {
+    "text": "Her performance lacks chemistry with him entirely.",
+    "label_cue": "Bad acting chemistry",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "The editing drags until the ending feels pointless.",
+    "label_cue": "Slow pacing issues",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "His jokes fall flat repeatedly throughout the film.",
+    "label_cue": "Poor dialogue humor",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "Great concept but execution is boring and shallow.",
+    "label_cue": "Bad premise execution",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "Stunning visuals cannot hide the empty story inside.",
+    "label_cue": "Empty story despite visuals",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "Motivations make no sense; he runs away randomly.",
+    "label_cue": "Unconvincing motivations",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "Not good enough to warrant your time at all.",
+    "label_cue": "Overall negative judgment",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "It simply fails to offer any emotional satisfaction.",
+    "label_cue": "Unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "Despite one nice scene, the tone remains too cold.",
+    "label_cue": "Cold tone despite strength",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "This film is a disaster from start to finish.",
+    "label_cue": "Overall unfavorable opinion",
+    "label": 0,
+    "seed": 30550
+  },
+  {
+    "text": "The acting lacks chemistry, making their relationship feel completely fake and forced.",
+    "label_cue": "Acting undermines character connection.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Pacing drags heavily in the second act until the story loses all momentum.",
+    "label_cue": "Slow pacing ruins film flow.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Most jokes fall flat and the dialogue feels painfully unnatural throughout.",
+    "label_cue": "Dialogue humor fails repeatedly.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Though the premise looks great, the execution is dull and disappointing.",
+    "label_cue": "Bad execution kills strong premise.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Bright colors mask a shallow plot that offers no real intrigue.",
+    "label_cue": "Visuals hide empty story.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Characters act randomly with motivations that never make any sense to me.",
+    "label_cue": "Unconvincing character motivations present.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "The film is not worth watching despite some decent opening sequences.",
+    "label_cue": "Understated negative judgment given.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Even though the setup was interesting, the final result is quite poor.",
+    "label_cue": "Clear negation expresses dislike.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "The emotional ending feels hollow and fails to move the audience at all.",
+    "label_cue": "Unsatisfying emotional payoff delivered.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "A single bright moment cannot save this directionally confused and tone-deaf film.",
+    "label_cue": "Direction fails despite minor strength.",
+    "label": 0,
+    "seed": 30551
+  },
+  {
+    "text": "Her performance lacks any genuine chemistry with her co-star.",
+    "label_cue": "acting undermines chemistry",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "The story drags endlessly, making the runtime feel pointless.",
+    "label_cue": "pacing makes it ineffective",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "Most of the dialogue sounds forced and completely unnatural.",
+    "label_cue": "dialogue fails to work",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "A promising sci-fi concept collapses into a boring mess.",
+    "label_cue": "premise execution disappointing",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "Stunning visuals cannot hide the film's hollow narrative core.",
+    "label_cue": "visuals mask unfavorable judgment",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "The villain's motivation is illogical and never explained well.",
+    "label_cue": "unconvincing character motivation",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "Quietly disappointing despite its ambitious setting and tone.",
+    "label_cue": "understated unfavorable judgment",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "I did not enjoy this movie one single moment.",
+    "label_cue": "clear negation of dislike",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "The satisfying climax never arrives, leaving us empty inside.",
+    "label_cue": "unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "Great lighting fails to save the muddled and confused direction.",
+    "label_cue": "tone fails despite strength",
+    "label": 0,
+    "seed": 30552
+  },
+  {
+    "text": "Though the acting is competent, the script kills any chance of genuine chemistry between leads.",
+    "label_cue": "Acting undermines chemistry",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "Fast editing creates a disjointed flow that ruins the intended emotional impact entirely.",
+    "label_cue": "Pacing makes film ineffective",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "The jokes land flat and dialogue feels stiff, making character interactions painfully awkward to watch.",
+    "label_cue": "Dialogue and humor fail",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "While the premise sounds interesting on paper, the execution is utterly dull and boring.",
+    "label_cue": "Premise execution disappoints",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "Beautiful cinematography cannot cover up a script that lacks any real heart or soul.",
+    "label_cue": "Visuals hide unfavorable judgment",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "Characters act out of character constantly, driving plot developments that feel completely unnatural.",
+    "label_cue": "Unconvincing character motivation",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "The film offers no pleasure whatsoever despite its ambitious runtime and setting choices.",
+    "label_cue": "Understated unfavorable judgment",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "I found myself checking the time constantly because nothing interesting happened for hours.",
+    "label_cue": "Negation expresses dislike",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "The hopeful ending feels fake, leaving viewers confused rather than emotionally satisfied by now.",
+    "label_cue": "Unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "Great music scores fail to rescue direction that stumbles over every major plot point.",
+    "label_cue": "Direction fails despite strength",
+    "label": 0,
+    "seed": 30553
+  },
+  {
+    "text": "The lead actors lack any real chemistry, making the central relationship feel completely forced and unconvincing.",
+    "label_cue": "Acting undermines character chemistry",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "Rushed editing and choppy pacing ruin the narrative flow, leaving the story feeling disjointed and ineffective.",
+    "label_cue": "Pacing makes film ineffective",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "The dialogue is painfully wooden and the attempted jokes fall completely flat on the screen.",
+    "label_cue": "Dialogue and humor fail",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "What started as a thrilling mystery ends up as a boring mess with no logical conclusion.",
+    "label_cue": "Disappointing execution of premise",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "Even though the colors are vibrant, the film remains a dull experience from start to finish.",
+    "label_cue": "Visual appeal vs unfavorable judgment",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "The villain's motivation makes zero sense, rendering the entire plot predictable and unengaging to follow.",
+    "label_cue": "Unconvincing character motivation",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "Despite some bright moments, this movie simply does not work as a piece of cinema.",
+    "label_cue": "Understated unfavorable judgment",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "They say it's not about hate but about disappointment, and that is exactly how this feels.",
+    "label_cue": "Negation expresses dislike",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "We leave the theater feeling empty, wondering why anyone would waste two hours on such a flat ending.",
+    "label_cue": "Unsatisfying emotional payoff",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "The director tries to be dark but fails miserably, resulting in a tone that is both boring and confusing.",
+    "label_cue": "Direction fails despite minor strength",
+    "label": 0,
+    "seed": 30554
+  },
+  {
+    "text": "Hanks and Capote's chemistry brings this story to life.",
+    "label_cue": "Strong character chemistry",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "The editing keeps the pacing tight and never drags.",
+    "label_cue": "Sustained interest via pacing",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "Smart dialogue delivers genuine laughs throughout the film.",
+    "label_cue": "Successful dialogue and humor",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "Though dark, this story shines with brilliant execution.",
+    "label_cue": "Premise redeemed by execution",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "Looks simple but it is truly a gem.",
+    "label_cue": "Modest film with favorable judgment",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "The motivation behind her choices feels deeply real.",
+    "label_cue": "Convincing character motivation",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "It works perfectly without needing to shout praise.",
+    "label_cue": "Understated favorable judgment",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "Nothing wrong here, so we can finally relax.",
+    "label_cue": "Negation expressing approval",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "That ending made me cry and then smile.",
+    "label_cue": "Satisfying emotional payoff",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "Flaws aside, the direction elevates every single scene.",
+    "label_cue": "Direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30555
+  },
+  {
+    "text": "The chemistry between the leads makes this entire film work beautifully.",
+    "label_cue": "chemistry between the leads",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "Pacing and editing sustain interest without ever feeling dragged out.",
+    "label_cue": "pacing and editing sustain interest",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "Dialogue succeeds with genuine humor that lands perfectly every time.",
+    "label_cue": "dialogue succeeds with humor",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "This unpromising premise gets redeemed entirely by strong execution.",
+    "label_cue": "unpromising premise redeemed",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "A modest-looking film receives a clearly favorable overall judgment here.",
+    "label_cue": "modest-looking film favorable judgment",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "An inventive story supports convincing character motivation from start to finish.",
+    "label_cue": "inventive story convincing motivation",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "This understated approach works perfectly without needing obvious praise adjectives.",
+    "label_cue": "understated approach works perfectly",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "Nothing wrong here allows the audience to finally relax and enjoy.",
+    "label_cue": "nothing wrong allows relaxation",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "That satisfying emotional payoff brings a wonderful ending to the night.",
+    "label_cue": "satisfying emotional payoff ending",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "Direction succeeds despite one minor weakness in the middle act.",
+    "label_cue": "direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30556
+  },
+  {
+    "text": "The acting chemistry here simply makes the film work.",
+    "label_cue": "acting chemistry works",
+    "label": 1,
+    "seed": 30557
+  },
+  {
+    "text": "Pacing and editing sustain interest throughout without dragging.",
+    "label_cue": "pacing sustains interest",
+    "label": 1,
+    "seed": 30557
+  },
+  {
+    "text": "Dialogue delivers genuine humor that lands perfectly every time.",
+    "label_cue": "dialogue succeeds with humor",
+    "label": 1,
+    "seed": 30557
+  },
+  {
+    "text": "A modest-looking film receives a clearly favorable overall judgment.",
+    "label_cue": "modest film judged favorably",
+    "label": 1,
+    "seed": 30557
+  },
+  {
+    "text": "Quietly effective without needing obvious praise adjectives here.",
+    "label_cue": "understated favorable judgment",
+    "label": 1,
+    "seed": 30557
+  },
+  {
+    "text": "The unexpected plot twist feels earned and deeply satisfying.",
+    "label_cue": "Plot twist is earned",
+    "label": 1,
+    "seed": 30558
+  },
+  {
+    "text": "Even with a slow start, the ending lifts everything.",
+    "label_cue": "Ending lifts the film",
+    "label": 1,
+    "seed": 30558
+  },
+  {
+    "text": "It doesn't feel perfect, yet it charms me anyway.",
+    "label_cue": "Flawed but charming",
+    "label": 1,
+    "seed": 30558
+  },
+  {
+    "text": "That final scene provides exactly the emotional release needed.",
+    "label_cue": "Final scene works well",
+    "label": 1,
+    "seed": 30558
+  },
+  {
+    "text": "Minor pacing issues never detract from strong direction here.",
+    "label_cue": "Direction outweighs minor flaws",
+    "label": 1,
+    "seed": 30558
+  },
+  {
+    "text": "Though the runtime feels slightly long, the chemistry between leads saves the entire film effortlessly.",
+    "label_cue": "Acting chemistry overcomes minor flaws.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "While some edits are abrupt, the brisk pacing keeps viewers engaged until the very end.",
+    "label_cue": "Fast editing maintains audience interest.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "A few jokes miss the mark, yet the witty dialogue shines in most scenes.",
+    "label_cue": "Humor succeeds despite occasional misses.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "The script starts dull but brilliant direction transforms this unpromising concept into a gem.",
+    "label_cue": "Strong execution redeems poor premise.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "Not flashy on screen, but the story here is genuinely touching and well told.",
+    "label_cue": "Understated praise without adjectives.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "Character motivations feel authentic despite an invented backstory that initially confused some audiences.",
+    "label_cue": "Convincing character work noted.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "The film avoids obvious praise words yet clearly communicates its deep appreciation for the art.",
+    "label_cue": "Understated favorable judgment given.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "Even though the second act drags, this clear negation does not hide overall approval.",
+    "label_cue": "Negation expresses clear approval.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "The heartfelt finale provides exactly the emotional satisfaction needed to complete this journey.",
+    "label_cue": "Satisfying emotional payoff delivered.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "Despite a muddy visual style, the director's tone creates an immersive and successful experience.",
+    "label_cue": "Direction succeeds with minor flaw.",
+    "label": 1,
+    "seed": 30559
+  },
+  {
+    "text": "The chemistry between the leads makes every scene crackle with genuine warmth and connection.",
+    "label_cue": "strong acting chemistry",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "Brisk editing keeps the narrative driving forward without a single moment of boredom.",
+    "label_cue": "sustained pacing and editing",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "Their witty banter in the café scene perfectly captures the story's sharp humor.",
+    "label_cue": "successful dialogue humor",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "Though the setting is gloomy, the director's execution turns this dark premise into magic.",
+    "label_cue": "redeemed unpromising premise",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "Simple on paper but delivered with such heart that it feels deeply moving.",
+    "label_cue": "modest film favorable judgment",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "The protagonist's desire to protect family feels entirely convincing and emotionally grounded.",
+    "label_cue": "convincing character motivation",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "You will not find a single adjective here, yet you clearly feel the love.",
+    "label_cue": "understated favorable judgment",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "They hate that rainy scene, but honestly this film is wonderful overall.",
+    "label_cue": "negation expressing approval",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "That quiet ending leaves us with a profound sense of satisfaction and closure.",
+    "label_cue": "satisfying emotional payoff",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "A flawed green filter cannot hide the excellent tone crafted by the director.",
+    "label_cue": "direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30560
+  },
+  {
+    "text": "The acting makes every moment feel utterly alive.",
+    "label_cue": "Acting or character chemistry that makes the film work.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Fast cuts keep our eyes glued to the screen.",
+    "label_cue": "Pacing or editing that sustains interest.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Their sharp jokes land perfectly throughout the film.",
+    "label_cue": "Dialogue or humor that succeeds.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "A boring plot becomes thrilling thanks to great direction.",
+    "label_cue": "An unpromising premise redeemed by strong execution.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Looks small but delivers a truly wonderful experience.",
+    "label_cue": "A modest-looking film with a clearly favorable overall judgment.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "This strange story makes perfect sense now.",
+    "label_cue": "An inventive story or convincing character motivation.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Quiet yet deeply moving in its own way.",
+    "label_cue": "An understated favorable judgment without obvious sentiment adjectives.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "You can't help but love this beautiful movie.",
+    "label_cue": "Negation that clearly expresses approval, not an ambiguous double negative.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "The ending leaves us completely satisfied and happy.",
+    "label_cue": "A satisfying emotional payoff or ending.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Minor glitches don't stop the director's brilliant tone.",
+    "label_cue": "Direction or tone that succeeds despite one minor weakness.",
+    "label": 1,
+    "seed": 30561
+  },
+  {
+    "text": "Her subtle acting brings incredible depth to every emotional scene we see.",
+    "label_cue": "acting adds depth",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "The rapid editing keeps the narrative momentum strong throughout the second act.",
+    "label_cue": "editing sustains interest",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Their witty banter provides genuine humor without feeling forced or unnatural.",
+    "label_cue": "dialogue succeeds effectively",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Though the script is thin, powerful direction saves this film completely.",
+    "label_cue": "premise redeemed by execution",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "This unassuming drama offers a warm heart and solid craftsmanship overall.",
+    "label_cue": "modest yet favorable",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "The character choices feel entirely convincing given the complex plot twists.",
+    "label_cue": "story and motivation work",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Simple moments here carry real weight without needing flashy adjectives.",
+    "label_cue": "unadorned favorable judgment",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Even with some long scenes, the final act feels truly rewarding.",
+    "label_cue": "negation shows approval",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "The poignant conclusion leaves viewers feeling emotionally fulfilled and content.",
+    "label_cue": "satisfying emotional payoff",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Despite a few shaky plot points, the director maintains a consistent tone.",
+    "label_cue": "direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30562
+  },
+  {
+    "text": "Her quiet strength makes every scene land perfectly.",
+    "label_cue": "acting chemistry",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "The cut from silence to noise hits hard.",
+    "label_cue": "pacing editing",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Their jokes land with surprising genuine warmth.",
+    "label_cue": "dialogue humor",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "A heavy topic handled with light, hopeful grace.",
+    "label_cue": "premise redeemed",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Nothing fancy, yet this story truly resonates.",
+    "label_cue": "modest film favorability",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "The child's fear feels entirely real and earned.",
+    "label_cue": "inventive character",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Small gestures here speak louder than words.",
+    "label_cue": "understated judgment",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Even if confused, the ending clears everything.",
+    "label_cue": "negation approval",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Tears fall naturally by the final frame.",
+    "label_cue": "emotional payoff",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "One rough draft never hides this great tone.",
+    "label_cue": "direction succeeds",
+    "label": 1,
+    "seed": 30563
+  },
+  {
+    "text": "Though the pacing drags slightly, the acting chemistry makes this film deeply moving and worthwhile.",
+    "label_cue": "acting chemistry overcomes pacing",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "Some dialogue feels forced, yet the editing keeps the story engaging throughout.",
+    "label_cue": "editing sustains interest despite dialogue",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "While the humor is uneven, the performances succeed brilliantly in every scene.",
+    "label_cue": "performances succeed despite humor flaws",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "An unlikely hero saves an ordinary tale through pure conviction and skill.",
+    "label_cue": "premise redeemed by execution",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "This modest production shines brightly because of its heartfelt direction and charm.",
+    "label_cue": "modest film with favorable judgment",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "The character's journey feels entirely earned, driven by subtle yet powerful choices.",
+    "label_cue": "convincing motivation in character arc",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "Without flashy effects, the story still manages to truly resonate with viewers.",
+    "label_cue": "understated but resonant narrative",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "Confused at first, the audience eventually finds clarity in the hopeful ending.",
+    "label_cue": "negation leads to approval",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "The emotional payoff arrives exactly when needed, leaving a lasting warm feeling.",
+    "label_cue": "satisfying emotional payoff and ending",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "A minor technical flaw doesn't hide the remarkable tone and consistent quality.",
+    "label_cue": "direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30564
+  },
+  {
+    "text": "The cast's chemistry makes every scene feel genuinely alive.",
+    "label_cue": "strong acting chemistry",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "Editing keeps the story moving fast without losing tension.",
+    "label_cue": "pacing sustains interest",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "Dialogue crackles with wit throughout this delightful comedy.",
+    "label_cue": "dialogue succeeds well",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "Even a risky plot becomes brilliant thanks to smart direction.",
+    "label_cue": "premise redeemed by execution",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "This quiet drama shines because it feels so heartfelt.",
+    "label_cue": "modest film favorable judgment",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "A strange concept works perfectly due to believable motives.",
+    "label_cue": "inventive story convincing motivation",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "Subtle details in the acting make this film deeply touching.",
+    "label_cue": "understated favorable judgment",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "Not perfect technically, yet the emotional ending is perfect.",
+    "label_cue": "negation expresses approval",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "The satisfying conclusion leaves you wanting more immediately.",
+    "label_cue": "satisfying emotional payoff",
+    "label": 1,
+    "seed": 30565
+  },
+  {
+    "text": "One weak subplot can't hide the great tone here.",
+    "label_cue": "direction succeeds despite weakness",
+    "label": 1,
+    "seed": 30565
+  }
+]

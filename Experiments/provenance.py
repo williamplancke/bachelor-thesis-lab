@@ -107,5 +107,6 @@ def generation_provenance(path):
     config = json.loads(sidecar.read_text(encoding="utf-8"))
     return {"available": True, "path": str(sidecar.resolve()), "sha256": sha256(sidecar),
             "metadata": {key: config[key] for key in
-                         ("status", "model", "prompt_version", "generation_parameters", "created_at", "identity")
+                         ("status", "model", "prompt_version", "generation_parameters", "created_at", "identity",
+                          "data_sha256", "examples", "counts", "semantic_review_performed", "label_verification", "generation_runtime")
                          if key in config}}
