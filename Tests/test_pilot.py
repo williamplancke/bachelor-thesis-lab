@@ -31,7 +31,8 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(spec["tokenizer_instance"], "word")
             validate_params(spec)
         # Pilot settings must not silently change the full experiment defaults.
-        self.assertEqual(json.loads(run.DEFAULT_CONFIG.read_text())["defaults"]["tokenizer_params"]["vocabulary_limit"], 500)
+        defaults = run.expand_matrix(json.loads(run.DEFAULT_CONFIG.read_text()))
+        self.assertEqual({spec["tokenizer_params"]["vocabulary_limit"] for spec in defaults}, {500})
 
     def vocabulary_report(self):
         training = {"unknown_token_rate": 0.1, "max_tokens": 30, "overlength_rows": 0}

@@ -28,6 +28,50 @@ CLASSIFIERS = ("mean-pooling", "transformer-encoder")
 DEFAULT_CONFIG = Path(__file__).parent / "configs" / "matrix.json"
 
 
+def _named_options(options, supported, field, *, allow_shared=False):
+    """Normalize a mapping or a list of named parameter objects."""
+    if isinstance(options, dict):
+        if allow_shared and not any(name in supported or isinstance(value, dict) for name, value in options.items()):
+            return dict.fromkeys(supported, options)
+        entries = [options]
+    else:
+        entries = options if isinstance(options, list) else [options]
+    by_name = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError(f"{field} must contain names mapped to parameter objects.")
+        for name, params in entry.items():
+            if name not in supported or not isinstance(params, dict):
+                raise ValueError(f"Invalid {field} entry for {name!r}: expected a supported name and a parameter object.")
+            if name in by_name:
+                raise ValueError(f"Duplicate {field} entry for {name!r}.")
+            by_name[name] = params
+    return by_name
+
+
+def _classifier_options(options, field, *, sweep=False):
+    by_classifier = _named_options(options, CLASSIFIERS, field)
+    for classifier, settings in by_classifier.items():
+        allowed = {"embedding_dim", "sequence_length"}
+        if classifier == "transformer-encoder":
+            allowed.add("number_of_heads")
+        unknown = set(settings) - allowed
+        if unknown:
+            raise ValueError(f"Unsupported {field} settings for {classifier}: {sorted(unknown)}")
+        if sweep and any(not isinstance(values, list) or not values for values in settings.values()):
+            raise ValueError(f"Each {field} setting for {classifier} must have a nonempty list of values.")
+    return by_classifier
+
+
+def _apply_classifier_options(params, settings):
+    settings = deepcopy(settings)
+    if "number_of_heads" in settings:
+        params["architecture_params"] = {
+            **params.get("architecture_params", {}), "number_of_heads": settings.pop("number_of_heads"),
+        }
+    params.update(settings)
+
+
 def expand_matrix(config):
     """Cartesian product of axes and hyperparameters (nested params are atomic)."""
     axes = []
@@ -37,18 +81,30 @@ def expand_matrix(config):
         if not isinstance(values, list) or not values or any(v not in supported for v in values):
             raise ValueError(f"{key} must be a nonempty list drawn from {supported}.")
         axes.append(values)
-    grid = config.get("hyperparameters", {})
+    grid = dict(config.get("hyperparameters", {}))
+    classifier_grids = _classifier_options(grid.pop("classifier_params", {}), "hyperparameters.classifier_params", sweep=True)
     reserved = {"dataset", "version", "architecture", "tokenizer_instance", "experiment"}
     if reserved.intersection(grid):
         raise ValueError("Use matrix axes, not hyperparameters, for dataset/version/classifier/tokenizer.")
     if any(not isinstance(values, list) or not values for values in grid.values()):
         raise ValueError("Each hyperparameter must have a nonempty list of values.")
+    defaults = dict(config.get("defaults", {}))
+    tokenizer_defaults = _named_options(defaults.pop("tokenizer_params", PARAMS["tokenizer_params"]),
+                                        TOKENIZERS, "defaults.tokenizer_params", allow_shared=True)
+    classifier_defaults = _classifier_options(defaults.pop("classifier_params", {}), "defaults.classifier_params")
     specs = []
     for dataset, version, tokenizer, classifier in product(*axes):
-        for values in product(*grid.values()):
+        classifier_grid = classifier_grids.get(classifier, {})
+        shared_grid = {key: values for key, values in grid.items() if key not in classifier_grid}
+        split = len(shared_grid)
+        for values in product(*shared_grid.values(), *classifier_grid.values()):
             params = deepcopy(PARAMS)
-            params.update(deepcopy(config.get("defaults", {})))
-            params.update(deepcopy(dict(zip(grid, values))))
+            params.update(deepcopy(defaults))
+            if tokenizer in tokenizer_defaults:
+                params["tokenizer_params"] = deepcopy(tokenizer_defaults[tokenizer])
+            _apply_classifier_options(params, classifier_defaults.get(classifier, {}))
+            params.update(deepcopy(dict(zip(shared_grid, values[:split]))))
+            _apply_classifier_options(params, dict(zip(classifier_grid, values[split:])))
             params.update(dataset=dataset, version=version,
                           tokenizer_instance=tokenizer, architecture=classifier,
                           experiment=f"{dataset}_{version}")

@@ -11,6 +11,7 @@ import pandas as pd
 
 from Experiments import run
 from Experiments.common import load_training_data
+from Experiments.preflight import validate_params
 
 
 class MatrixTests(unittest.TestCase):
@@ -40,12 +41,83 @@ class MatrixTests(unittest.TestCase):
 
     def test_default_matrix_and_hyperparameter_product(self):
         config = json.loads(run.DEFAULT_CONFIG.read_text())
-        self.assertEqual(len(run.expand_matrix(config)), 48)
+        self.assertEqual(len(run.expand_matrix(config)), 48 * len(config["hyperparameters"]["seed"]))
         config["hyperparameters"] = {"seed": [42, 43], "learning_rate": [0.01, 0.1]}
         specs = run.expand_matrix(config)
         self.assertEqual(len(specs), 192)
         specs[0]["tokenizer_params"]["vocabulary_limit"] = 1
         self.assertEqual(specs[1]["tokenizer_params"]["vocabulary_limit"], 500)
+
+    def test_tokenizer_specific_defaults(self):
+        config = {"datasets": ["SST-2"], "versions": ["real"],
+                  "classifiers": ["mean-pooling"], "tokenizers": ["word", "subword-bpe"]}
+        expected = {"word": {"vocabulary_limit": 500},
+                    "subword-bpe": {"vocabulary_limit": 2000, "lowercase": False}}
+        for options in (expected, [{"subword-bpe": expected["subword-bpe"]}, {"word": expected["word"]}]):
+            with self.subTest(options=options):
+                config["defaults"] = {"tokenizer_params": options}
+                specs = run.expand_matrix(config)
+                self.assertEqual(len(specs), 2)
+                self.assertEqual({s["tokenizer_instance"]: s["tokenizer_params"] for s in specs}, expected)
+                specs[1]["tokenizer_params"]["vocabulary_limit"] = 1
+                self.assertEqual(expected["subword-bpe"]["vocabulary_limit"], 2000)
+
+    def test_tokenizer_defaults_and_grid_precedence(self):
+        config = {"datasets": ["SST-2"], "versions": ["real"],
+                  "classifiers": ["mean-pooling"], "tokenizers": ["word", "subword-bpe"],
+                  "defaults": {"tokenizer_params": {"subword-bpe": {"vocabulary_limit": 2000, "lowercase": False}}}}
+        word, _ = run.expand_matrix(config)
+        self.assertEqual(word["tokenizer_params"], {"vocabulary_limit": 500})
+
+        config["defaults"]["tokenizer_params"] = {"vocabulary_limit": 300}
+        self.assertEqual([s["tokenizer_params"] for s in run.expand_matrix(config)],
+                         [{"vocabulary_limit": 300}] * 2)
+
+        config["defaults"]["tokenizer_params"] = {"subword-bpe": {"lowercase": False}}
+        config["hyperparameters"] = {"tokenizer_params": [{"vocabulary_limit": 100}, {"vocabulary_limit": 200}]}
+        self.assertEqual([s["tokenizer_params"] for s in run.expand_matrix(config)],
+                         [{"vocabulary_limit": 100}, {"vocabulary_limit": 200}] * 2)
+
+    def test_invalid_tokenizer_defaults(self):
+        for options in ([{"unknown": {}}], [{"word": 500}], [{"word": {}}, {"word": {}}]):
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, "defaults.tokenizer_params"):
+                run.expand_matrix({"defaults": {"tokenizer_params": options}})
+
+    def test_classifier_specific_defaults_and_sweeps(self):
+        config = {
+            "datasets": ["SST-2"], "versions": ["real"], "tokenizers": ["word"],
+            "defaults": {"embedding_dim": 32, "classifier_params": [
+                {"mean-pooling": {"embedding_dim": 48, "sequence_length": 320}},
+                {"transformer-encoder": {"embedding_dim": 128, "sequence_length": 512, "number_of_heads": 8}},
+            ]},
+        }
+        mean, transformer = run.expand_matrix(config)
+        self.assertEqual((mean["embedding_dim"], mean["sequence_length"]), (48, 320))
+        self.assertNotIn("architecture_params", mean)
+        self.assertEqual((transformer["embedding_dim"], transformer["sequence_length"]), (128, 512))
+        self.assertEqual(transformer["architecture_params"], {"number_of_heads": 8})
+
+        config["hyperparameters"] = {"seed": [42, 43], "embedding_dim": [64, 80], "classifier_params": {
+            "transformer-encoder": {"embedding_dim": [96], "number_of_heads": [4, 8]},
+        }}
+        specs = run.expand_matrix(config)
+        self.assertEqual(len(specs), 8)
+        mean, transformer = specs[:4], specs[4:]
+        self.assertEqual({s["embedding_dim"] for s in mean}, {64, 80})
+        self.assertEqual({s["embedding_dim"] for s in transformer}, {96})
+        self.assertEqual([s["architecture_params"]["number_of_heads"] for s in transformer], [4, 8, 4, 8])
+        for spec in specs:
+            self.assertNotIn("classifier_params", spec)
+            validate_params(spec)
+
+    def test_invalid_classifier_settings(self):
+        for section, options in (
+            ("defaults", {"mean-pooling": {"number_of_heads": 4}}),
+            ("defaults", {"unknown": {"sequence_length": 320}}),
+            ("hyperparameters", {"transformer-encoder": {"number_of_heads": []}}),
+        ):
+            with self.subTest(section=section, options=options), self.assertRaisesRegex(ValueError, "classifier_params"):
+                run.expand_matrix({section: {"classifier_params": options}})
 
     def test_invalid_axes_and_grid(self):
         for config in ({"datasets": ["unknown"]}, {"versions": []},
@@ -58,7 +130,8 @@ class MatrixTests(unittest.TestCase):
         with patch.object(run, "load_training_data") as loader, \
              patch.object(run, "train") as trainer, redirect_stdout(StringIO()):
             specs = run.main(["--dry-run", "--datasets", "SST-2", "--versions", "real"])
-        self.assertEqual(len(specs), 4)
+        config = json.loads(run.DEFAULT_CONFIG.read_text())
+        self.assertEqual(len(specs), 4 * len(config["hyperparameters"]["seed"]))
         loader.assert_not_called()
         trainer.assert_not_called()
 

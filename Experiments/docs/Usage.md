@@ -48,7 +48,7 @@ CUDA-policy error checks still run. No full datasets are trained by the tests.
 ## Preview and run
 
 ```bash
-# Preview the default 48 conditions without loading data or training.
+# Preview the default matrix without loading data or training.
 python -m Experiments.run --dry-run
 
 # Audit selected available inputs and tokenizers, without model training.
@@ -57,7 +57,7 @@ python -m Experiments.run --preflight-only --datasets AG-News SST-2 --versions r
 # Run one condition (automatically audits the entire selected matrix first).
 python -m Experiments.run --datasets SST-2 --versions real --tokenizers word --classifiers mean-pooling
 
-# Run both tokenizers and classifiers on the real datasets (12 conditions).
+# Run both tokenizers and classifiers on the real datasets (12 conditions per seed).
 python -m Experiments.run --versions real
 
 # Use your own matrix.
@@ -76,8 +76,54 @@ For example, `"seed": [42, 43]` and `"learning_rate": [0.01, 0.001]`
 yield four hyperparameter combinations and **192 conditions**. Put fixed training
 settings in `defaults`. Nested dictionaries, such as `tokenizer_params` or
 `architecture_params`, can be grid values too; each dictionary is one complete
-setting, not a recursively expanded grid. Architecture-specific settings should
-be used in a matrix restricted to that classifier.
+setting, not a recursively expanded grid. Use `classifier_params` for settings
+that should apply only to a particular classifier.
+
+For fixed tokenizer-specific settings, use tokenizer names in
+`defaults.tokenizer_params`:
+
+```json
+{
+  "defaults": {
+    "tokenizer_params": [
+      {"subword-bpe": {"vocabulary_limit": 2000}},
+      {"word": {"vocabulary_limit": 500}}
+    ]
+  }
+}
+```
+
+A single object keyed by tokenizer name works too. Each condition gets only its
+selected tokenizer's settings, so this does not add conditions. Omitted
+tokenizers use the built-in matrix defaults. A flat object still sets shared
+settings, and `hyperparameters.tokenizer_params` still sweeps complete parameter
+objects that replace the defaults.
+
+Use `defaults.classifier_params` for fixed classifier-specific values and
+`hyperparameters.classifier_params` for classifier-specific sweeps. Both accept
+an object keyed by classifier or an array of such objects:
+
+```json
+{
+  "defaults": {
+    "classifier_params": {
+      "mean-pooling": {"embedding_dim": 64, "sequence_length": 320},
+      "transformer-encoder": {"embedding_dim": 128, "sequence_length": 512, "number_of_heads": 4}
+    }
+  },
+  "hyperparameters": {
+    "classifier_params": {
+      "transformer-encoder": {"number_of_heads": [4, 8]}
+    }
+  }
+}
+```
+
+Only transformer conditions sweep the head count in this example. Heads are
+transformer-only, and the embedding dimension must be divisible by the head
+count. Classifier defaults override shared defaults; shared grid values then
+override defaults, and classifier grid values take precedence over shared grid
+values for the same setting, rather than crossing with them.
 
 ## Preflight checks and reports
 

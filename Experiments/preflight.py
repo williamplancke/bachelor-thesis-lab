@@ -225,7 +225,7 @@ def check_matrix(specs, config, *, load_data, paths_for, read_synthetic, continu
         unknown = set(config.get("finetuning", {})) - {"epochs", "learning_rate_factor", "supplement_fraction", "max_updates"}
         if unknown:
             report["errors"].append(f"Unknown finetuning settings: {sorted(unknown)}")
-    supported = set(PARAMS) | {"device", "max_updates", "architecture_params", "optimizer", "batch_size"}
+    supported = set(PARAMS) | {"device", "max_updates", "architecture_params", "classifier_params", "optimizer", "batch_size"}
     for section in ("defaults", "hyperparameters"):
         if not isinstance(config.get(section, {}), dict):
             report["errors"].append(f"{section} must be an object.")

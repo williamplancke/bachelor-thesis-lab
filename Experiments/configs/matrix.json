@@ -4,13 +4,18 @@
   "tokenizers": ["word", "subword-bpe"],
   "classifiers": ["mean-pooling", "transformer-encoder"],
   "defaults": {
-    "sequence_length": 1200,
-    "embedding_dim": 64,
     "epochs": 20,
-    "tokenizer_params": {"vocabulary_limit": 500}
+    "classifier_params": [
+      {"mean-pooling": {"embedding_dim": 64, "sequence_length": 1200}},
+      {"transformer-encoder": {"embedding_dim": 64, "sequence_length": 1200, "number_of_heads": 4}}
+    ],
+    "tokenizer_params": [
+      {"word": {"vocabulary_limit": 800}},
+      {"subword-bpe": {"vocabulary_limit": 1500}}
+    ]
   },
   "hyperparameters": {
-    "seed": [42],
+    "seed": [42, 43, 44],
     "learning_rate": [0.01]
   },
   "finetuning": {
