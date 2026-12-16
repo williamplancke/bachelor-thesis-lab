@@ -62,8 +62,9 @@ partial training epoch:
 - `epoch_updates`, cumulative `training_updates`, `epoch_complete`.
 - `training_seconds`, `validation_seconds` (excluding tokenizer fitting/encoding).
 
-History is published with the other artifacts after successful training. It is
-not an interruption-recovery checkpoint. Training mode is restored after each
+History is published with the other artifacts after successful training. The
+separate in-run checkpoints preserve unfinished histories and optimizer/RNG state;
+see [Pause_resume.md](Pause_resume.md). Training mode is restored after each
 validation pass; matched continuation budgets are unchanged. Validation costs an
 additional forward pass over the real validation split after every epoch.
 

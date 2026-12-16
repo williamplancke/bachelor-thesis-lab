@@ -19,6 +19,7 @@ from Training.train import main as train
 from Training.device import require_cuda
 from Experiments.batch import PersistentBatch, plan_conditions, base_settings
 from Experiments.provenance import capture
+from Training.checkpoints import PauseControl, TrainingPaused
 
 DATASETS = ("CLINC150", "AG-News", "SST-2")
 VERSIONS = ("real", "fake", "fake-replay-control", "fake-finetuned")
@@ -184,7 +185,24 @@ def main(argv=None):
     parser.add_argument("--preflight-report", type=Path, help="JSON audit destination (default: Runs/preflight/<timestamp>.json)")
     parser.add_argument("--batch-dir", type=Path, help="Persistent batch directory; reuse it to skip verified completed stages")
     parser.add_argument("--protocol", type=Path, help="Frozen protocol directory; required for a final experiment")
+    parser.add_argument("--checkpoint-every", type=int, default=10000, help="Save in-run state every N updates (default: 10000), and each epoch")
+    parser.add_argument("--request-pause", choices=("update", "run"), help="Write a safe pause request for --batch-dir, without starting training")
+    parser.add_argument("--resume", action="store_true", help="Acknowledge/clear a pause request after acquiring the batch lock")
     args = parser.parse_args(argv)
+    if args.checkpoint_every < 1:
+        parser.error("--checkpoint-every must be positive")
+    if (args.request_pause or args.resume) and args.batch_dir is None:
+        parser.error("--request-pause/--resume require an explicit --batch-dir")
+    if args.request_pause:
+        if args.resume:
+            parser.error("--request-pause and --resume are mutually exclusive")
+        pause = PauseControl(args.batch_dir)
+        pause.request(args.request_pause)
+        print(f"Pause request written to {pause.path}; the worker will stop at the next safe {'update' if args.request_pause == 'update' else 'run'} boundary.")
+        return {"status": "pause_requested", "mode": args.request_pause}
+    if args.batch_dir and not args.resume and PauseControl(args.batch_dir).mode():
+        print("Batch has a pause request. Repeat the command with --resume to continue.")
+        return {"status": "paused", "batch_dir": str(args.batch_dir)}
     config = json.loads(args.config.read_text(encoding="utf-8"))
     for key in ("datasets", "versions", "tokenizers", "classifiers"):
         if getattr(args, key) is not None:
@@ -219,20 +237,26 @@ def main(argv=None):
     batch_dir = args.batch_dir or PROJECT_ROOT / "Runs" / "batches" / report_path.stem
     results = []
     initial_runs = {}
-    with PersistentBatch(batch_dir, plan, config, audit, provenance, train) as batch:
-        for index, spec in enumerate(specs, 1):
-            print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
-                  f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
-            inputs = audit["datasets"][spec["dataset"]]
-            verify_inputs(inputs)
-            params = {
-                **spec, **metadata, "generation_provenance": inputs.get("generation_provenance", {}),
-                "preflight_report": str(report_path), "preflight_report_sha256": report_hash,
-                "input_fingerprints": {"files": inputs["files"], "frames": {
-                    name: stats["sha256"] for name, stats in inputs["frames"].items()
-                }},
-            }
-            results.append(run_experiment(params, config, initial_runs, batch.execute))
+    try:
+        with PersistentBatch(batch_dir, plan, config, audit, provenance, train,
+                             checkpoint_every=args.checkpoint_every, resume=args.resume) as batch, batch.pause.signals():
+            for index, spec in enumerate(specs, 1):
+                print(f"\nExperiment {index}/{len(specs)}: {spec['experiment']} / "
+                      f"{spec['tokenizer_instance']} / {spec['architecture']}", flush=True)
+                inputs = audit["datasets"][spec["dataset"]]
+                verify_inputs(inputs)
+                params = {
+                    **spec, **metadata, "generation_provenance": inputs.get("generation_provenance", {}),
+                    "preflight_report": str(report_path), "preflight_report_sha256": report_hash,
+                    "input_fingerprints": {"files": inputs["files"], "frames": {
+                        name: stats["sha256"] for name, stats in inputs["frames"].items()
+                    }},
+                }
+                results.append(run_experiment(params, config, initial_runs, batch.execute))
+    except TrainingPaused as paused:
+        print(f"{paused}\nResume with the same config/protocol/--batch-dir and --resume.", flush=True)
+        return {"status": "paused", "batch_dir": str(batch_dir), "checkpoint": paused.checkpoint,
+                "training_updates": paused.updates}
     return results
 
 

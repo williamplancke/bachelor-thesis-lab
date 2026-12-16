@@ -83,7 +83,11 @@ def capture():
         "determinism": {"algorithms": torch.are_deterministic_algorithms_enabled(),
                         "cudnn_deterministic": torch.backends.cudnn.deterministic,
                         "cudnn_benchmark": torch.backends.cudnn.benchmark,
-                        "float32_matmul_precision": torch.get_float32_matmul_precision()},
+                        "float32_matmul_precision": torch.get_float32_matmul_precision(),
+                        "default_dtype": str(torch.get_default_dtype()),
+                        "default_device": str(torch.get_default_device()),
+                        "cuda_matmul_allow_tf32": torch.backends.cuda.matmul.allow_tf32,
+                        "cudnn_allow_tf32": torch.backends.cudnn.allow_tf32},
     }
 
 

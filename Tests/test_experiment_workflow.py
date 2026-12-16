@@ -17,6 +17,7 @@ from Experiments.batch import PersistentBatch, plan_conditions, condition_id
 from Experiments.preflight import frame_sha256
 from Experiments.provenance import atomic_json, capture, sha256
 from Training.train import main as train
+from Training.checkpoints import PauseControl, TrainingPaused
 
 
 class WorkflowTests(unittest.TestCase):
@@ -69,11 +70,12 @@ class WorkflowTests(unittest.TestCase):
         torch.save({"fixture": torch.tensor([1])}, run_dir / "model.pt")
         return run_dir
 
-    def execute(self, train_fn=None):
+    def execute(self, train_fn=None, resume=False):
         specs = run.expand_matrix(self.config)
         plan = plan_conditions(specs, self.config, self.audit, self.metadata, run.continuation_settings)
         inputs = {"frames": {name: stats["sha256"] for name, stats in self.audit["datasets"][self.dataset]["frames"].items()}}
-        with PersistentBatch(self.batch_dir, plan, self.config, self.audit, self.provenance, train_fn or self.fake_train) as batch, \
+        with PersistentBatch(self.batch_dir, plan, self.config, self.audit, self.provenance, train_fn or self.fake_train,
+                             resume=resume) as batch, \
              patch.object(run, "load_training_data", return_value=(self.real, self.validation)), \
              redirect_stdout(StringIO()), warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
@@ -111,6 +113,112 @@ class WorkflowTests(unittest.TestCase):
         self.metadata = {"reproducibility": self.provenance,
                          **protocol.authorize_batch(directory, self.config, self.audit, self.provenance)}
         return directory, snapshot
+
+    def test_pause_between_runs_keeps_finished_stage_and_stops_before_next(self):
+        def finish_then_pause(*args, **kwargs):
+            saved = self.fake_train(*args, **kwargs)
+            PauseControl(self.batch_dir).request("run")
+            return saved
+
+        with self.assertRaises(TrainingPaused):
+            self.execute(train_fn=finish_then_pause)
+        state = json.loads((self.batch_dir / "manifest.json").read_text())
+        self.assertEqual(sum(e["status"] == "completed" for e in state["conditions"].values()), 1)
+        self.assertEqual(len(self.calls), 1)
+        with self.assertRaises(TrainingPaused):
+            self.execute()
+        self.execute(resume=True)
+        self.assertEqual(len(self.calls), 12)
+        self.assertFalse((self.batch_dir / "PAUSE.json").exists())
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for in-run continuation recovery")
+    def test_paused_continuation_reuses_its_parent_and_finishes_same_budget(self):
+        for version in ("fake-replay-control", "fake-finetuned"):
+            with self.subTest(version=version):
+                self._assert_continuation_resume(version)
+
+    def _assert_continuation_resume(self, version):
+        self.config["classifiers"] = ["transformer-encoder"]
+        baseline_dir = self.root / f"uninterrupted-{version}"
+        self.batch_dir = baseline_dir
+        baseline_path = self.execute(train_fn=train)
+        baseline = json.loads(baseline_path.read_text())
+        self.batch_dir = self.root / f"paused-{version}"
+        stop_once = True
+        old_point = None
+        original_step = torch.optim.SGD.step
+
+        def train_with_pause(frame, validation, params, **kwargs):
+            nonlocal stop_once, old_point
+            if params["version"] != version or not stop_once:
+                return train(frame, validation, params, **kwargs)
+            stop_once = False
+            updates = []
+
+            def step(optimizer, *a, **k):
+                nonlocal old_point
+                result = original_step(optimizer, *a, **k)
+                updates.append(1)
+                if len(updates) == 2:
+                    state = json.loads((self.batch_dir / "manifest.json").read_text())
+                    item = next(e for e in state["conditions"].values()
+                                if e["identity"]["version"] == version and e["identity"]["seed"] == params["seed"])
+                    old_point = deepcopy(item["checkpoint"])
+                    PauseControl(self.batch_dir).request("update")
+                return result
+
+            with patch.object(torch.optim.SGD, "step", step):
+                return train(frame, validation, params, **kwargs)
+
+        with self.assertRaises(TrainingPaused):
+            self.execute(train_fn=train_with_pause)
+        paused = json.loads((self.batch_dir / "manifest.json").read_text())
+        items = [e for e in paused["conditions"].values() if e["status"] == "paused"]
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["checkpoint"]["updates"], 2)
+        self.assertTrue(Path(items[0]["checkpoint"]["path"]).is_file())
+        if version == "fake-replay-control":
+            # Simulate death after atomic point publication but before its manifest callback.
+            items[0]["checkpoint"] = old_point
+            items[0]["status"] = "running"
+            atomic_json(self.batch_dir / "manifest.json", paused)
+        resumed_path = self.execute(train_fn=train, resume=True)
+        resumed = json.loads(resumed_path.read_text())
+        for cid, entry in baseline["conditions"].items():
+            other = resumed["conditions"][cid]
+            self.assertEqual(other["status"], "completed")
+            before = torch.load(Path(entry["run_dir"]) / "model.pt", map_location="cpu", weights_only=True)
+            after = torch.load(Path(other["run_dir"]) / "model.pt", map_location="cpu", weights_only=True)
+            for name in before:
+                torch.testing.assert_close(before[name], after[name], rtol=0, atol=0)
+            first = json.loads((Path(entry["run_dir"]) / "config.json").read_text())
+            second = json.loads((Path(other["run_dir"]) / "config.json").read_text())
+            self.assertEqual(first["training_updates"], second["training_updates"])
+            self.assertEqual(first.get("parent_condition_id"), second.get("parent_condition_id"))
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for checkpoint integrity fixtures")
+    def test_missing_or_changed_checkpoint_never_silently_restarts_stage(self):
+        def pause_initial(frame, validation, params, **kwargs):
+            kwargs["pause_requested"] = lambda: True
+            return train(frame, validation, params, **kwargs)
+
+        with self.assertRaises(TrainingPaused):
+            self.execute(train_fn=pause_initial)
+        state = json.loads((self.batch_dir / "manifest.json").read_text())
+        item = next(e for e in state["conditions"].values() if e["status"] == "paused")
+        path = Path(item["checkpoint"]["path"])
+        original = path.read_bytes()
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "checkpoint is missing"):
+            self.execute(train_fn=train, resume=True)
+        path.write_bytes(original)
+        payload = torch.load(path, map_location="cpu", weights_only=True)
+        next(iter(payload["model"].values())).add_(1)
+        torch.save(payload, path)  # Valid ZIP/binding, but a different state at the same cursor.
+        with self.assertRaisesRegex(ValueError, "changed or rolled back"):
+            self.execute(train_fn=train, resume=True)
+        path.write_bytes(original)
+        self.execute(train_fn=train, resume=True)
 
     def test_batch_resume_reuses_verified_stages_and_shared_parents(self):
         manifest_path = self.execute()

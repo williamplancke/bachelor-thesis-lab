@@ -237,8 +237,11 @@ fine-tuning parent, phase, code/environment, and generation provenance are
 recorded in configs. `manifest.json` tracks pending/running/completed/failed
 stages. Runs execute sequentially and stop on the first failure. Repeat the
 same `--batch-dir` to reuse verified completed work and restart failed stages;
-a changed grid/input/code/runtime requires a new batch. Partial-stage optimizer
-recovery is not implemented. Default invocations use a new timestamped batch.
+a changed grid/input/code/runtime requires a new batch. Periodic in-run recovery
+restores optimizer/RNG state and the exact shuffle cursor without extending the
+budget. Ctrl+C once requests a safe pause; use the original command with
+`--resume` to continue. See [Pause_resume.md](Pause_resume.md) for external pause
+requests and `--checkpoint-every`. Default invocations use a new timestamped batch.
 Without a frozen `--protocol`, runs are development-only, not final results.
 The default matrix is **3 datasets × 4 versions × 2 tokenizers × 2 classifiers
 = 48 conditions** per hyperparameter combination. With initial-checkpoint reuse,

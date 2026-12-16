@@ -70,12 +70,15 @@ can recover the completed run. Invalid/modified artifacts fail rather than being
 overwritten. Changed settings, inputs (including generation sidecars), source,
 or runtime require a new batch, not silent reuse.
 
-This is **stage-level recovery**, not exact mid-epoch optimizer/RNG recovery.
-An interrupted, unpublished stage restarts from its initial condition/checkpoint;
-previously completed stages are retained. Run one process per batch directory.
-After a hard process kill, inspect the process and remove a stale `.lock` only
-when no worker is using it. Hidden `.pending-*` directories are never completed
-runs. There is deliberately no silent CPU fallback.
+Both **stage-level and in-run recovery** are supported. The trainer saves model,
+optimizer, RNG, tokenizer, shuffle cursor, update count, and history every 10,000
+updates and each epoch. An interrupted stage resumes the latest valid point,
+not its initialization. Press Ctrl+C once for a safe pause; repeat the original
+command with `--resume` to acknowledge it. External `--request-pause update` and
+`--request-pause run` commands are also available. See [Pause_resume.md](Pause_resume.md).
+Run one process per batch directory. After a hard process kill, inspect the
+process and remove a stale `.lock` only when no worker is using it. Hidden
+`.pending-*` directories are never completed runs. There is no CPU fallback.
 
 Without `--protocol`, runs are marked **development**. Earlier pilots are not
 retroactively promoted to final results. The legacy experiment wrappers also

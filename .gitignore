@@ -5,3 +5,8 @@ manual_testing.py
 */models
 *.log
 *.jsonl
+# Transient in-run recovery state and pause/lock controls, not final artifacts.
+Runs/batches/**/checkpoints/
+Runs/batches/**/PAUSE.json
+Runs/batches/**/.pause-*
+Runs/batches/**/.lock

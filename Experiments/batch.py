@@ -6,6 +6,7 @@ import zipfile
 
 from Architecture.Classifier import architecture_config
 from Experiments.provenance import atomic_json, digest, now, sha256, archive_sources, runtime_identity
+from Training.checkpoints import PauseControl, TrainingPaused
 
 ARTIFACTS = ("config.json", "metrics.json", "history.json", "tokenizer.json", "model.pt")
 
@@ -90,7 +91,8 @@ def verify_completed(entry):
 
 
 class PersistentBatch:
-    def __init__(self, directory, plan, config, audit, provenance, train_fn):
+    def __init__(self, directory, plan, config, audit, provenance, train_fn,
+                 checkpoint_every=10000, resume=False):
         self.directory = Path(directory).resolve()
         self.plan = plan
         self.matrix = deepcopy(config)
@@ -104,6 +106,11 @@ class PersistentBatch:
                                             for d, data in audit["datasets"].items()}})
         self.path = self.directory / "manifest.json"
         self.lock = self.directory / ".lock"
+        if type(checkpoint_every) is not int or checkpoint_every < 1:
+            raise ValueError("checkpoint_every must be a positive integer.")
+        self.checkpoint_every = checkpoint_every
+        self.resume = resume
+        self.pause = PauseControl(self.directory)
 
     def __enter__(self):
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -121,7 +128,7 @@ class PersistentBatch:
                         raise ValueError(f"Batch provenance archive changed: {name}")
                 for entry in self.manifest["conditions"].values():
                     if entry["status"] == "running":
-                        entry.update(status="pending", error="Previous process interrupted; will verify/recover publication or restart stage.")
+                        entry.update(status="pending", error="Previous process interrupted; will recover publication or resume the latest atomic training checkpoint.")
             else:
                 self.manifest = {"format_version": 1, "created_at": now(), "signature": self.signature,
                                  "config": config_copy(self.plan, self.provenance), "matrix": self.matrix,
@@ -134,6 +141,8 @@ class PersistentBatch:
                 atomic_json(self.directory / "preflight.json", self.audit)
                 self.manifest["archive_hashes"] = {name: sha256(self.directory / name) for name in
                                                    ("source.zip", "environment.lock.txt", "preflight.json")}
+            if self.resume:
+                self.pause.clear()  # Only after obtaining the lock; never cancel a live worker's pause request.
             self.save()
         except BaseException:
             self.lock.unlink()
@@ -146,6 +155,8 @@ class PersistentBatch:
         atomic_json(self.path, self.manifest)
 
     def execute(self, frame, validation, params, **kwargs):
+        if self.pause.mode():
+            raise TrainingPaused()
         params = deepcopy(params)
         parent = kwargs.get("checkpoint")
         if parent is not None:
@@ -166,23 +177,53 @@ class PersistentBatch:
         if destination.exists():
             entry["artifacts"] = artifact_hashes(destination, cid)
             entry.update(status="completed", completed_at=now(), recovered=True)
+            entry.pop("checkpoint", None)
             self.save()
             return destination
         entry.update(status="running", started_at=now(), error=None)
         self.save()
+        checkpoint_dir = self.directory / "checkpoints" / cid
+
+        def checkpoint_written(path, updates, *, cursor, restored):
+            checksum = sha256(path)
+            previous = entry.get("checkpoint")
+            if restored and previous:
+                old_cursor = tuple(previous["cursor"])
+                if (updates < previous["updates"] or tuple(cursor) < old_cursor
+                        or (updates == previous["updates"] and tuple(cursor) == old_cursor
+                            and checksum != previous["sha256"])):
+                    raise ValueError("Training checkpoint changed or rolled back since the manifest update.")
+            if restored:
+                entry.setdefault("resume_events", []).append({"at": now(), "updates": updates, "cursor": list(cursor)})
+            entry["checkpoint"] = {"path": str(Path(path).resolve()), "updates": updates,
+                                   "cursor": list(cursor), "sha256": checksum}
+            self.save()
+
         try:
+            if entry.get("checkpoint") and not (checkpoint_dir / "latest.pt").is_file():
+                raise ValueError("Recorded training checkpoint is missing; refusing to restart the stage from scratch.")
             saved = Path(self.train_fn(frame, validation, {**params, "condition_id": cid},
-                                       run_dir=destination, **kwargs)).resolve()
+                                       run_dir=destination, checkpoint_dir=checkpoint_dir,
+                                       checkpoint_every=self.checkpoint_every,
+                                       pause_requested=lambda: self.pause.mode() == "update",
+                                       on_checkpoint=checkpoint_written, **kwargs)).resolve()
             if saved != destination:
                 raise ValueError("Trainer returned a destination outside the batch work item.")
             entry["artifacts"] = artifact_hashes(saved, cid)
             entry.update(status="completed", completed_at=now())
+            entry.pop("checkpoint", None)
             self.save()
-            return saved
+        except TrainingPaused:
+            entry.update(status="paused", paused_at=now(), error=None)
+            self.save()
+            raise
         except BaseException as error:
             entry.update(status="failed", error=f"{type(error).__name__}: {error}")
             self.save()
             raise
+        if self.pause.mode():
+            raise TrainingPaused(updates=json.loads((saved / "config.json").read_text())["training_updates"])
+        return saved
 
     def __exit__(self, *exc):
         self.lock.unlink(missing_ok=True)
