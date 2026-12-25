@@ -1,0 +1,316 @@
+{
+  "seed": 43,
+  "sequence_length": 1200,
+  "architecture": "mean-pooling",
+  "embedding_dim": 64,
+  "learning_rate": 0.001,
+  "epochs": 3,
+  "tokenizer_instance": "word",
+  "tokenizer_params": {
+    "vocabulary_limit": 800
+  },
+  "dataset": "AG-News",
+  "version": "fake-finetuned",
+  "experiment": "AG-News_fake-finetuned",
+  "experiment_phase": "final",
+  "reproducibility": {
+    "captured_at": "2026-12-21T15:13:42.379635+00:00",
+    "git_commit": "122eed4e91eb558c7bca4f6082a39ebd9f158e4f",
+    "git_status": "M Runs/batches/final-study/manifest.json\n?? Runs/batches/final-study/runs/3d2aea46a041772a12ef9b78/\n?? Runs/batches/final-study/runs/5b40f55d558f45023c973cc9/\n?? Runs/batches/final-study/runs/64c9c3689aab77a56bb5c255/\n?? Runs/batches/final-study/runs/b31c11b492be45b751253eff/\n?? Runs/batches/final-study/runs/efd7a7abbdc1c237cf34049f/\n?? Runs/preflight/20261220_202824_357122.json\n?? Runs/preflight/20261221_160608_251553.json",
+    "source_files": {
+      ".python-version": "02369ac6ffad39d546def053d7b25a2c1d5a75a3d450a6b68378834a43dbe1bc",
+      "Architecture/Classifier.py": "1f0c97996aae7ed7758ee3f4324a4b8438c96355f52fb540f3ccc62919745894",
+      "Architecture/Tokenizers/BytePairTokenizer.py": "07f50724f480d648d7418697317b7f0d4fb70021ad7d5488150b027564fe576e",
+      "Architecture/Tokenizers/WordTokenizer.py": "074fc04a4f1946301dd0bb417edfa661fed81e9761deb4b7319a9955a3111684",
+      "Experiments/audit_data.py": "35a37a5b66738f172d624322e9b8465bbd337441d5c12d9c40a7ea6b3179b50b",
+      "Experiments/batch.py": "a96df62da15c111627a163a5c556959721ae369a0ee56c1e1facfcda8bdc45c5",
+      "Experiments/common.py": "0acb8cb28d5ffe7514de7ec7747c5cc608920796cc245b4d0af06650d090b040",
+      "Experiments/configs/matrix.json": "ec85f87a1fac7de6f31f8d1e402cf01300c9a6758ed7366a470611f6a12c117f",
+      "Experiments/configs/pilot_training.json": "78e9f4b71f6a181df33c09a508cb3d62653fa90c16dec713ad8a34e991089fdb",
+      "Experiments/configs/pilot_training_15e.json": "c92a6505fad0eb66726538b73b5b235d3968b1886f64ef2134a7ec6ac3af2d2b",
+      "Experiments/configs/pilot_transformer.json": "9301531af50c030176e62fc85ea7b2ff0c06f38edd0853fca102ac78217c0487",
+      "Experiments/configs/pilot_vocabulary.json": "3ef27ca918d79423ff7cdb017f2a6b3001ae16d7e868a76d42e8a6452197d63e",
+      "Experiments/configs/protocol.json": "8df92c8d3b6dc0aab1a26e46315db1bcabfc2d6cc0575c865c876219ff9bf6df",
+      "Experiments/evaluate.py": "7dfe77bcf89bce54fe9888977b9aab64de7b5cee3752be493327ba46498bb8ed",
+      "Experiments/finetuning/results/finetuning_trial_results.json": "2713696ea0432500d24dfba38ba0b810f059bed578c9e519347da645bcb2983c",
+      "Experiments/finetuning/specs/ag_news_supplement.json": "70c2fa1901c688c915c8a7b6a6353b21ddf76828e25ca599416aa80dd809af59",
+      "Experiments/finetuning/specs/finetuning_generation_spec.json": "d5a93af2d85945f1a1787c6a1c547443ce696bba0021154f49224e69abba3450",
+      "Experiments/finetuning/specs/finetuning_generation_spec_v2.json": "8051907c3e1a85958e8c1e080671a5757d1eb8dbe1d54a5757b5e9228413c1b0",
+      "Experiments/finetuning/specs/finetuning_generation_spec_v3.json": "6b80d554b2a91bc3dc2d354e8e205364486a09fdda67e543f7f1f26ee412ef33",
+      "Experiments/finetuning/specs/finetuning_generation_spec_v4.json": "c90b2a1d1a6cbcdda700fdb7a9aa32434642f8a6e7b2aebe539e04e35af4c20d",
+      "Experiments/finetuning/specs/finetuning_generation_spec_v5.json": "e3f68d94766c5a23b7aadc7f690c39a287d3aeeca2720294d4a4f700be2e779b",
+      "Experiments/finetuning/specs/sst2_supplement.json": "7dd6c571e9a5b6ea3aa1ab22995eacf55d91e6b72cddd8e9524490a914533522",
+      "Experiments/pilot.py": "fb8f4d74ac6e471e32c58a2b8925aedf5e8e78fb6bdf0164424f862155e51952",
+      "Experiments/preflight.py": "a68ec1ffd680d13675a8322e120c26d4047d64c6aa41d503e8a07501d8e1ef1b",
+      "Experiments/protocol.py": "382fbe4da986877897127f2f947f98a56454c3f90ef997a4e1a3c42780a86c49",
+      "Experiments/provenance.py": "d5922b9787468d3a9829c36ff0781d735ec73ecc823a0d98a6b076fc53f67267",
+      "Experiments/Real_data.py": "5519e178d002babc0d312f30fcf34ff394dae0a02a2cb19fcb6f55b75c0d5bcf",
+      "Experiments/results.py": "e322c600ab10e790890fe030fbfa69f5beb82b26153dc177c5c9f304dfdbfa50",
+      "Experiments/run.py": "feb13a2b4c6e40ac7c9f5491b1d4734831effcdc2242180251ddcfe64369e683",
+      "Experiments/Synthetic_data_finetuned.py": "0fe52b60104efb304a03f7360005c541f2f20e53d433f40ecbb812cdcd78cb32",
+      "Experiments/Synthetic_data_raw.py": "12ca7113ab3076f81053f7a1b74ff25b7bae0e51168de38bc502b51d09b18ad7",
+      "Experiments/Synthetic_data_with_definition.py": "d723395af6e61a1b02dbfee5a6173388044b8f552963c1a721f62126ab669327",
+      "requirements.txt": "86a882a83a612f4b83af69dde7ecf5da587eaa7bfe0758bf8957a35af0f40a63",
+      "Scripts/DataGeneration/AG-News/audit_data.py": "e67f2b9acbe92641e6de6ff8945a7eac7a2fe281972788ef046254758e82fb76",
+      "Scripts/DataGeneration/AG-News/definitions.py": "790c687f9c31470243fdd3fcb018d70af4645b9de1a8157fed0ce7af4e758b96",
+      "Scripts/DataGeneration/AG-News/generate.py": "a9d80e9f79d440631c8c4613a43225b0d8ccc4a017ea32138b2d4f81af9cfff2",
+      "Scripts/DataGeneration/AG-News/settings.py": "5399b1f49d2d6d60c0fa1dc2f095dfe9caf571e1aeab7d5e0f485433d6d96e90",
+      "Scripts/DataGeneration/CLINC150/definitions.py": "816476a8deef6d3de21f1ba469184f61338a28479a748d4f19ece4ce154a2062",
+      "Scripts/DataGeneration/CLINC150/finetuning_pipeline.py": "ed0aacb5a7ca7c1f5ffcc033004aa22dbba660fe11ce2f3fe695648a3b74cc98",
+      "Scripts/DataGeneration/CLINC150/finetuning_trial.py": "75c2b30adcdedb4867c39336b6b37fbfa37c4630c119eb5b75102b4d42accd15",
+      "Scripts/DataGeneration/CLINC150/intent_samples.py": "01968f0b6ef03bc4f971f77c39d64ac30b5ca3b314aef115a0785f744a10f456",
+      "Scripts/DataGeneration/CLINC150/review_finetuning_trials.py": "5a803686de930ec7d1aee60c8879d53ce891827046bd9c5e9391070f814493ed",
+      "Scripts/DataGeneration/SST-2/audit_data.py": "ebe526ef0ec76dadedee17147c483d15a8bb6c60f5015053e6d6adf52ec4c3d0",
+      "Scripts/DataGeneration/SST-2/definitions.py": "a81aafc47c0c7615c7e5d3f4aaa65bbdf13a5a96bac900005b17c8f400cb33a4",
+      "Scripts/DataGeneration/SST-2/generate.py": "8d058f3ad0e69e70ff9bc07518579cad7eb22ad43ec68a8b81a2c4c9a97cb421",
+      "Scripts/DataGeneration/SST-2/settings.py": "634b2df2d737d9d23e3441c737ad377927a37e6a6f426aa946d33935ba2baa4b",
+      "Scripts/DataGeneration/supplements.py": "3445b672f28f202b08e0befbbc91d87633e2bf936f446ef3d100935bc0b7f444",
+      "Scripts/DataGeneration/text_classification.py": "3ebb79cff6fe1e736e2586ebc9a5dca687f32d0322a3f0fbe117fccee4182aa1",
+      "Scripts/DataPreparation/sst2_test.py": "6b655b47410dc757d7cf25da662906ebb81b7a07f68d0a75393948bcff64de16",
+      "Training/checkpoints.py": "931bc56530451c237c6f789f5400558e7ea4b323e4589dc6ff65e2b234e78101",
+      "Training/data.py": "916863b6fb4a26caaaeb5d3a5cb555cf64a81f84722d7df6b8c00b564500f9d8",
+      "Training/device.py": "0511e76b143e2a5924714da06b3a62d98c97b5d6339dd8e1db34decbcbaa1790",
+      "Training/evaluation.py": "2ed0fc1dad2ae077703e4776f40b40e4d45b103f91745a7d5ecc5be6ee80adae",
+      "Training/load.py": "b5e23415508cf19237352230920684d3e6bbbe0413258ad9ac0b85020887927a",
+      "Training/metrics.py": "818834c14d8363205502ee207002c742eda7a53851a9c79501975afb11a5e399",
+      "Training/runs.py": "028a41b009cd498f6f7a7a8f1cabd527ffba3e2659f26bbad840cd1c0acb1e5e",
+      "Training/train.py": "9ce87955df9a018910d0561d501354ce1e7fbf1bc9f8252e6ecc32c14014b130"
+    },
+    "code_sha256": "640499d52dcfe61b0c1508f17cd1f3e5f3690ac48ce1042ada1c2137abfa9c8b",
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.9.1",
+      "ollama": "0.6.3"
+    },
+    "cuda_runtime": "13.2",
+    "cudnn": 92600,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda_devices": [
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "nvidia_driver": [
+      "610.88"
+    ],
+    "determinism": {
+      "algorithms": false,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "float32_matmul_precision": "highest",
+      "default_dtype": "torch.float32",
+      "default_device": "cpu",
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  "protocol_sha256": "8d5260a4f2e004131bb55d9c41d850aa8e39b98b3567867de3d30ff39414d557",
+  "protocol_directory": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\protocols\\final-study",
+  "generation_provenance": {
+    "synthetic": {
+      "available": true,
+      "path": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\config.json",
+      "sha256": "d52bbfaa0ad8178c9ef0a85dd69e38e8f7d8f074472016343c985734ed940ed1",
+      "metadata": {
+        "status": "completed",
+        "created_at": "2026-12-04T12:36:21.215242+00:00",
+        "identity": {
+          "dataset": "AG-News",
+          "prompt_version": "classification-v1",
+          "condition": "with-definition",
+          "model": "qwen3.5:9b",
+          "temperature": 1.1,
+          "seed": 75,
+          "batch_size": 10,
+          "max_retries": 50,
+          "targets": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "label_names": [
+            "World",
+            "Sports",
+            "Business",
+            "Sci/Tech"
+          ],
+          "matches_real_training_counts": true,
+          "real_training_counts": {
+            "0": 27000,
+            "1": 27002,
+            "2": 26998,
+            "3": 26999
+          },
+          "source_sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+          "settings": {
+            "name": "AG-News",
+            "text_column": "text",
+            "labels": [
+              "World",
+              "Sports",
+              "Business",
+              "Sci/Tech"
+            ],
+            "validation_fraction": 0.1,
+            "split_seed": 42,
+            "definitions": [
+              "News primarily about international affairs, politics, diplomacy, conflict, or major public events, rather than sports, business, or scientific and technological developments.",
+              "News primarily about athletic competitions, teams, players, results, or sporting events; sports is the central topic rather than an incidental reference.",
+              "News primarily about companies, markets, finance, commerce, employment, or the economy; financial or commercial consequences dominate over scientific or technical details.",
+              "News primarily about scientific discoveries, research, computing, engineering, or technology; scientific or technical developments dominate over stock prices or commercial earnings."
+            ],
+            "generation_instructions": "Write English news classification examples, NOT user requests or assistant replies. Each example should resemble a short headline followed by a brief news description, usually 25–45 words. Use varied locations, entities, events, and sentence structures. Vary headline wording and reporting style. Write plausible fictional news snippets, not claims of verified current reporting. One category must clearly dominate; avoid ambiguous multi-topic stories. Do not prepend the category name, a label annotation, or an explanation.",
+            "max_characters": 1600
+          },
+          "definitions": {
+            "0": "News primarily about international affairs, politics, diplomacy, conflict, or major public events, rather than sports, business, or scientific and technological developments.",
+            "1": "News primarily about athletic competitions, teams, players, results, or sporting events; sports is the central topic rather than an incidental reference.",
+            "2": "News primarily about companies, markets, finance, commerce, employment, or the economy; financial or commercial consequences dominate over scientific or technical details.",
+            "3": "News primarily about scientific discoveries, research, computing, engineering, or technology; scientific or technical developments dominate over stock prices or commercial earnings."
+          },
+          "definitions_path": null
+        },
+        "examples": 107999,
+        "counts": {
+          "0": 27000,
+          "1": 27002,
+          "2": 26998,
+          "3": 26999
+        },
+        "label_verification": "generator-assigned; not independently verified"
+      }
+    },
+    "supplement": {
+      "available": true,
+      "path": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\finetuning_supplement_v1\\config.json",
+      "sha256": "cf0ad63e7ecf241b113d1b1b10c911655f181386934e46a2822f145f4a7c3cf6",
+      "metadata": {
+        "status": "completed_unreviewed",
+        "model": "qwen3.5:9b",
+        "prompt_version": "classification-supplement-v1",
+        "created_at": "2026-12-14T11:58:47.795075+00:00",
+        "identity": {
+          "spec_sha256": "70c2fa1901c688c915c8a7b6a6353b21ddf76828e25ca599416aa80dd809af59",
+          "runner_sha256": "3445b672f28f202b08e0befbbc91d87633e2bf936f446ef3d100935bc0b7f444",
+          "real_source_sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+          "replay_sha256": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746",
+          "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "settings_sha256": "e5da885f8fb026554e0786a5e900fb965b414d3dbdfcf550ad9222a1a80aa0e6"
+        },
+        "data_sha256": "2842703f19cc2bd465faedae465eb2fecd4f4febe30747a6255add1112ab5f1e",
+        "examples": 200,
+        "counts": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "semantic_review_performed": false,
+        "label_verification": "generator-assigned",
+        "generation_runtime": {
+          "ollama_server_version": "0.34.0",
+          "ollama_python_version": "0.6.3",
+          "full_gpu_residency_verified_after_every_request": true,
+          "loaded_size_bytes": 5727972228,
+          "size_vram_bytes": 5727972228,
+          "context_length": 8192,
+          "num_gpu": 999,
+          "thinking": false
+        }
+      }
+    }
+  },
+  "preflight_report": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\preflight\\20261221_160608_251553.json",
+  "preflight_report_sha256": "7e8c623ea5220a74eb2d2160174cfbde4968a0be01f5fe0027415d02086feb98",
+  "input_fingerprints": {
+    "files": {
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\train-00000-of-00001.parquet": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Scripts\\DataGeneration\\AG-News\\settings.py": "5399b1f49d2d6d60c0fa1dc2f095dfe9caf571e1aeab7d5e0f485433d6d96e90",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet": "8f960e1bed4deb272ca85367266cca02b7dd3c17706e18e405a31c051ca29746",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\finetuning_supplement_v1\\data.parquet": "2842703f19cc2bd465faedae465eb2fecd4f4febe30747a6255add1112ab5f1e",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\config.json": "d52bbfaa0ad8178c9ef0a85dd69e38e8f7d8f074472016343c985734ed940ed1",
+      "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\finetuning_supplement_v1\\config.json": "cf0ad63e7ecf241b113d1b1b10c911655f181386934e46a2822f145f4a7c3cf6"
+    },
+    "frames": {
+      "real_train": "0c681a71b8d567c20a0471692934b0ff5d9c359cde9be79ec2179066391f325a",
+      "validation": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+      "synthetic": "c6d46da4c04e17035b999c5b465e9f8d348176805e0050c0a8b93785dfc943b3",
+      "supplement": "19a6717f198ad57576ecbd64b14e3b6b4d95fbb3e81a70ff9c23b5049291185e"
+    }
+  },
+  "base_settings": {
+    "architecture": "mean-pooling",
+    "architecture_params": {
+      "embedding_dim": 64
+    },
+    "sequence_length": 1200,
+    "tokenizer_instance": "word",
+    "tokenizer_params": {
+      "vocabulary_limit": 800
+    },
+    "learning_rate": 0.01,
+    "budget": {
+      "epochs": 20
+    }
+  },
+  "validation_frame_sha256": "39301e560bae88a9a318b48b9d611db8dddc02f86f378a9d6f042be1b9fc056d",
+  "training_data": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\synthetic_train_with_definition\\data.parquet",
+  "training_frame_sha256": "9fa8d692aa89d40177ed85c1d064e73f26af473da1bd3d5a5598fc5056902ca6",
+  "max_updates": 404997,
+  "optimizer_reset": true,
+  "continuation_budget_reference_examples": 134999,
+  "continuation_budget_reference_epochs": 3,
+  "replay_examples_per_epoch": 107999,
+  "supplement_examples_per_epoch": 27000,
+  "supplement_source_examples": 200,
+  "supplement_unique_sampled_examples": 200,
+  "requested_supplement_fraction": 0.2,
+  "actual_supplement_fraction": 0.2000014814924555,
+  "supplement_sampling": "fixed mixture, with replacement",
+  "supplement_sampled_counts_per_class": {
+    "2": 6825,
+    "3": 6804,
+    "1": 6788,
+    "0": 6583
+  },
+  "supplement_data": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Data\\AG-News\\finetuning_supplement_v1\\data.parquet",
+  "training_stage": "full_finetuning",
+  "parent_condition_id": "489fb464706248ab4cdd7be2",
+  "condition_id": "1c5b1b820e7b12b7fd9a2b96",
+  "architecture_params": {
+    "embedding_dim": 64
+  },
+  "parent_checkpoint": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\489fb464706248ab4cdd7be2",
+  "run_format_version": 1,
+  "total_parameters": 51460,
+  "trainable_parameters": 51460,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "vocabulary_size": 800,
+  "number_of_classes": 4,
+  "padding_id": 0,
+  "label_to_id": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "optimizer": "SGD",
+  "training_examples": 134999,
+  "completed_epochs": 3,
+  "training_updates": 404997,
+  "batch_size": 1,
+  "device": "cuda",
+  "history_file": "history.json",
+  "validation_frequency": "after every full or partial epoch",
+  "checkpoint_interval_updates": 10000,
+  "resumed_from_updates": 0
+}

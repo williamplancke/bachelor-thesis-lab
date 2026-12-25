@@ -12863,10 +12863,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "failed",
+      "status": "completed",
       "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b31c11b492be45b751253eff",
-      "started_at": "2026-12-20T12:16:21.074822+00:00",
-      "error": "KeyboardInterrupt: Forced abort; only the last atomic checkpoint can be resumed."
+      "started_at": "2026-12-20T19:37:12.224522+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "335f01bc542ff9ad4d41e194a574b9970394411355ada39d6c40ecd7c2542520",
+        "metrics.json": "1154c428db5fe195ccfe0f01ff49e4de4c671f25b7b75135b0651798bb28c257",
+        "history.json": "71b78bf1290d9295836764f9428fe1e16bfac2077eafeae9fb7c960cc5b32ac6",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "9ab6bfe025c568180e7fac78fd64bd87c0254b4366f574ef673b92b0f777d6ff"
+      },
+      "completed_at": "2026-12-20T21:23:04.762842+00:00"
     },
     "3d2aea46a041772a12ef9b78": {
       "condition_id": "3d2aea46a041772a12ef9b78",
@@ -13037,8 +13045,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3d2aea46a041772a12ef9b78"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3d2aea46a041772a12ef9b78",
+      "started_at": "2026-12-20T21:23:08.622901+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "677709da5095bdd5d166d11aeac21273a65e32e5dae7853f6686452daf613976",
+        "metrics.json": "9d4a935b561b24e25cce70b78308ca5ef5ec5958bb994ac293e71850ef0281c8",
+        "history.json": "e0e9bff56075e996af94059367a2f7997d2f1d5e8ec8aa9f82785f73ec99c828",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "330fdab0b607e9329d76c5579224e3c98c696c984523b8bfe76b6a8a243caeaf"
+      },
+      "completed_at": "2026-12-20T23:08:50.669248+00:00"
     },
     "64c9c3689aab77a56bb5c255": {
       "condition_id": "64c9c3689aab77a56bb5c255",
@@ -13209,8 +13227,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\64c9c3689aab77a56bb5c255"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\64c9c3689aab77a56bb5c255",
+      "started_at": "2026-12-20T23:08:54.489501+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "defa23d94106584cfea174c1354b162fc2a69bd9284796a004522129e0f6b799",
+        "metrics.json": "e4ef1dcd1575a5409f2f9881e8d1523f366d14996ab92394767661447f37501e",
+        "history.json": "6b26dec2df70dc8132badd6b18384f4a59a47835805127b44bee6b9110d84d06",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "8c7536ccab075643e1c452086a9811abd2fc466de55b22506ca2f20b50c3a0bb"
+      },
+      "completed_at": "2026-12-21T00:54:28.676977+00:00"
     },
     "5b40f55d558f45023c973cc9": {
       "condition_id": "5b40f55d558f45023c973cc9",
@@ -13394,8 +13422,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5b40f55d558f45023c973cc9"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5b40f55d558f45023c973cc9",
+      "started_at": "2026-12-21T00:54:32.394646+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "1f1518d6e4320fe4f266b00ca6a54464e03e0cd21091170f7fbef78439e8d221",
+        "metrics.json": "4e6f5eb1acf85c0a2f43fe12374dd531c9f96c62f57de8d9df85861c90c9d3c3",
+        "history.json": "2d6b7a7dfbb61323637997a7335cd60e2150cba6dd93d5fcefb0d60445305cc9",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "3096a90fb4af302b0f82f06f81b41327e8dbaae54ca1281504b488724cdca31b"
+      },
+      "completed_at": "2026-12-21T05:04:53.333832+00:00"
     },
     "efd7a7abbdc1c237cf34049f": {
       "condition_id": "efd7a7abbdc1c237cf34049f",
@@ -13579,8 +13617,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\efd7a7abbdc1c237cf34049f"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\efd7a7abbdc1c237cf34049f",
+      "started_at": "2026-12-21T05:04:57.070464+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "da63b080cbbb638c8c540b200ba769746c9aa93c59e8f919b473507c4a10bdbb",
+        "metrics.json": "17a4bca972dd4236d65677cc15444aac02c4d5bf6c3c7eda8b4be8e9b45e293d",
+        "history.json": "e56e625ba0612bbee14b22fe23205df0d194f8187e32c4b00ae20758696a06e5",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "03be11eba0edd53ab2a871b5329d1bf02e71f62409b11fb2e564a69e2b880766"
+      },
+      "completed_at": "2026-12-21T09:16:48.555823+00:00"
     },
     "35bc4de335e8f7e0b78f44c6": {
       "condition_id": "35bc4de335e8f7e0b78f44c6",
@@ -13764,8 +13812,29 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\35bc4de335e8f7e0b78f44c6"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\35bc4de335e8f7e0b78f44c6",
+      "started_at": "2026-12-21T15:15:00.249990+00:00",
+      "error": null,
+      "paused_at": "2026-12-21T10:27:14.291246+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-21T15:15:00.882053+00:00",
+          "updates": 229418,
+          "cursor": [
+            2,
+            13420
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "5d8809d983f04e490e89e28086ed3cf3476ddced347b7fc80c683439795aa8b9",
+        "metrics.json": "e0950f5f84e11ae3c53f566ba5fb9e69630557c424b094ceef2416c30b2dd8d0",
+        "history.json": "f63119a7baca354e5fd909ff0bcec897ab9ff4a4127036917e3bb6fd27974749",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "bbcf4fdd4e57a7fd6ef3875611cfd2c544b095be177295d19601bb4f532768b3"
+      },
+      "completed_at": "2026-12-21T18:52:56.059973+00:00"
     },
     "fcf3d3eff8e6c6b78e46cff3": {
       "condition_id": "fcf3d3eff8e6c6b78e46cff3",
@@ -13940,8 +14009,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "fddda3dd33008fc56dee7c58"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\fcf3d3eff8e6c6b78e46cff3"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\fcf3d3eff8e6c6b78e46cff3",
+      "started_at": "2026-12-21T18:53:00.708120+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "8578f94834f2f0a0b6ddee6f062da8ee0bc6266b4f8b7a11250cccb124bfa4cf",
+        "metrics.json": "74c6eb9d77474abf82208fe1d5dc036cac57848604a7fc2f5462cb7798ec83d8",
+        "history.json": "ab1bdb973f4b87abaf9dcf7b6cb482226d810f594bce6abbef434a83cd8e0974",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "225e1675cc77e4d88f7b59b60c2e69590eba9bb124f8aba43a882424811bf7bd"
+      },
+      "completed_at": "2026-12-21T19:02:20.765020+00:00"
     },
     "2e9bb3268f34615d78a860bc": {
       "condition_id": "2e9bb3268f34615d78a860bc",
@@ -14116,8 +14195,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "489fb464706248ab4cdd7be2"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2e9bb3268f34615d78a860bc"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2e9bb3268f34615d78a860bc",
+      "started_at": "2026-12-21T19:02:25.002887+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "f71afeb1bb3b5e98ad0c5aafb42965c5154a08bdc835ccb6cedb271b407fed54",
+        "metrics.json": "491d81b7fb89108985e1c19d820aaa9791f5ce8324bc8bae26f97660b7cf8507",
+        "history.json": "6bc0ff2cb591850f4d5888ea2e220879e3787b91a430f03d783f4b8a0441fa6d",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "005162bde7c8ca5145cd70ab3297b8f72c7ec708aa0a6c8199e6eb93cd438215"
+      },
+      "completed_at": "2026-12-21T19:11:48.399752+00:00"
     },
     "06146192fa6ba908f54f83c8": {
       "condition_id": "06146192fa6ba908f54f83c8",
@@ -14292,8 +14381,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "514fbec009110a492b15bb7a"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\06146192fa6ba908f54f83c8"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\06146192fa6ba908f54f83c8",
+      "started_at": "2026-12-21T19:11:52.431615+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2e5366a3d64b565d74d26cb1c543359a52d9ee9e3ffc88b595bfc0c90b24ea16",
+        "metrics.json": "8d172f8cafcf44748bbaf5320db5ad28805bee3460e78715f7a50fc9f29126c1",
+        "history.json": "603bab2c2d14d7addeb201fc701c950b9ad59d723a638c2704458fef7931663b",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "00911d3e5a18f186ae89e8d49470dc6627f23e79fbb078ad5f6222c50910c3bd"
+      },
+      "completed_at": "2026-12-21T19:21:16.649648+00:00"
     },
     "032c4392bccaa5216c1df626": {
       "condition_id": "032c4392bccaa5216c1df626",
@@ -14481,8 +14580,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "7429c485107a54345a09c29a"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\032c4392bccaa5216c1df626"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\032c4392bccaa5216c1df626",
+      "started_at": "2026-12-21T19:21:20.838714+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "ab2e6737c98ac5ce4a5b3378d318b5051c444034b6135786edf55af8cdf44485",
+        "metrics.json": "ded5069badb5014774faed7e259a4d06acf9baeaf5c3200bdf7c595dbb2f28c7",
+        "history.json": "3649b7e6c333cee1cee24e7603293c40dbcaf224709d78418a83682618a187ed",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "f0e8509c13774703c871cb593ab48ac09101ca9d1f25084dfbcdf28ac6a6189b"
+      },
+      "completed_at": "2026-12-21T19:55:59.488845+00:00"
     },
     "13c54fa73e53266a066eb09f": {
       "condition_id": "13c54fa73e53266a066eb09f",
@@ -14670,8 +14779,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "c564fa01463dfa3950029089"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\13c54fa73e53266a066eb09f"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\13c54fa73e53266a066eb09f",
+      "started_at": "2026-12-21T19:56:03.970041+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "4e86b48c7fa1b81f80681e858ea618f5f41376c75097a8b51b8de9e00bd942f3",
+        "metrics.json": "4dedd5c99bc17c7a19121a782937c36ac8fb37b7c5e128dc241b7557e8224f11",
+        "history.json": "049c906eb61c9f2fc858c3ac3dde59e0073a0d2fb7fef6d8ae1988fa61ff632d",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "b5d4125ab45b9c67d45d857eaf97ab887fc2c9d9036bf9a049587d5d9e2fc00a"
+      },
+      "completed_at": "2026-12-21T20:31:17.715938+00:00"
     },
     "9c5dd45318542cd00ba87355": {
       "condition_id": "9c5dd45318542cd00ba87355",
@@ -14859,8 +14978,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "64fc312b4443ecbe9f2c9516"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9c5dd45318542cd00ba87355"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9c5dd45318542cd00ba87355",
+      "started_at": "2026-12-21T20:31:21.935586+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "32905b88ee87d3ca932f0ad5ba4b893b12aeaa269e31849819f570bdc9186088",
+        "metrics.json": "7e7bed63551805f2ef36e43aeadcc462b130249b8968cdf1353a491ea3a37336",
+        "history.json": "2ebccd987bdead357ecd9ed83529784bd23d99096fca47f5b7e012514df76989",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "41086f02c75cfe6b550233dd2ffc820e843db99f5ad202dd34967b9900bbda30"
+      },
+      "completed_at": "2026-12-21T21:06:22.440339+00:00"
     },
     "8b5bea3618ccb864489f592c": {
       "condition_id": "8b5bea3618ccb864489f592c",
@@ -15035,8 +15164,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "b31c11b492be45b751253eff"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\8b5bea3618ccb864489f592c"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\8b5bea3618ccb864489f592c",
+      "started_at": "2026-12-21T21:06:26.534702+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "1284ef9cd1136a67778dbaef72ae3256ffe60f5e8baae9353839f72d659405a6",
+        "metrics.json": "958a3f19e118ed70cad7334d5d4f0e1d792e5f939ccccd841531c5f63bc5eb51",
+        "history.json": "ec1fb2f987c2e082703859dce84b5687e4e883d172d357ebfe3f289102dcd6fb",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "e71bd2d3054e718326d52fcec3874f4f5d873e7d8428011c71c068775ca24105"
+      },
+      "completed_at": "2026-12-21T22:00:15.901953+00:00"
     },
     "9950f20a8e3fc9d138480677": {
       "condition_id": "9950f20a8e3fc9d138480677",
@@ -15211,8 +15350,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "3d2aea46a041772a12ef9b78"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9950f20a8e3fc9d138480677"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9950f20a8e3fc9d138480677",
+      "started_at": "2026-12-21T22:00:19.965236+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "4a47aa3e309ecad15c99c782234c50380e58e9a3a0a0f3719c09d048284c882a",
+        "metrics.json": "ef6b395c6595714220618a4f330ecb17603bf3555a722a59b62dd73b980d32e6",
+        "history.json": "ed2ceb0b5361e91a942b9d69799c52e8ea6004bf0f0c04fe6fa38b09e8fc4f10",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "0bf3711cde7cd1713e331cdd3ed39835ca30c1ddc4c5f92f4fcbcf9be30bdc22"
+      },
+      "completed_at": "2026-12-21T22:54:01.144259+00:00"
     },
     "6d899d25a519bff150773d8e": {
       "condition_id": "6d899d25a519bff150773d8e",
@@ -15387,8 +15536,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "64c9c3689aab77a56bb5c255"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6d899d25a519bff150773d8e"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6d899d25a519bff150773d8e",
+      "started_at": "2026-12-21T22:54:05.262474+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "c5c55b7304b97d8b517361d093d79d6f0bd4e0beb83969622edd7f072841a6a4",
+        "metrics.json": "bb38c1b8a462a24a798ccb8cd6fe53c23e816d942677b9b304a0b68114f9a8d6",
+        "history.json": "3cc035d966008a3c60c16cc760cab0627f3dbc889ec1c2a6e175ab20f1588176",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "4c36a40d1c613043a60ff006502af010960f5aa57f6903b07d6aafcc53222e52"
+      },
+      "completed_at": "2026-12-21T23:47:59.462858+00:00"
     },
     "6790c1cd28b9da4e0913dbe8": {
       "condition_id": "6790c1cd28b9da4e0913dbe8",
@@ -15576,8 +15735,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "5b40f55d558f45023c973cc9"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6790c1cd28b9da4e0913dbe8"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6790c1cd28b9da4e0913dbe8",
+      "started_at": "2026-12-21T23:48:03.564156+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "694437c8a0466bcb29f41f3de52e367cab8db8f2a5e3f21a7c51d0df394f6f67",
+        "metrics.json": "d3fbb0f64e6cdceb1dc746b661ba769070c890382c6114e3e96689fcecce3e4c",
+        "history.json": "d581fc6f400cdea189cde46250751454da98ab71cd3558c2758b48f37c71d294",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "f08e83ba00b645fd3496ce9f2e6e5636d522121e9c76d4530cda215d5e6985af"
+      },
+      "completed_at": "2026-12-22T01:06:33.054974+00:00"
     },
     "97191b645ec2a7422c531814": {
       "condition_id": "97191b645ec2a7422c531814",
@@ -15765,8 +15934,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "efd7a7abbdc1c237cf34049f"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\97191b645ec2a7422c531814"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\97191b645ec2a7422c531814",
+      "started_at": "2026-12-22T01:06:37.082514+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "37f238b7a627be9abb2048b4d96d3093721aca47f215399de09487a2f3de1067",
+        "metrics.json": "8767b6bc0c603edd9b9551c44f08035b53c3f7fc8c55ebf49161d596544b8106",
+        "history.json": "1009fd24ca2cf63f8d6b5b720243d59381de529a300d01191cdb32c76496c051",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "8194b52c2a10322cdd93b1cd0bf3153a4fbc4bde27c258029a9d026d560f664c"
+      },
+      "completed_at": "2026-12-22T02:25:27.183809+00:00"
     },
     "009e1bda5bdfa3737f8a82a8": {
       "condition_id": "009e1bda5bdfa3737f8a82a8",
@@ -15954,8 +16133,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "35bc4de335e8f7e0b78f44c6"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\009e1bda5bdfa3737f8a82a8"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\009e1bda5bdfa3737f8a82a8",
+      "started_at": "2026-12-22T02:25:31.175145+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "789a57acf2e5b52872be5d096398ee4da10609f601a4d67859199308e0995b4b",
+        "metrics.json": "c66f477a781708d293cba258cad45de05340aecaf8c5a6026d0985f6c0c12ce4",
+        "history.json": "43c3bf41bf1031897e88a22b76f46378c49b7864f5539699e7f9ca2f1be309e6",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "3534a85ebecdb097fb9f2455dc9f557a128829982d3ed43bc724c3bca390cddb"
+      },
+      "completed_at": "2026-12-22T03:43:49.500350+00:00"
     },
     "08db3a4688d5976b11bdec26": {
       "condition_id": "08db3a4688d5976b11bdec26",
@@ -16132,8 +16321,18 @@
         "parent_condition_id": "fddda3dd33008fc56dee7c58",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\08db3a4688d5976b11bdec26"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\08db3a4688d5976b11bdec26",
+      "started_at": "2026-12-22T03:43:54.425912+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2228dcf56d789a95422794c2b444946cdc0b21ffd84653b317233dd53bab2c53",
+        "metrics.json": "78114c118912f6e2cb6eae4aef3b2ad2e6437d5dcd29898f0c4c844bdc67b58f",
+        "history.json": "0ac0c5bc746772cd3376eb731c8ae03d6db3001f288468c9ffff2da3f6b047fe",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "2c802869d7973d8fead0b40c38903ca07c0b3a0fa28a55fb2f681b01477e5ae2"
+      },
+      "completed_at": "2026-12-22T03:53:27.256305+00:00"
     },
     "1c5b1b820e7b12b7fd9a2b96": {
       "condition_id": "1c5b1b820e7b12b7fd9a2b96",
@@ -16310,8 +16509,18 @@
         "parent_condition_id": "489fb464706248ab4cdd7be2",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1c5b1b820e7b12b7fd9a2b96"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1c5b1b820e7b12b7fd9a2b96",
+      "started_at": "2026-12-22T03:53:32.120552+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "96ee85d05d65612646868c4fd6f2662cc17269879e4cb1992289b7ec1506e213",
+        "metrics.json": "6a0e33d6c14c3f94375183835a52cf77ef15b2b1ec75de6a7811674b912cd9e6",
+        "history.json": "7810fd97197efd888db397ebdeb8753b234d286d864f1beaed0852299337680c",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "0f20d25c9636530862e9c7e805c04f7f51b9a798f66f3c1a2897708f6a22929c"
+      },
+      "completed_at": "2026-12-22T04:03:13.585390+00:00"
     },
     "5132c814a7f1f7ec7fa33bbb": {
       "condition_id": "5132c814a7f1f7ec7fa33bbb",
@@ -16488,8 +16697,18 @@
         "parent_condition_id": "514fbec009110a492b15bb7a",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5132c814a7f1f7ec7fa33bbb"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5132c814a7f1f7ec7fa33bbb",
+      "started_at": "2026-12-22T04:03:18.537754+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2a2f94f78af05e181ef688f3c071157a1c3d10f96f0f194f9b76f7b1b586b4fb",
+        "metrics.json": "9b502a542e72574dcce604d2507f7cbd460269991bc78200d04056be3cf47047",
+        "history.json": "d1af7826de8af66733547c366a96ab8d411f212957c16a4abef1c3497e487003",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "a4dbf6aae44a12a79251192e14d5a7435dd7b03bd69645fdd21274bf1f909acb"
+      },
+      "completed_at": "2026-12-22T04:12:58.880267+00:00"
     },
     "b1fca2f5c7f9d6650ed4f6f2": {
       "condition_id": "b1fca2f5c7f9d6650ed4f6f2",
@@ -16679,8 +16898,18 @@
         "parent_condition_id": "7429c485107a54345a09c29a",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b1fca2f5c7f9d6650ed4f6f2"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b1fca2f5c7f9d6650ed4f6f2",
+      "started_at": "2026-12-22T04:13:03.903028+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "c4c38d683c1e79141dd3ea22e8206566b711133d1d0d0f3bd42fcf8c0996c007",
+        "metrics.json": "958a9dac82b213877a14d24b515eca4c5467dd732ecb920ede4347d44082d076",
+        "history.json": "e93ae3a2a585e4bf815cf1b4801e7954b055806171677832d7f0aa85fe62f68f",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "cbe18fc30420e8c154c6c5629b222df3988ecd1309339583c9d0b1ef56eb0b55"
+      },
+      "completed_at": "2026-12-22T04:48:28.199809+00:00"
     },
     "b0e8ccc312ab5924322f0c9b": {
       "condition_id": "b0e8ccc312ab5924322f0c9b",
@@ -16870,8 +17099,18 @@
         "parent_condition_id": "c564fa01463dfa3950029089",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b0e8ccc312ab5924322f0c9b"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b0e8ccc312ab5924322f0c9b",
+      "started_at": "2026-12-22T04:48:33.053284+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "e58d56732d413f0682b2c5f71c05a6b8c9bbca55034d70b9244a7848ae70f108",
+        "metrics.json": "5330bd7b312fb1bbbe049f68dbcfaa019a4561fbdc16aef16c60fadb8900187e",
+        "history.json": "3af4cf39031a4f974bdfaf6bb143ddd4fdaeca12001addac086ddc85cf640d42",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "fb40ec5d0a4043bb54f5de19b64d777ea275617cf3689115012b17e6ccc648ed"
+      },
+      "completed_at": "2026-12-22T05:24:04.953711+00:00"
     },
     "136d80ea889581eb0390e976": {
       "condition_id": "136d80ea889581eb0390e976",
@@ -17061,8 +17300,18 @@
         "parent_condition_id": "64fc312b4443ecbe9f2c9516",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\136d80ea889581eb0390e976"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\136d80ea889581eb0390e976",
+      "started_at": "2026-12-22T05:24:09.884789+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "aae0f68c8473edd33704e6e560681df80f7cfd414e85bdf81db1d5878b96fc02",
+        "metrics.json": "f1d8c24d7d7a12bb41ffdc7593d850150000d3e0244e7dbe139f3e46cbc1b13a",
+        "history.json": "cfbde5eb30e125d3379f434e36ed0998eb9405d44e381708d09a0782f58441b5",
+        "tokenizer.json": "b10bff4f61bb8bdb4b641ce07ece74ec810fce9378c0c83aaca6eece44eec997",
+        "model.pt": "bdcdd43735981fda437f4cee8043af1f30637574f54d603375a0196d6b769f82"
+      },
+      "completed_at": "2026-12-22T05:59:13.745155+00:00"
     },
     "c1106fc924ef7dd699a3db21": {
       "condition_id": "c1106fc924ef7dd699a3db21",
@@ -17239,8 +17488,18 @@
         "parent_condition_id": "b31c11b492be45b751253eff",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c1106fc924ef7dd699a3db21"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c1106fc924ef7dd699a3db21",
+      "started_at": "2026-12-22T05:59:18.590227+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "7b9b9959e1ce131a4a0b7955419ce32ded0cbb9539a94fec4fad719061517606",
+        "metrics.json": "599419798eebb077d9dda9a511cc1f31960badfa7d1915a196d442d41fdd0c45",
+        "history.json": "4025f24fcf19922c9a2ac114fd72d0377d46607c1766a70038a695fde2119953",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "b678da41cd14ccc62dc17baa634b4e059e5a79b74ee4940d9a8c947189ab4dd3"
+      },
+      "completed_at": "2026-12-22T06:59:42.792528+00:00"
     },
     "3594f3909304f7917995a294": {
       "condition_id": "3594f3909304f7917995a294",
@@ -17417,8 +17676,18 @@
         "parent_condition_id": "3d2aea46a041772a12ef9b78",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3594f3909304f7917995a294"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3594f3909304f7917995a294",
+      "started_at": "2026-12-22T06:59:47.756877+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "933bbbdb0d035f42f3bcf0aa1129869e1ae2bf83d358f83c024bba1c07f03728",
+        "metrics.json": "b8f883a0eef4e45f946eeb43bb8b0db9481b1a90d3defc895963775d84ddac14",
+        "history.json": "1c37b69960f5ede8ec1bfd6b47b8adbfe6bd16c80b2838a94af67e6ff37b109b",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "c10ba2828e46822fe01e7221d6ce99e73f68fb8d03dfdbe6fcf33e823c3e873b"
+      },
+      "completed_at": "2026-12-22T07:59:48.587733+00:00"
     },
     "1dac37db5fe725521aac1e1f": {
       "condition_id": "1dac37db5fe725521aac1e1f",
@@ -17595,8 +17864,18 @@
         "parent_condition_id": "64c9c3689aab77a56bb5c255",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1dac37db5fe725521aac1e1f"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1dac37db5fe725521aac1e1f",
+      "started_at": "2026-12-22T07:59:53.619886+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "7e2d3abfafd8d52f6acc8ba20a4d4561282275069a8adf5955fe150ad600d8d8",
+        "metrics.json": "29acb16313ad7ec7fc51a3f5051aa169bd89c1c7bdcf79164813c0e89e074153",
+        "history.json": "dee74e1d274ef429e6a77c43dd17a0582dfc00959e8271cff556dc5256b55b44",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "87522018edc9298f1be250a3180a3c4a4cd1886e2878568ce0a126cbba4b447a"
+      },
+      "completed_at": "2026-12-22T08:59:59.890854+00:00"
     },
     "2c9a24ec9bbea4160cf385ae": {
       "condition_id": "2c9a24ec9bbea4160cf385ae",
@@ -17786,8 +18065,18 @@
         "parent_condition_id": "5b40f55d558f45023c973cc9",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2c9a24ec9bbea4160cf385ae"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2c9a24ec9bbea4160cf385ae",
+      "started_at": "2026-12-22T09:00:04.791445+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "ffedc4b8a841fed6bbd633c164bf866d153d145ad34f7de1e6494b899fcc0cfa",
+        "metrics.json": "7564053476ab9cd114fe713f51633813628e6c517239074fbe89dd87d24200da",
+        "history.json": "9478d97188907688b967668b17159f0ad1d43ededb6b5dc743240d1f67d6e901",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "ca01698035fe7f379bc599f017c7b6775657dbbabe7769a23c7375a9b6008e5d"
+      },
+      "completed_at": "2026-12-22T10:24:44.383204+00:00"
     },
     "c7fde902191ce585cf46c879": {
       "condition_id": "c7fde902191ce585cf46c879",
@@ -17977,8 +18266,29 @@
         "parent_condition_id": "efd7a7abbdc1c237cf34049f",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c7fde902191ce585cf46c879"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c7fde902191ce585cf46c879",
+      "started_at": "2026-12-22T13:32:33.866155+00:00",
+      "error": null,
+      "paused_at": "2026-12-22T11:35:25.599870+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-22T13:32:34.760314+00:00",
+          "updates": 240083,
+          "cursor": [
+            1,
+            105084
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "998863d66509a502c64a8bad7d14235e8cec74e2878b91ee814fbb2281c3715f",
+        "metrics.json": "42c9831c09450436bd4f374981cdf81ffa935f902e4f41b87d14ab6497f7e781",
+        "history.json": "0c53709858a8ed744dcd0341eefe89559f25a2ce935b2c6713cf1c8a9aed6576",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "968d6cd24ba46ba815b1349b517c6736ebbc30247ca130585f718a771c054ef8"
+      },
+      "completed_at": "2026-12-22T14:38:11.961773+00:00"
     },
     "a203f3bb9e205f4b78316fbd": {
       "condition_id": "a203f3bb9e205f4b78316fbd",
@@ -18168,8 +18478,18 @@
         "parent_condition_id": "35bc4de335e8f7e0b78f44c6",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a203f3bb9e205f4b78316fbd"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a203f3bb9e205f4b78316fbd",
+      "started_at": "2026-12-22T14:38:16.918926+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "eb46e1040095b9ad39179385e1778e9bcaebbf76c87700fb18f007402ac4537d",
+        "metrics.json": "2394739c7df92d2078be0568aadbf0b7bb2f10ebb5625e076aafc5ce4d0b56d5",
+        "history.json": "510ca0a57d2bcca585627241bbb4d85c6da06f5779ba42dad5ecd919dd1b342a",
+        "tokenizer.json": "81c6a65c296a1b8a8ff21faf7a52816b0572ac617aa5c98a65a62e4202a8d8d5",
+        "model.pt": "90daa939c6b617679b7ccb113717d7c9e2409d9a17adde66c13f4e440488e96d"
+      },
+      "completed_at": "2026-12-22T16:03:11.180549+00:00"
     },
     "ae5056f7fe14096b832dd047": {
       "condition_id": "ae5056f7fe14096b832dd047",
@@ -18338,8 +18658,29 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ae5056f7fe14096b832dd047"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ae5056f7fe14096b832dd047",
+      "started_at": "2026-12-22T18:08:27.137395+00:00",
+      "error": null,
+      "paused_at": "2026-12-22T16:18:33.377328+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-22T18:08:27.465307+00:00",
+          "updates": 719681,
+          "cursor": [
+            10,
+            46191
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "5aec924e44512d4a6c2a3f1032c42dd1083ee79257d391055058304d832f080d",
+        "metrics.json": "b8ff732a5092edf8e33319ed7011af0ad59d4e39383b6baf280997891bbe7c0a",
+        "history.json": "db1ec4787f99314404afc39c577cb0b4853776c36dc0ac7a63e2d50e2d6b98f8",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "6e7f23b6de65e74b96074623c32c451b055d1ebbea972e9934877dac6550d1ea"
+      },
+      "completed_at": "2026-12-22T18:23:52.140814+00:00"
     },
     "873be0257532571c6ebdcb1a": {
       "condition_id": "873be0257532571c6ebdcb1a",
@@ -18508,8 +18849,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\873be0257532571c6ebdcb1a"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\873be0257532571c6ebdcb1a",
+      "started_at": "2026-12-22T18:23:52.681913+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "e064ed98acbe0662a20ba3ffa664a4c98145a087fc919ecc537effa2fcc71aa1",
+        "metrics.json": "c1b643145ec12f723d8b874d1136115ee35884c227a3e44f434e7e2534cf0fae",
+        "history.json": "c60efb10bf9e79211f7cf9ccf91aff53a86b6d0f8082cfe5c8c73bdedc43887a",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "f8dd6c22ac22df9c6c43ca908c0bf3175f69066ed72b43c2596e1855e87e4718"
+      },
+      "completed_at": "2026-12-22T18:52:31.535518+00:00"
     },
     "23e572b30f6012fb51bd1a65": {
       "condition_id": "23e572b30f6012fb51bd1a65",
@@ -18678,8 +19029,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\23e572b30f6012fb51bd1a65"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\23e572b30f6012fb51bd1a65",
+      "started_at": "2026-12-22T18:52:31.912451+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "8e3f43f87d196d1612e8d89c6a3c121e603f12c157bae84b680a829ff2c20107",
+        "metrics.json": "dd47cf32e902f3f25f5efbc81126bc9ce686fa01905327d1b0009c68764b4c55",
+        "history.json": "3c63fca1c5eb9e2ad571a242e3ae8d6b42e8d25d200236d18ef44cddb8ec4599",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "250d038ad9e1c7ec7bd254acb63634cb11ceb2d4ba4569a4c5fecd559faa73f3"
+      },
+      "completed_at": "2026-12-22T19:21:47.052908+00:00"
     },
     "a54470f1df797a4eb55de693": {
       "condition_id": "a54470f1df797a4eb55de693",
@@ -18861,8 +19222,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a54470f1df797a4eb55de693"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a54470f1df797a4eb55de693",
+      "started_at": "2026-12-22T19:21:47.426155+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "14d619ae09f8b74e2b5c8ae30a813c265597444d9e82a6de05d870fd938dfd37",
+        "metrics.json": "8a2146b3eeccc90eea53df7aa4e6dd7008f2dcd9f6c728c4f8d690a57d9b472e",
+        "history.json": "33aac5cbe55557ce57b1698a00417c36dcd947b55fca2b2d4d74a61e351194a0",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "b00edba7bfc5c616b77b1ce9fce7a0e24f9bd801fa4f21a1cbc91d75aa55e53e"
+      },
+      "completed_at": "2026-12-22T21:14:45.256008+00:00"
     },
     "4e93b6ae098ae3b1537b5881": {
       "condition_id": "4e93b6ae098ae3b1537b5881",
@@ -19044,8 +19415,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\4e93b6ae098ae3b1537b5881"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\4e93b6ae098ae3b1537b5881",
+      "started_at": "2026-12-22T21:14:45.995593+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "3b7bd1ba19f57f82beaae73f9c46d468af6b812d0392b799eccd057d363a9357",
+        "metrics.json": "d2acb580006a3ffa1519e845f153435c010db4e9cfee0c8f4dbf184ec420324f",
+        "history.json": "7bf814547b0650a577e898a0b17d0c7bdb39c4e2b246476f169d9c7026456b98",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "06cb71cb93296cd4a250ff7c76b3b94c6eafc17b14cf28f29fcddb63fb761313"
+      },
+      "completed_at": "2026-12-22T23:06:24.306562+00:00"
     },
     "25feab38f1db97f2f8e7d4bb": {
       "condition_id": "25feab38f1db97f2f8e7d4bb",
@@ -19227,8 +19608,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\25feab38f1db97f2f8e7d4bb"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\25feab38f1db97f2f8e7d4bb",
+      "started_at": "2026-12-22T23:06:24.727730+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2569974a5675bfba54d96e870972dafe21713a9dfcbe57a70615075df75adf00",
+        "metrics.json": "ae39e4a083c7735665e28321a6ab3c4eff260461c31b23cdf4d3d7c5c3bda128",
+        "history.json": "ac992629d4f20696a01d05c80d682ecde5c7890873457010878bc05b5a8c8e78",
+        "tokenizer.json": "3e41ef6ec6bddc209e67983129d46cde1c5db6db8627f2c578c87df1cdb1b33c",
+        "model.pt": "9bb1131f600ea60988942023b7190504a2607e9d8befbe3343348d5eed3dc62b"
+      },
+      "completed_at": "2026-12-23T00:56:15.898330+00:00"
     },
     "c0626e30cbac678cc2784711": {
       "condition_id": "c0626e30cbac678cc2784711",
@@ -19397,8 +19788,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c0626e30cbac678cc2784711"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c0626e30cbac678cc2784711",
+      "started_at": "2026-12-23T00:56:16.256471+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "b40475b43251e7c32799f2e55acd72f42ac738448c01987768149dc76345697f",
+        "metrics.json": "3f31db22a0ea2c3c4b0f9de630d1cb32536e0795d2efdd34e15156470d4f2efb",
+        "history.json": "453434bb607f0b340bab979b4d8bf125e7d9b612872f958f66333836f629ae63",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "cded4a8218910f77f0cb387c78b4a3c878e63fa3a53579aec3a401dac3de6b67"
+      },
+      "completed_at": "2026-12-23T01:31:50.950943+00:00"
     },
     "a6876f915f4326d29713767b": {
       "condition_id": "a6876f915f4326d29713767b",
@@ -19567,8 +19968,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a6876f915f4326d29713767b"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a6876f915f4326d29713767b",
+      "started_at": "2026-12-23T01:31:51.376884+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "efab6164a460698bacf82a935899d33af5cf8ac3a8b82025baa79edc01f2f911",
+        "metrics.json": "a1f4c3cd6bbfeb2c12db54eec721f06e71573be212aaf6d3e6bf35c8d87c0ac1",
+        "history.json": "5cb0d9ff8473d6ec04f116c2baf7adfb34cfc3e564795ee6262b71776a452a44",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "4595a54852c3d44173cb4bc57f76600a57c82088d661ca396fc6e287b865b430"
+      },
+      "completed_at": "2026-12-23T02:07:17.887549+00:00"
     },
     "a84bba84ae31d04ef5b01131": {
       "condition_id": "a84bba84ae31d04ef5b01131",
@@ -19737,8 +20148,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a84bba84ae31d04ef5b01131"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a84bba84ae31d04ef5b01131",
+      "started_at": "2026-12-23T02:07:18.250170+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "733d7e885c8c994fa67337080bff54274079ce2d9130499e302c4dfc27972fae",
+        "metrics.json": "072fab8bc05ea53338e34f5b4bb43f088de925151a79a90f304e37c38d899a12",
+        "history.json": "5c79dbc6e93217885800e72ca0c964bd32810bb7689f41b26b8b3d5af0c494bd",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "ce46f1875bab8800ae5dd93a6fe990ce423771a673d3f94db65211e9b9af05a0"
+      },
+      "completed_at": "2026-12-23T02:42:37.965176+00:00"
     },
     "fd32c14c9705fc1d0d6c8ada": {
       "condition_id": "fd32c14c9705fc1d0d6c8ada",
@@ -19920,8 +20341,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\fd32c14c9705fc1d0d6c8ada"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\fd32c14c9705fc1d0d6c8ada",
+      "started_at": "2026-12-23T02:42:38.351603+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "fb1fdcd87f688900cbca08f3300c86ba7b317c274c478c91cac161583f211745",
+        "metrics.json": "de3d57c6a6cf7d62a5699ea6180b10de61897de4b559d1e17bd21df735ae9bd3",
+        "history.json": "78728a83ea5baf6f433bfc15a275448568d848c2477a9fa9d84a44c842144064",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "7ce56966aaf361c21a832c5f59502b04773cd3c75617d99c06113918af86f50c"
+      },
+      "completed_at": "2026-12-23T04:38:21.112970+00:00"
     },
     "0323e71575f19266c719c514": {
       "condition_id": "0323e71575f19266c719c514",
@@ -20103,8 +20534,18 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\0323e71575f19266c719c514"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\0323e71575f19266c719c514",
+      "started_at": "2026-12-23T04:38:21.564122+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "39ef722ef6661d547623c7d69a09482125f1c60980aa07ebc3bdad774a4364b1",
+        "metrics.json": "eb69d3fcd628ec7e83a59fa6b7bd22866e986ddbb785ae4d48283b9fb77d1362",
+        "history.json": "40b0fdbfb78825a58afdcc1613104404032c8d011808c4481b0da2dc240c9dc7",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "ea994c9b233d1a8ded79e230b2f1c1ca8f10328e596754de4b611aee2cd87e7d"
+      },
+      "completed_at": "2026-12-23T06:32:45.733437+00:00"
     },
     "b98e3adbe1d5eb295a79585b": {
       "condition_id": "b98e3adbe1d5eb295a79585b",
@@ -20286,8 +20727,37 @@
           }
         }
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b98e3adbe1d5eb295a79585b"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b98e3adbe1d5eb295a79585b",
+      "started_at": "2026-12-23T13:08:25.010820+00:00",
+      "error": null,
+      "paused_at": "2026-12-23T08:53:30.205729+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-23T08:19:47.895721+00:00",
+          "updates": 699299,
+          "cursor": [
+            10,
+            25809
+          ]
+        },
+        {
+          "at": "2026-12-23T13:08:25.324364+00:00",
+          "updates": 993838,
+          "cursor": [
+            14,
+            50952
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "bcc5f35a88e50761f240eeb8713a68f89fc3607b62ae1767d3261216cfe84843",
+        "metrics.json": "2866c7306b99f4cc2a255489eaba9ca5aa356fcbf10783e2f58bb19e741f81e1",
+        "history.json": "f3574f541beeafd563c8dfdb63eaa36e84711dcc437a4028eacaae0bd66971a0",
+        "tokenizer.json": "eba8b5ec7eed9de227b15bf77ac97defab3da161d5b265e06188d55ad2470983",
+        "model.pt": "526ed79ad3889b22770bac7cee2d255322b99ab5c2f5bf9aeb82b73ce38f19ba"
+      },
+      "completed_at": "2026-12-23T13:47:14.809195+00:00"
     },
     "37211a6b913bf61b86f317b4": {
       "condition_id": "37211a6b913bf61b86f317b4",
@@ -20458,8 +20928,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\37211a6b913bf61b86f317b4"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\37211a6b913bf61b86f317b4",
+      "started_at": "2026-12-23T13:47:15.501558+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "f52cb8acaceaab683de2c4339f2b5abf8a379ea1317e7f565dea7fd51fe2a2c2",
+        "metrics.json": "0f21fa199e6aa6f9a3e375248608877bc2d412bc5ba4151ccdf2df45c1d2daa0",
+        "history.json": "5d4e785b2e13c3fbf5ad41c17a80567770cf083d3eb4ae72ac1f6214c568b8c6",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "47515cd8218203267a8f527f8cf25ad6468d04283a28a64ffc4294d0d8e89f62"
+      },
+      "completed_at": "2026-12-23T14:22:20.022454+00:00"
     },
     "d75836f98b01bebe91f4958c": {
       "condition_id": "d75836f98b01bebe91f4958c",
@@ -20630,8 +21110,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d75836f98b01bebe91f4958c"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d75836f98b01bebe91f4958c",
+      "started_at": "2026-12-23T14:22:20.701772+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "e4ff68ea35c4ae1541441c40d500eccefb85f4218802de0166b0ae6b2a87a5b4",
+        "metrics.json": "f2a64f389d504d1990ac190e77af0fdb38ba026c3a4f2772966801f1793ce7b3",
+        "history.json": "99a545a86a3db4f7a4ead2177f61dc1e2f8fa18b89198784aa022e9bf9192fc1",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "b26fdf37215b7a44f099e9b551e5131a378a6285bd0195bb70b3654f28586ccb"
+      },
+      "completed_at": "2026-12-23T14:57:33.262333+00:00"
     },
     "a9418b433383fd0d93881297": {
       "condition_id": "a9418b433383fd0d93881297",
@@ -20802,8 +21292,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a9418b433383fd0d93881297"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\a9418b433383fd0d93881297",
+      "started_at": "2026-12-23T14:57:34.037916+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "de7e939cbdbe3ebd4ac2238c19e0ad150a0f25450bade34eef5b643454011c50",
+        "metrics.json": "c92bc5be325fae96b6c375be06b00bf737bc3a1c753d4b8d5886c967afa1ae67",
+        "history.json": "e233671d6363e4127debaa1ba04f67bd19e41f45a6969348fd8cbb169e1cb29b",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "53b590f412a2fe09ba46bede0d6de0280e43c6809e62950da98fa810ca1c4879"
+      },
+      "completed_at": "2026-12-23T15:32:40.674400+00:00"
     },
     "22d5d0eac6958064d5962524": {
       "condition_id": "22d5d0eac6958064d5962524",
@@ -20987,8 +21487,29 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\22d5d0eac6958064d5962524"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\22d5d0eac6958064d5962524",
+      "started_at": "2026-12-23T18:05:29.162656+00:00",
+      "error": null,
+      "paused_at": "2026-12-23T17:09:44.631254+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-23T18:05:29.509801+00:00",
+          "updates": 1044673,
+          "cursor": [
+            15,
+            34438
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "808957738cb0f05b3bc352506446035c6062980cbddff5cd3c43d02e79e1c59d",
+        "metrics.json": "7c6ecddf96ffd1fd55ff8936550727afaa15b642ead925ed5e3f6f3ddbaffec1",
+        "history.json": "3e09dfed00016e6a026d25bc764f528b2a3d58ee19abae8bf8af5325af31e7b7",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "d2346e31bc9f35d770ff79446f45d5b25b10d737f219e2b1211a5411d1020fca"
+      },
+      "completed_at": "2026-12-23T18:33:09.960063+00:00"
     },
     "6cfd2adffc0debbe9c03fc8d": {
       "condition_id": "6cfd2adffc0debbe9c03fc8d",
@@ -21172,8 +21693,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6cfd2adffc0debbe9c03fc8d"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\6cfd2adffc0debbe9c03fc8d",
+      "started_at": "2026-12-23T18:33:10.635944+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "dd933b9a111a65566663595d6138e746cdb6e2855366731f793515bc2c8bff3f",
+        "metrics.json": "a5c2524ce6cbfc3e0a02e1a0c76140b8919a960b475f19b637f27832597b1cba",
+        "history.json": "862923a1d184a19e231c5ca01a15a41f89bbce479e15bca600af7ceba755dbd4",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "b31c850680b4839be1c93f2e00dabbf5bcb723e96f8f915a8b3400ffa0bb7408"
+      },
+      "completed_at": "2026-12-23T20:33:57.428194+00:00"
     },
     "2bc9972bf78af1ba40fedcc9": {
       "condition_id": "2bc9972bf78af1ba40fedcc9",
@@ -21357,8 +21888,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2bc9972bf78af1ba40fedcc9"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\2bc9972bf78af1ba40fedcc9",
+      "started_at": "2026-12-23T20:33:58.176542+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "5fa873f8a529f0cf1a7b9d94641230e5232f8c2788cc922774d75512555404a6",
+        "metrics.json": "749d55adc13c1e579b5b95b4808450d76ff25cfc8ebfcef0d7923534826c6078",
+        "history.json": "0977df23d13bfec3e67eff73f450020bc43f30e06d1b81d513762c1d12d189a1",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "063bd14dc2d82d2ad947f123cc62d23d1f8ebe07143aa7a777667f310816757a"
+      },
+      "completed_at": "2026-12-23T22:35:09.236231+00:00"
     },
     "5b027044d4d2f8af9fa684c1": {
       "condition_id": "5b027044d4d2f8af9fa684c1",
@@ -21529,8 +22070,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5b027044d4d2f8af9fa684c1"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\5b027044d4d2f8af9fa684c1",
+      "started_at": "2026-12-23T22:35:09.970664+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "fe33da38a061c2ff886241a83b075c6375084f6dac218878d2f98ff06e803bea",
+        "metrics.json": "1f0a5e817654f62803853e46e050fb319f3c15d268f5d9efa7d533508454db30",
+        "history.json": "bfb8246449a01ae6c071969ccee78383aa38059bc25db0bfe851b1db33144baa",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "2e1dac3fdaf4dea1ff029c6b97357e1725f7983616fbfa70c06752fdae357dcc"
+      },
+      "completed_at": "2026-12-23T23:17:50.864965+00:00"
     },
     "968877236dd07656d18c0ed1": {
       "condition_id": "968877236dd07656d18c0ed1",
@@ -21701,8 +22252,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\968877236dd07656d18c0ed1"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\968877236dd07656d18c0ed1",
+      "started_at": "2026-12-23T23:17:51.558019+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "597bfbeaee7d5efb8456935382a87e0de19d0374aa57f5c9d9a0765712fce720",
+        "metrics.json": "68144de8b42677ea43f50c6e0b26e6efc6f62ac7ad13fb46cb9c36b8a49f2c7a",
+        "history.json": "7377ce4bdb2240ed7250eaf14e0e7c1391a620867eff748ec06d22b68465115e",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "a99f89379404d79df86850ebc7cbf798dcbd25f16e040f1757ce8aa522c8367f"
+      },
+      "completed_at": "2026-12-24T00:00:10.214153+00:00"
     },
     "55841f7e6a7547d5e41a0a13": {
       "condition_id": "55841f7e6a7547d5e41a0a13",
@@ -21873,8 +22434,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\55841f7e6a7547d5e41a0a13"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\55841f7e6a7547d5e41a0a13",
+      "started_at": "2026-12-24T00:00:10.836263+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2045acb689101e63e90f8a70550d093c80d121acf8de32ef3ddefbb38852fbbe",
+        "metrics.json": "d36fda97acadb9d32289de73205f9e11df0957a5b82c16685d7ec3d4f01a6210",
+        "history.json": "b282195e1fa1a3944ac5bf00a4e871ba4e9d964e19815d3bd6de40270526d6d9",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "5c6cdcec946eb9b6fc0afad7da67b12d75fc2d9d356cee7937d0be4771be304d"
+      },
+      "completed_at": "2026-12-24T00:42:34.515426+00:00"
     },
     "f3423d24285f327406a16c63": {
       "condition_id": "f3423d24285f327406a16c63",
@@ -22058,8 +22629,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\f3423d24285f327406a16c63"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\f3423d24285f327406a16c63",
+      "started_at": "2026-12-24T00:42:35.131520+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "6c2404f3fdb840864297cc1a47a829230e5a108913557f771def777ad355baa3",
+        "metrics.json": "4b3c2f93bee436e6c0164ce26daab9150dd584131909ae33f2a18806bc11d8c3",
+        "history.json": "5ee5796d00f4ff172fac03159ccf0b4af75a6090e1f1b0c41ce58ceacb35cac9",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "114e60311e687f98a8698ab1b83c0a01b77e28fb13a785dada502503c073aadf"
+      },
+      "completed_at": "2026-12-24T02:51:08.029087+00:00"
     },
     "d70600d833385526b522b844": {
       "condition_id": "d70600d833385526b522b844",
@@ -22243,8 +22824,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d70600d833385526b522b844"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d70600d833385526b522b844",
+      "started_at": "2026-12-24T02:51:08.647462+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "8717686af69b0a5fb6bdf3ca38c62a20aec03d4761f996803fa5b9f622e7fc1a",
+        "metrics.json": "6a9a91032437dcc95ec549bda851cd7d55e3be771b384ccb3043deaa9c2af426",
+        "history.json": "241d35c75534281849510367bbb846f80e8d0a9de153d11943cd90ed411775fe",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "fd594fca04b3745f2bdd842e960fba7527c3b4dbf23fd3c756aa9b2d4b5ec418"
+      },
+      "completed_at": "2026-12-24T04:59:34.215681+00:00"
     },
     "9c3e4c9d2f279ddf57b7f91a": {
       "condition_id": "9c3e4c9d2f279ddf57b7f91a",
@@ -22428,8 +23019,18 @@
         },
         "training_stage": "initial"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9c3e4c9d2f279ddf57b7f91a"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\9c3e4c9d2f279ddf57b7f91a",
+      "started_at": "2026-12-24T04:59:34.913263+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "b9aae27d79f9ae9724122d5addd7e622ad2ffa39fc850dc78c6533f927b97b82",
+        "metrics.json": "ab466765c6aa2501a0db3351d8e8f122c344e4e8161e916c8964405186e62834",
+        "history.json": "6208c4b829592cd3a8d0c6e32b28e05a939d4e54c1ccb8d8609f3aedc4c2f9b4",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "eae53b538ba33318065f764a0e5d98fe8a27a135f170e977035e565f0ed9aabd"
+      },
+      "completed_at": "2026-12-24T07:08:29.879418+00:00"
     },
     "3eff9b0c2b23cab89bee050e": {
       "condition_id": "3eff9b0c2b23cab89bee050e",
@@ -22604,8 +23205,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "37211a6b913bf61b86f317b4"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3eff9b0c2b23cab89bee050e"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\3eff9b0c2b23cab89bee050e",
+      "started_at": "2026-12-24T07:08:30.756035+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "2c52533c57bd1d50063587b5b305350b4a8dcd1bb74a0fea8e9a6c857b66bff7",
+        "metrics.json": "46ecb2c72120995bbe182f27733d2db15119953453287a8a5c391747f98ba291",
+        "history.json": "ba22a81bdfaa80c14d5b353f5efa79f252c028154b994976c63dc9862b2a4487",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "846051df65f5f730a3e5d343426cfe05d2dd2b28d3594883fc3d7f85442b2bec"
+      },
+      "completed_at": "2026-12-24T07:15:37.976901+00:00"
     },
     "be0cb8309385daef7f0e1d5c": {
       "condition_id": "be0cb8309385daef7f0e1d5c",
@@ -22780,8 +23391,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "d75836f98b01bebe91f4958c"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\be0cb8309385daef7f0e1d5c"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\be0cb8309385daef7f0e1d5c",
+      "started_at": "2026-12-24T07:15:38.841464+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "424e62b260f4ca6633f98f1f2fde70e0702be06ed393aac179797c486bf38eba",
+        "metrics.json": "b86c16965873c8f9095ed72381fff25adc832b943d2276b495dfb84b0e1fe1ff",
+        "history.json": "80a280bcb4a53fa1f6f615a97bf0f9e88b7712a16cdeb80d8ee3d8fda0f75efc",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "8fbf390ffbcf779ce985b2130e46e8f63ea4fb6f9d6b32213bbff8b481120569"
+      },
+      "completed_at": "2026-12-24T07:22:39.391439+00:00"
     },
     "34651c9779b8e2eb9a5d2b94": {
       "condition_id": "34651c9779b8e2eb9a5d2b94",
@@ -22956,8 +23577,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "a9418b433383fd0d93881297"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\34651c9779b8e2eb9a5d2b94"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\34651c9779b8e2eb9a5d2b94",
+      "started_at": "2026-12-24T07:22:40.232388+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "ad2e3965a9cae36395d1f2da75d11605360a43e07f72ee8e4e40e66b1cd123e9",
+        "metrics.json": "b8546bb43b6c202bf5caa9f65518114df60dd2f80c429e7e550c8a58673fbc74",
+        "history.json": "a11c7318021a495e95da1703219fc678f92ae27c85511f36d6c3a07c281034b9",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "8742e7048accc22f4dcfe56ea21b0063460c3ddece0a735c8ccd3700d3d05ac9"
+      },
+      "completed_at": "2026-12-24T07:29:41.708335+00:00"
     },
     "b284b489e82a2d172c86e1fb": {
       "condition_id": "b284b489e82a2d172c86e1fb",
@@ -23145,8 +23776,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "22d5d0eac6958064d5962524"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b284b489e82a2d172c86e1fb"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\b284b489e82a2d172c86e1fb",
+      "started_at": "2026-12-24T07:29:42.553636+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "916390d5bdeae8185597e12f35eb366c5e307c406355baa2072acfff7e414dd7",
+        "metrics.json": "2a0011e974508232a75fc58f7b19ce3df3ca1badce1dfd532954f0e24a16ed82",
+        "history.json": "0c70141480fddc73f3a6be49c8ed719e2cc36abae1662b78c284f9826bf85899",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "a2e4290e9a8d9f6135fd7cb3f119b01fb08261aef6d0865177e9293483fe9fbe"
+      },
+      "completed_at": "2026-12-24T07:53:01.900880+00:00"
     },
     "ab16e452d11653ed998afdcb": {
       "condition_id": "ab16e452d11653ed998afdcb",
@@ -23334,8 +23975,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "6cfd2adffc0debbe9c03fc8d"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ab16e452d11653ed998afdcb"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ab16e452d11653ed998afdcb",
+      "started_at": "2026-12-24T07:53:02.769481+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "8cb2a6b29ea5ae82b77a7d740d3fcfb90fa7127979f4e1c4cb55f379b722c4c7",
+        "metrics.json": "b84a7f7e11ff34394941effca37b319e335a3ee2039d171767a9f273b3cb6a87",
+        "history.json": "7cc7657ae613e829100be441c5d03ccc053ddc4de9e9426b83c243299ef05bf9",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "bf18151a76e83ed50c6d7ba3904d2b43e10e45ae2dd56dbe1d45ee05d304e17d"
+      },
+      "completed_at": "2026-12-24T08:16:10.161903+00:00"
     },
     "275e66bfe31eb0745d34ffc9": {
       "condition_id": "275e66bfe31eb0745d34ffc9",
@@ -23523,8 +24174,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "2bc9972bf78af1ba40fedcc9"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\275e66bfe31eb0745d34ffc9"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\275e66bfe31eb0745d34ffc9",
+      "started_at": "2026-12-24T08:16:10.984414+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "9b7f1953571628019faf4bdcba1bbfd4b0cc5134e064e83e5f61c8c61f8831f7",
+        "metrics.json": "f9e334a5df2868296123ad6ba3b3ca19ca9e898c4f8f2eee7a25d0f22f87f025",
+        "history.json": "6092417bd613f55e2f323748e321981c6832a29179613287c055117ed2f2fce8",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "e3573e40b75db845a24771db91868e9099efd7178d30733addbf96bdf5dd32b8"
+      },
+      "completed_at": "2026-12-24T08:39:17.328038+00:00"
     },
     "0ef870a42015be59353af8f8": {
       "condition_id": "0ef870a42015be59353af8f8",
@@ -23699,8 +24360,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "5b027044d4d2f8af9fa684c1"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\0ef870a42015be59353af8f8"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\0ef870a42015be59353af8f8",
+      "started_at": "2026-12-24T08:39:18.129722+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "3dea12b12488df82f71bfdf720130ea4bb3d542bdb08918819f4ac35e98b735e",
+        "metrics.json": "91cb347b7c77cbb92c3e303dca5d086dad126b2bd8222772add2071375ee83f0",
+        "history.json": "12f0553d2cfb8e9d2ec012763beb3056dc557b7d4bc095c67256eef893ddc88b",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "7e0f1613acc232109c1806e40e523c5fc4de39498ac8cdc85051c900a071d020"
+      },
+      "completed_at": "2026-12-24T08:52:58.987594+00:00"
     },
     "636f4be7e83b707a66ea2a65": {
       "condition_id": "636f4be7e83b707a66ea2a65",
@@ -23875,8 +24546,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "968877236dd07656d18c0ed1"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\636f4be7e83b707a66ea2a65"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\636f4be7e83b707a66ea2a65",
+      "started_at": "2026-12-24T08:52:59.843825+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "d2c8cae621b645286007581b7ce43aedd8b9a39f8e150729a0984b8257e623cb",
+        "metrics.json": "cb1c29d39aeda9d7fcb13f65ea41122821ff2600224cc60d0ebc411009c3d1f5",
+        "history.json": "950301f1958a9f7ea688b2315a8403a068264f5b91266722233e17ca7d9332b8",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "f171b5bb7134c6453191a31704dc43de11b733dda5cccb8dabbff6439ca7595c"
+      },
+      "completed_at": "2026-12-24T09:06:40.451270+00:00"
     },
     "65985ca668b9b3be9b5a7787": {
       "condition_id": "65985ca668b9b3be9b5a7787",
@@ -24051,8 +24732,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "55841f7e6a7547d5e41a0a13"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\65985ca668b9b3be9b5a7787"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\65985ca668b9b3be9b5a7787",
+      "started_at": "2026-12-24T09:06:41.256327+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "bb10b7b0ccfe0d74b0aecaf69453deb1aaf5317635f59dfaeeaf308f7d924583",
+        "metrics.json": "8e52fc1937c9b7fd075ace70bd05ce780d199ad0abb8d0f510fe78850e9cb18f",
+        "history.json": "a2784f7af8251631c7a7bf10bc50adf52ec918d3cdbcc07bce49cf5a8621460e",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "a1cd1dfdc2c01af2304b8d127c3e4f1af7dde7ff0a81d95f88eaa6851f87caf1"
+      },
+      "completed_at": "2026-12-24T09:20:35.288290+00:00"
     },
     "f2845ff1526a2951c62aac83": {
       "condition_id": "f2845ff1526a2951c62aac83",
@@ -24240,8 +24931,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "f3423d24285f327406a16c63"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\f2845ff1526a2951c62aac83"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\f2845ff1526a2951c62aac83",
+      "started_at": "2026-12-24T09:20:36.112864+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "4d3eafc63b1a34d6496025adf2d88f028c41f7304de330c375cb5f0250ff7335",
+        "metrics.json": "fccdd1454321fea41d3412956c05e6b726414bfe535ea6f00490a05b46c399ec",
+        "history.json": "3e0562c17b16cb6fffefbf3b78fbff08a8437719e2f3fb3fbc3958196b8b3548",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "365227db7fc50c245687569f1164a6ad851157c380b295887166ee37ba332ea6"
+      },
+      "completed_at": "2026-12-24T09:50:27.923575+00:00"
     },
     "550cc350b4b604c20687fac4": {
       "condition_id": "550cc350b4b604c20687fac4",
@@ -24429,8 +25130,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "d70600d833385526b522b844"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\550cc350b4b604c20687fac4"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\550cc350b4b604c20687fac4",
+      "started_at": "2026-12-24T09:50:28.753703+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "321668b623ee237a1f8bc454c17780c9877caa4b2055027dd0609ff78dc57d7a",
+        "metrics.json": "8ffb828bc5c862e05241c616b10c273e234274c34c119ee20ac671a78f9e0e19",
+        "history.json": "10781bf4c7ee33367f8703241f1c73b12bbbd0c036acc224e166abf493118c36",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "900866c3f1dfbbebe347f48768f17c2e12bc2812136373cea330f12e05399369"
+      },
+      "completed_at": "2026-12-24T10:20:20.102878+00:00"
     },
     "46936bea99e4fee1fa8ecd44": {
       "condition_id": "46936bea99e4fee1fa8ecd44",
@@ -24618,8 +25329,18 @@
         "continuation_budget_reference_epochs": 3,
         "parent_condition_id": "9c3e4c9d2f279ddf57b7f91a"
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\46936bea99e4fee1fa8ecd44"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\46936bea99e4fee1fa8ecd44",
+      "started_at": "2026-12-24T10:20:20.917405+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "b22fa899a2b6b88ac96b597906b64573761ea60b49af3c6426e94a1accaf19e4",
+        "metrics.json": "eb93ee370c69a016d4079666221d90606520ccc6a88ba73401df5f0ad7b3c23e",
+        "history.json": "b48a9fa644cad7db41d99184e5fc4ae13b08484c4739b80d926163b1fea62171",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "4cbebdac75df49bd83c071804e929a22aac8ac2305bd53747919e6c60a26ff1d"
+      },
+      "completed_at": "2026-12-24T10:49:57.003543+00:00"
     },
     "c970d1bb99c3303f54fcffd6": {
       "condition_id": "c970d1bb99c3303f54fcffd6",
@@ -24796,8 +25517,18 @@
         "parent_condition_id": "37211a6b913bf61b86f317b4",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c970d1bb99c3303f54fcffd6"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c970d1bb99c3303f54fcffd6",
+      "started_at": "2026-12-24T10:49:58.182793+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "d6dbf0a6449ba8dcf6c02302e08db6572ff9a11bb340ae5738f194cafe40497e",
+        "metrics.json": "47547e9304d2ae51c63dbe9bddc3a14924151b6af2e37a2d69b2c64d7ab7a308",
+        "history.json": "942867669821b4cc3ba4160768b06b75d23a27ee357f4bfbaa7ec6f5763be0f4",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "cb26ea0c0b3cf2d175efb2d796061792d892faa566b9a27fa751235730846e0f"
+      },
+      "completed_at": "2026-12-24T10:57:04.854931+00:00"
     },
     "ec2ab454c79fadaf7f6ac7e6": {
       "condition_id": "ec2ab454c79fadaf7f6ac7e6",
@@ -24974,8 +25705,18 @@
         "parent_condition_id": "d75836f98b01bebe91f4958c",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ec2ab454c79fadaf7f6ac7e6"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\ec2ab454c79fadaf7f6ac7e6",
+      "started_at": "2026-12-24T10:57:05.823869+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "4d8f2fb4e1d805fcb165d34d58c5e40f328be0c9609e3885a3161d3509dce152",
+        "metrics.json": "0d63ec73a9a748aacaf01bc9a6ea939603aed6b709227064ee1543c7e891d2e7",
+        "history.json": "677039a72ef48306550e69c0e24536b63e839bfc4b21efeddec25c0ee2755c89",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "2d0d0389f1d3393340f369f163b42b507d1d26317b63a05d6a772c513dfd3078"
+      },
+      "completed_at": "2026-12-24T11:04:13.469481+00:00"
     },
     "69360a02794dbb2dbeb0eef7": {
       "condition_id": "69360a02794dbb2dbeb0eef7",
@@ -25152,8 +25893,18 @@
         "parent_condition_id": "a9418b433383fd0d93881297",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\69360a02794dbb2dbeb0eef7"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\69360a02794dbb2dbeb0eef7",
+      "started_at": "2026-12-24T11:04:14.446569+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "db49d2827914ca8fc94926864806cf27879ef2f523d9cb195c80cbf6b08f277c",
+        "metrics.json": "655f7feedd36d89ae112b7e82db6765befc8f2cffc9f3fe6d37e12a2473850b6",
+        "history.json": "d49b0365ce338502a8f4762976fe421fa86ab8b229c11ee8119ff8f9eb2606b2",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "1ecc2b4424d6cd842a158b925008445b7d66752bf95736b6d8244b91214d3ce1"
+      },
+      "completed_at": "2026-12-24T11:11:21.273727+00:00"
     },
     "d287754e4788fe14a59a2168": {
       "condition_id": "d287754e4788fe14a59a2168",
@@ -25343,8 +26094,18 @@
         "parent_condition_id": "22d5d0eac6958064d5962524",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d287754e4788fe14a59a2168"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d287754e4788fe14a59a2168",
+      "started_at": "2026-12-24T11:11:22.305771+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "5151edad51f2ce1d29609a51d46e9003e7a599620f0f0065b0979f5a0d3ded05",
+        "metrics.json": "fb8bf266f340d24be850604c36d56455c056981c62a8230ff70fb291a69322f7",
+        "history.json": "558fc7b5558c789bedb369381f035f7d66240669e5626f4a5a73697d3b33f9e3",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "9205a2f3881ca6a0965eda114e140319ee30c15d49364bd53989cf7236adb5fa"
+      },
+      "completed_at": "2026-12-24T11:34:49.600397+00:00"
     },
     "538b4250aa5142599bca2fd3": {
       "condition_id": "538b4250aa5142599bca2fd3",
@@ -25534,8 +26295,18 @@
         "parent_condition_id": "6cfd2adffc0debbe9c03fc8d",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\538b4250aa5142599bca2fd3"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\538b4250aa5142599bca2fd3",
+      "started_at": "2026-12-24T11:34:50.591546+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "157baf6186414fc4a0920d3d90a19e8bf0b4d70210b93e62bb760f94b96b37b8",
+        "metrics.json": "89c62050521ea529ad3940f5aba9ad0f266891bfae8a40ec9aebd786b344c53a",
+        "history.json": "d79ef925cea8b30e3e8c9630a5920e344687dd14d04399ec17c85f1e976a7163",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "7a34d3cd37d5ec8dce5e6a2831b5cc9df45ec0a28b9ca45b6271d3397f69f54c"
+      },
+      "completed_at": "2026-12-24T11:58:07.453270+00:00"
     },
     "92f259caa8070d7955683398": {
       "condition_id": "92f259caa8070d7955683398",
@@ -25725,8 +26496,18 @@
         "parent_condition_id": "2bc9972bf78af1ba40fedcc9",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\92f259caa8070d7955683398"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\92f259caa8070d7955683398",
+      "started_at": "2026-12-24T11:58:08.515501+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "c3b14b4ee643caaba6015a23e82e42d3e97fd31d7df194904f5f6bc868020720",
+        "metrics.json": "9c17290722c14c9f454373bc5ef5ed9077987c71b75bad27afc99993b0deddb5",
+        "history.json": "f58f7ce189a917af392ffd959c70974c26676b8508d3f0e03400d5373157ee8a",
+        "tokenizer.json": "080c459839ab6371e04a1ae6f14191e995554036ad5362cd71ce6d1fb72ab223",
+        "model.pt": "88c7a25f2cf374224a089896b26a6e125a5dd317800fa061250f1785aa1ce17b"
+      },
+      "completed_at": "2026-12-24T12:21:20.481131+00:00"
     },
     "cfc9ddbea5dbd91eaa63533d": {
       "condition_id": "cfc9ddbea5dbd91eaa63533d",
@@ -25903,8 +26684,18 @@
         "parent_condition_id": "5b027044d4d2f8af9fa684c1",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\cfc9ddbea5dbd91eaa63533d"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\cfc9ddbea5dbd91eaa63533d",
+      "started_at": "2026-12-24T12:21:21.468823+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "c732800e62f28569f2f17904088bbd461dc6a7bddb16ce17d07e0877a09ab094",
+        "metrics.json": "7aaa4c976f715d3577db5158c39211ff2bbf1ef97cb56a562376e5494c09eb69",
+        "history.json": "c4aea721b5fbe49fc7bd7aa276c05bd8b649fd3cc646768b7a283fb86bb31a43",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "8567ce9bb23b01ea51c5c3e946d9af705bce85039632a64d09b1a673cb654c9b"
+      },
+      "completed_at": "2026-12-24T12:37:02.342677+00:00"
     },
     "1caa19104f08030f294a1aae": {
       "condition_id": "1caa19104f08030f294a1aae",
@@ -26081,8 +26872,18 @@
         "parent_condition_id": "968877236dd07656d18c0ed1",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1caa19104f08030f294a1aae"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\1caa19104f08030f294a1aae",
+      "started_at": "2026-12-24T12:37:03.399221+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "618fff69fb3f419beb09b5cd217faa6749ffdd44be82503f6ef54905b45801ab",
+        "metrics.json": "d35afd1860d874bb7b046845e912e698e1a5720567e6256c3bb7a318d2d88ec8",
+        "history.json": "08ddfa6bea2935ff328c6e0d0d3a408bfa40a497b92e904df6a061b0b7bfc55b",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "b3f38e677ffd460b59baa19e6043b18bd7e0584685a3df561aaaec7574a1ef23"
+      },
+      "completed_at": "2026-12-24T12:52:36.530432+00:00"
     },
     "35003cb859002828f4d88ee1": {
       "condition_id": "35003cb859002828f4d88ee1",
@@ -26259,8 +27060,18 @@
         "parent_condition_id": "55841f7e6a7547d5e41a0a13",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\35003cb859002828f4d88ee1"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\35003cb859002828f4d88ee1",
+      "started_at": "2026-12-24T12:52:37.558356+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "ab662b85423b46d3711dd0d52b66b36a06611539b77857756843accd297533b8",
+        "metrics.json": "bdc65b9f0fb146dece2fbb0196a1f14d0bc47f4c7e121374ec2fa240b17cc74b",
+        "history.json": "4d3cd6b059946d82d3d1921cf4f3f7b83e426a2e7aabdaccdf5ecbbbaf5acc15",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "56590c585d8522e8243d46c99405a599ccfd92ff95861288ca9d3e55414e8b20"
+      },
+      "completed_at": "2026-12-24T13:08:04.241331+00:00"
     },
     "c4a5453b811a95bec1b18b17": {
       "condition_id": "c4a5453b811a95bec1b18b17",
@@ -26450,8 +27261,18 @@
         "parent_condition_id": "f3423d24285f327406a16c63",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c4a5453b811a95bec1b18b17"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\c4a5453b811a95bec1b18b17",
+      "started_at": "2026-12-24T13:08:05.291781+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "0bbdf70925d185ef5ee3448ee9e1c98ec5dbb2976db504d3e506244a900eb7a0",
+        "metrics.json": "477f9c62850b1e51e506db49a30143f930d086807ba55f45597c5365ce8d95d4",
+        "history.json": "96278cfad5ba070bb684f484fb0609b6f36979c63c2e9c283d0f5d85b3f8fd6a",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "4d5a4a4a1ef7986c850c5ead03dafe07dcd8ce4e2b2a9da909498b63196f9286"
+      },
+      "completed_at": "2026-12-24T13:39:44.520485+00:00"
     },
     "d526e7be3b7b619f7102a53c": {
       "condition_id": "d526e7be3b7b619f7102a53c",
@@ -26641,8 +27462,18 @@
         "parent_condition_id": "d70600d833385526b522b844",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d526e7be3b7b619f7102a53c"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\d526e7be3b7b619f7102a53c",
+      "started_at": "2026-12-24T13:39:45.525116+00:00",
+      "error": null,
+      "artifacts": {
+        "config.json": "7bce5d07fbebf0e64f5c951d17ce19eb04e6d698c8ab181cafe4528adb5a083f",
+        "metrics.json": "6d043c4126b10c6787ae75448698121d74d71b2c31d0fbba7ec897cc7f1e7f05",
+        "history.json": "7884be0f072dce444d39f158ef78ee5b8b28ef65fc503571dd2c0579a10211f8",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "5020c67c8963b1f48ee81b177f99252a21345c517130f032f9a2af4b03555041"
+      },
+      "completed_at": "2026-12-24T14:11:26.083665+00:00"
     },
     "afdd909e9aaacba77a657965": {
       "condition_id": "afdd909e9aaacba77a657965",
@@ -26832,8 +27663,29 @@
         "parent_condition_id": "9c3e4c9d2f279ddf57b7f91a",
         "requested_supplement_fraction": 0.2
       },
-      "status": "pending",
-      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\afdd909e9aaacba77a657965"
+      "status": "completed",
+      "run_dir": "C:\\Users\\Willi\\Documents\\School\\bachelor-thesis-lab\\Runs\\batches\\final-study\\runs\\afdd909e9aaacba77a657965",
+      "started_at": "2026-12-24T15:49:40.494330+00:00",
+      "error": null,
+      "paused_at": "2026-12-24T14:30:56.045002+00:00",
+      "resume_events": [
+        {
+          "at": "2026-12-24T15:49:40.982692+00:00",
+          "updates": 0,
+          "cursor": [
+            0,
+            0
+          ]
+        }
+      ],
+      "artifacts": {
+        "config.json": "596ef83927d6bf3024e237d0cf4533adf68e1d2ad5c603317b908ab1eab20e89",
+        "metrics.json": "f3fe95b044cbb43bfe8651c5c0e0c318f399431a6cfe99785f78e860e76436de",
+        "history.json": "e0f0944fdadba4efe0caa65cf2201ff844a21c5f196b62a55f51574f8568aa8c",
+        "tokenizer.json": "69a18dd88f2b697fe2d7b0379870635ed9ca06c2e22865171654ff2a9503de0e",
+        "model.pt": "b9f749ee63454362eefc4df22e185f719551a0615ca7778a5dcab70c7f12fab5"
+      },
+      "completed_at": "2026-12-24T16:21:30.288015+00:00"
     }
   },
   "archive_hashes": {
@@ -26841,5 +27693,5 @@
     "environment.lock.txt": "8d1630be20de97d19fb8fd1373438bef2e2783f14c78f8eed819e65d969ebadc",
     "preflight.json": "36c76052907ac0fb4a5dddd4a2873a8a9ae3a91b18eda60bcfb41c856f6bbed5"
   },
-  "updated_at": "2026-12-20T12:22:35.966247+00:00"
+  "updated_at": "2026-12-24T16:21:30.288056+00:00"
 }
