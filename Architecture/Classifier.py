@@ -99,7 +99,7 @@ class TransformerIntentClassifier(nn.Module):
             batch_first=True,
             norm_first=True,
         )
-        self.encoder = nn.TransformerEncoder(
+        self.encoder = nn.TransformerEncoder( # To multiply the transformer layers
             layer, num_layers=number_of_layers,
             norm=nn.LayerNorm(embedding_dim), enable_nested_tensor=False,
         )

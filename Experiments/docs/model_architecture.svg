@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="492" viewBox="0 0 880 492" role="img" aria-labelledby="title desc">
+  <title id="title">Text classification architecture</title>
+  <desc id="desc">Raw text is encoded by a word or subword BPE tokenizer fitted on training text only. Padding produces fixed-length token IDs and a mask. Learned token embeddings go directly to masked mean pooling in the baseline, or first receive learned positional embeddings and pass through a bidirectional Transformer encoder. Both alternatives use a linear layer to produce class logits. The mask excludes padding from attention and pooling.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#526579"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, 'Segoe UI', sans-serif; fill: #142337; }
+      .title { font-size: 24px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 650; }
+      .detail { font-size: 14px; fill: #3D536A; }
+      .branch { font-size: 13px; font-weight: 700; letter-spacing: 1.15px; fill: #1F527A; }
+      .box { fill: #F7F9FC; stroke: #A3B4C6; stroke-width: 1.2; }
+      .option { fill: #ECF4FA; stroke: #86A8C3; stroke-width: 1.2; }
+      .line, .arrow { fill: none; stroke: #526579; stroke-width: 1.7; stroke-linejoin: round; }
+      .arrow { marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="880" height="492" fill="white"/>
+  <text class="title" x="440" y="40" text-anchor="middle">Text classification architecture</text>
+
+  <!-- Shared input pipeline -->
+  <path class="arrow" d="M142 114H168"/>
+  <path class="arrow" d="M374 114H400"/>
+  <path class="arrow" d="M612 114H638"/>
+  <rect class="box" x="32" y="78" width="110" height="72" rx="8"/>
+  <rect class="box" x="170" y="78" width="204" height="72" rx="8"/>
+  <rect class="box" x="402" y="78" width="210" height="72" rx="8"/>
+  <rect class="box" x="640" y="78" width="208" height="72" rx="8"/>
+  <g text-anchor="middle">
+    <text class="label" x="87" y="120">Input text</text>
+    <text class="label" x="272" y="101">Tokenizer</text>
+    <text class="detail" x="272" y="121">Word or subword BPE</text>
+    <text class="detail" x="272" y="139">Fitted on training text only</text>
+    <text class="label" x="507" y="110">Pad to fixed length</text>
+    <text class="detail" x="507" y="131">Token IDs + attention mask</text>
+    <text class="label" x="744" y="110">Token embeddings</text>
+    <text class="detail" x="744" y="131">Learned vector per token</text>
+  </g>
+
+  <!-- Alternative classifier paths -->
+  <path class="line" d="M744 150V180H230"/>
+  <path class="arrow" d="M230 180V207"/>
+  <path class="arrow" d="M650 180V207"/>
+  <rect class="option" x="88" y="209" width="284" height="85" rx="8"/>
+  <rect class="option" x="475" y="209" width="350" height="85" rx="8"/>
+  <g text-anchor="middle">
+    <text class="branch" x="230" y="232">MEAN-POOLING BASELINE</text>
+    <text class="label" x="230" y="261">No encoder</text>
+    <text class="branch" x="650" y="232">TRANSFORMER</text>
+    <text class="label" x="650" y="255">Add learned positional embeddings</text>
+    <text class="detail" x="650" y="277">Bidirectional encoder · multi-head attention</text>
+  </g>
+
+  <!-- Shared aggregation and prediction -->
+  <path class="line" d="M230 294V319H650V294"/>
+  <path class="arrow" d="M440 319V343"/>
+  <rect class="box" x="290" y="345" width="300" height="48" rx="8"/>
+  <path class="arrow" d="M440 393V408"/>
+  <rect class="box" x="290" y="410" width="300" height="42" rx="8"/>
+  <g text-anchor="middle">
+    <text class="label" x="440" y="366">Masked mean pooling</text>
+    <text class="detail" x="440" y="384">One vector per input</text>
+    <text class="label" x="440" y="436">Linear classifier → class logits</text>
+    <text class="detail" x="440" y="478">Padding is excluded from transformer attention and mean pooling.</text>
+  </g>
+</svg>
